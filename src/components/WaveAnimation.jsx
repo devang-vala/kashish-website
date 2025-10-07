@@ -1,50 +1,20 @@
 "use client";
-import { useEffect } from "react";
 import Image from "next/image";
 import "../styles/wave.css";
 
 const WaveAnimation = () => {
-  useEffect(() => {
-    const boat = document.querySelector(".boat");
-    let y = 0;
-    let direction = 1;
-
-    const animateBoat = () => {
-      y += 0.3 * direction;
-      if (y > 12 || y < -12) direction *= -1;
-      boat.style.transform = `translate(-50%, ${y}px)`;
-      requestAnimationFrame(animateBoat);
-    };
-    animateBoat();
-  }, []);
-
   return (
     <div className="waves-container">
-      <div className="boat-wrapper">
-        <div className="boat">
-          <Image
-            src="/boat.png"
-            alt="Boat"
-            width={200}
-            height={200}
-            priority
-            className="boat-img"
-          />
-          <a
-            href="https://www.instagram.com/kashish.svnit/#"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="insta-icon"
-          >
-            <Image
-              src="/instagram.png"
-              alt="Instagram"
-              width={28}
-              height={28}
-              className="insta-img"
-            />
-          </a>
-        </div>
+      <div className="beach-image-wrapper">
+        <Image
+          src="/beach-shore.png"
+          alt="Beach Shore"
+          width={800}
+          height={600}
+          priority
+          className="beach-shore-img"
+        />
+        
       </div>
 
       <svg

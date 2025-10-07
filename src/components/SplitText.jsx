@@ -31,9 +31,57 @@ const SplitText = ({
 }) => {
   const ref = useRef(null);
   const capRef = useRef(null);
+  const containerRef = useRef(null);
   const animationCompletedRef = useRef(false);
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const [showCap, setShowCap] = useState(false);
+  const [responsiveCapStyles, setResponsiveCapStyles] = useState({});
+
+  useEffect(() => {
+    const updateCapStyles = () => {
+      const width = window.innerWidth;
+      
+      let size = capSize;
+      let top = capTop;
+      let left = capLeft;
+      let translateX = capTranslateX;
+      
+      if (width < 480) {
+        size = capSize * 0.4;
+        top = capTop * 0.5;
+        left = capLeft * 0.5;
+        translateX = capTranslateX * 0.5;
+      } else if (width < 640) {
+        size = capSize * 0.5;
+        top = capTop * 0.6;
+        left = capLeft * 0.6;
+        translateX = capTranslateX * 0.6;
+      } else if (width < 768) {
+        size = capSize * 0.65;
+        top = capTop * 0.7;
+        left = capLeft * 0.7;
+        translateX = capTranslateX * 0.7;
+      } else if (width < 1024) {
+        size = capSize * 0.8;
+        top = capTop * 0.85;
+        left = capLeft * 0.85;
+        translateX = capTranslateX * 0.85;
+      }
+      
+      setResponsiveCapStyles({
+        width: `${size}px`,
+        height: `${size}px`,
+        top: `${top}px`,
+        left: `${left}px`,
+        transform: `translateX(${translateX}%)`,
+      });
+    };
+    
+    updateCapStyles();
+    window.addEventListener('resize', updateCapStyles);
+    
+    return () => window.removeEventListener('resize', updateCapStyles);
+  }, [capSize, capTop, capLeft, capTranslateX]);
 
   useEffect(() => {
     if (document.fonts.status === 'loaded') {
@@ -186,10 +234,16 @@ const SplitText = ({
       wordWrap: 'break-word',
       willChange: 'transform, opacity'
     };
-    const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
+    const classes = `split-parent overflow-visible inline-block whitespace-normal ${className}`;
     const content = (
-      <>
-        <span className="relative inline-block">
+      <span 
+        ref={containerRef}
+        className="relative inline-block"
+        style={{ 
+          overflow: 'visible'
+        }}
+      >
+        <span className="relative inline-block" style={{ overflow: 'visible' }}>
           {text}
           {showCap && showCapImage && (
             <img
@@ -198,17 +252,14 @@ const SplitText = ({
               alt="Cap"
               className="absolute pointer-events-none"
               style={{
-                width: `${capSize}px`,
-                height: `${capSize}px`,
-                top: `${capTop}px`,
-                left: `${capLeft}px`,
-                transform: `translateX(${capTranslateX}%)`,
-                zIndex: 10
+                ...responsiveCapStyles,
+                zIndex: 10,
+                maxWidth: 'none'
               }}
             />
           )}
         </span>
-      </>
+      </span>
     );
     switch (tag) {
       case 'h1':
