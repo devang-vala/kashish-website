@@ -48,7 +48,7 @@ const SplitText = ({
   useGSAP(
     () => {
       if (!capRef.current || !showCap) return;
-      
+
       gsap.fromTo(
         capRef.current,
         {
@@ -131,19 +131,21 @@ const SplitText = ({
                 fastScrollEnd: true,
                 anticipatePin: 0.4
               },
+              onStart: () => {
+                if (showCapImage) {
+                  // Trigger early: 300–500ms after animation start
+                  setTimeout(() => setShowCap(true), duration * 300);
+                }
+              },
               onComplete: () => {
                 animationCompletedRef.current = true;
                 onLetterAnimationComplete?.();
-                
-                // Trigger cap image animation after text animation completes
-                if (showCapImage) {
-                  setShowCap(true);
-                }
               },
               willChange: 'transform, opacity',
               force3D: true
             }
           );
+
         }
       });
       el._rbsplitInstance = splitInstance;

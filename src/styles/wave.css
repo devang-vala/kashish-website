@@ -7,20 +7,57 @@
 .waves {
   position: relative;
   width: 100%;
-  height: 25vh; /* Increased height for more prominent waves */
-  margin-bottom: -7px; /* Fix for safari gap */
-  min-height: 150px; /* Increased min height */
-  max-height: 250px; /* Increased max height */
+  height: 25vh;
+  margin-bottom: -7px;
+  min-height: 150px;
+  max-height: 250px;
 }
 
-.content {
+.boat-wrapper {
+  position: absolute;
+  bottom: 18%;
+  left: 58%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.boat {
   position: relative;
-  height: 20vh;
-  text-align: center;
-  background-color: rgba(0, 180, 255, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease-out;
 }
 
-/* Animation */
+.boat-img {
+  width: 300px; 
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.insta-icon {
+  position: absolute;
+  bottom: 50%;
+  left: 45%;
+  transform: translateX(-50%);
+  z-index: 15;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.insta-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.insta-img:hover {
+  transform: scale(1.15);
+}
+
 .parallax > use {
   animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
 }
@@ -54,14 +91,58 @@
   }
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
-  .waves {
-    height: 15vh;
-    min-height: 80px;
+  .boat-wrapper {
+    bottom: 22%; 
   }
 
-  .content {
-    height: 15vh;
+  .boat-img {
+    width: 130px;
+  }
+
+  .insta-img {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .boat-wrapper {
+    bottom: 25%;
+  }
+
+  .boat-img {
+    width: 100px;
+  }
+
+  .insta-img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .boat-img {
+    width: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .boat-img {
+    width: 200px;
+  }
+  .boat-wrapper {
+    bottom: 22%; 
+    left: 55%;
+  }
+}
+
+@media (max-width: 480px) {
+  .boat-img {
+    width: 200px;
+  }
+  .boat-wrapper {
+    bottom: 30%; 
+    left:65%; 
   }
 }

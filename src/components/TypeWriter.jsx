@@ -41,7 +41,7 @@ export default function Typewriter({
       ref={containerRef}
       className={`flex items-center transition-all duration-300 ${className}`}
       style={{
-        minHeight: "3rem", // Ensures the space stays even when invisible
+        minHeight: "3rem", 
         height: "3rem",
         alignItems: "center",
       }}
@@ -52,7 +52,7 @@ export default function Typewriter({
           transition: `opacity ${fadeDuration}ms`,
           width: "100%",
         }}
-        className="text-base  sm:text-xl font-mono w-full"
+        className="text-base  sm:text-xl w-full"
       >
         {displayedText}
         <span className="animate-blink font-bold">|</span>

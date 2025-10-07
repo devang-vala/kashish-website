@@ -5,6 +5,7 @@ import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import WaveAnimation from "@/components/WaveAnimation";
 import Typewriter from "@/components/TypeWriter";
+import MusicPlayer from '@/components/MusicPlayer';
 
 const handleAnimationComplete = () => {
   console.log('All letters have animated!');
@@ -27,7 +28,7 @@ export default function Home() {
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="absolute inset-0 bg-black/30 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       <div className="flex-1 flex flex-col items-center justify-center z-10">
         <BlurText
           text="The Unforgettable Fresher's Party is"
@@ -35,11 +36,11 @@ export default function Home() {
           animateBy="words"
           direction="top"
           onAnimationComplete={handleAnimationComplete}
-          className="text-2xl mb-5 text-white"
+          className="text-2xl mb-5 text-white hero-title"
         />
         <SplitText
           text="Coming Soon..."
-          className="text-8xl font-bold text-center text-white p-7 mb-5"
+          className="text-8xl font-bold text-center text-white p-7 mb-5 section-heading"
           delay={100}
           duration={0.6}
           ease="power3.out"
@@ -65,13 +66,14 @@ export default function Home() {
           delayBetweenChars={60}
           pauseAfterFinish={1200}
           fadeDuration={600}
-          className="text-2xl text-white mb-8"
+          className="text-2xl text-white mb-8 hero-title"
         />
 
       </div>
-      <div className="z-10">
+      <div className="z-10 ">
         <WaveAnimation />
       </div>
+      <MusicPlayer/>
     </main>
   );
 }
