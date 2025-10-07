@@ -27,7 +27,7 @@ export const metadata = {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
       "Experience the excitement of Kashish 2025, SVNIT’s annual freshers’ party, with music, arts, and unforgettable celebrations.",
-    url: "/",
+    url: "https://kashish-svnit.vercel.app/",
     siteName: "Kashish 2025",
     type: "website",
     images: [
