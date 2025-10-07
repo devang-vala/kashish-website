@@ -22,7 +22,7 @@ export const metadata = {
   keywords: "Kashish 2025, SVNIT, NIT-Surat, Freshers Party, College Festival, Music, Arts, Student Event",
   authors: [{ name: "SVNIT Student Council" }],
   creator: "SVNIT",
-  metadataBase: new URL("http://localhost:3000/"),
+  metadataBase: new URL("https://kashish-svnit.vercel.app/"),
   openGraph: {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
