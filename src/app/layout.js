@@ -16,7 +16,10 @@ export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
   description:
     "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us for an unforgettable celebration of music, arts, creativity, and student life.",
-  keywords: "Kashish 2025, SVNIT, Freshers Party, College Festival, Music, Arts, Student Event",
+  verification: {
+    google: 'ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k', 
+  },
+  keywords: "Kashish 2025, SVNIT, NIT-Surat, Freshers Party, College Festival, Music, Arts, Student Event",
   authors: [{ name: "SVNIT Student Council" }],
   creator: "SVNIT",
   metadataBase: new URL("http://localhost:3000/"),
@@ -41,6 +44,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en hydrated">
+      <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -50,3 +54,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
