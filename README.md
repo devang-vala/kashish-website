@@ -1,6 +1,6 @@
 # 🌸 Kashish 2025 — Official Website
 
-> The official website for **Kashish 2025**, SVNIT Surat's annual cultural fest — a celebration of art, music, dance, and creativity.  
+> The official website for **Kashish 2025**, SVNIT Surat's Fresher's Party — a celebration of art, music, dance, and creativity.  
 
 ## 🛠️ Tech Stack
 
