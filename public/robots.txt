@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://kashish-svnit.vercel.app
+
+# Sitemaps
+Sitemap: https://kashish-svnit.vercel.app/sitemap.xml
