@@ -21,19 +21,18 @@
 'use client';
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Lato, Boldonse } from "next/font/google";
+import { Lato } from "next/font/google";
+import localFont from 'next/font/local';
 
 const lato = Lato({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
 });
 
-const boldonse = Boldonse({
-  subsets: ["latin"],
-  weight: ["400"],
+const headingFont = localFont({
+  src: '../app/fonts/Boldonse-Regular.ttf',
 });
 export default function ZoomParallax({ classes }) {
   const container = useRef(null);
@@ -128,12 +127,12 @@ export default function ZoomParallax({ classes }) {
           className="w-full lg:w-2/3 text-center lg:text-left"
         >
           <h2
-            className={`${boldonse.className} text-6xl font-extrabold tracking-tight uppercase leading-normal`}
+            className={`${headingFont.className} text-6xl font-extrabold tracking-tight uppercase leading-normal`}
           >
             Theme
           </h2>
           <h1
-            className={`${boldonse.className} text-[52px] sm:text-[70px] md:text-[90px] lg:text-[110px] font-extrabold uppercase leading-normal mb-8`}
+            className={`${headingFont.className} text-[52px] sm:text-[70px] md:text-[90px] lg:text-[110px] font-extrabold uppercase leading-normal mb-8`}
           >
             COACHELLA
           </h1>
