@@ -10,8 +10,9 @@ const RotatingDisc = () => {
   const rotationRef = useRef(0);
   const reqRef = useRef(null);
   const lastTimeRef = useRef(null);
+  const videoRef = useRef(null);
 
-  const images = ['/album.jpg', '/album2.jpg'];
+  const videos = ['/coachellavid1.mp4', '/coachellavid2.mp4'];
 
   // Rotation logic
   const rotate = (time) => {
@@ -27,21 +28,61 @@ const RotatingDisc = () => {
   };
 
   const handleTogglePlay = () => {
-    if (isPlaying) {
+    const willPlay = !isPlaying;
+    if (willPlay) {
+      // start rotation
+      reqRef.current = requestAnimationFrame(rotate);
+      // load and play current video
+      if (videoRef.current) {
+        if (videoRef.current.src !== window.location.origin + videos[currentIndex]) {
+          videoRef.current.src = videos[currentIndex];
+        }
+        videoRef.current.play().catch(() => {});
+      }
+    } else {
+      // pause rotation
       cancelAnimationFrame(reqRef.current);
       lastTimeRef.current = null;
-    } else {
-      reqRef.current = requestAnimationFrame(rotate);
+      // pause video
+      if (videoRef.current) videoRef.current.pause();
     }
-    setIsPlaying(!isPlaying);
+    setIsPlaying(willPlay);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
+    const nextIndex = (currentIndex + 1) % videos.length;
+    setCurrentIndex(nextIndex);
+    if (videoRef.current) {
+      const v = videoRef.current;
+      v.pause();
+      v.src = videos[nextIndex];
+      // Ensure play after load when already playing
+      const playIfReady = () => {
+        if (isPlaying) v.play().catch(() => {});
+        v.removeEventListener('loadeddata', playIfReady);
+      };
+      v.addEventListener('loadeddata', playIfReady);
+      v.load();
+      // Try immediate play as well (some browsers allow it)
+      if (isPlaying) v.play().catch(() => {});
+    }
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    const prevIndex = (currentIndex - 1 + videos.length) % videos.length;
+    setCurrentIndex(prevIndex);
+    if (videoRef.current) {
+      const v = videoRef.current;
+      v.pause();
+      v.src = videos[prevIndex];
+      const playIfReady = () => {
+        if (isPlaying) v.play().catch(() => {});
+        v.removeEventListener('loadeddata', playIfReady);
+      };
+      v.addEventListener('loadeddata', playIfReady);
+      v.load();
+      if (isPlaying) v.play().catch(() => {});
+    }
   };
 
   useEffect(() => {
@@ -65,13 +106,13 @@ const RotatingDisc = () => {
           priority
         />
 
-        {/* Inner Album Art */}
+        {/* Inner Video (clipped circle) */}
         <div className="absolute left-1/2 top-1/2 w-2/3 h-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full overflow-hidden border-[3px] border-zinc-800 shadow-md">
-          <Image
-            src={images[currentIndex]}
-            alt="Album art"
-            fill
-            className="object-cover select-none pointer-events-none"
+          <video
+            ref={videoRef}
+            src={videos[currentIndex]}
+            className="w-full h-full object-cover"
+            playsInline
           />
         </div>
       </div>

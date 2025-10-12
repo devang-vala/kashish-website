@@ -4,6 +4,9 @@ import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
 import RotatingDisc from '../../components/Rotatingdisc';
 import AboutCoachella from "@/components/AboutCoachella";
+import { motion } from 'framer-motion';
+import TypingText from '@/components/TypingText';
+import { useState } from 'react';
 
 // Local font for headings
 const headingFont = localFont({
@@ -17,6 +20,7 @@ const bodyFont = Lato({
 });
 
 export default function AboutPage() {
+  const [titleDone, setTitleDone] = useState(false);
   return (
     <>
       <div className={`flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-12 bg-gray-100 text-black ${bodyFont.className}`}>
@@ -31,20 +35,29 @@ export default function AboutPage() {
 
           {/* Right Column (Text Content) */}
           <div className="flex-1 px-2 sm:px-4 md:px-0 text-center md:text-left">
-            <h1
+            <TypingText
+              text="About Kashish"
+              speed={40}
+              startDelay={150}
+              showCursor={false}
+              onDone={() => setTitleDone(true)}
               className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}
-            >
-              About Kashish
-            </h1>
+              element="h1"
+            />
 
-            <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 6, filter: 'blur(3px)' }}
+              animate={titleDone ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 6, filter: 'blur(3px)' }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed"
+            >
               KalaSangam is a celebration of India’s timeless artistry — a fusion
               of colors, stories, and traditions that echo through generations.
               From intricate Madhubani paintings to the graceful rhythms of Kathak,
               we bring every state’s cultural essence to life through digital art
               and storytelling. Step into a world where heritage meets modern
               expression, and creativity knows no boundaries.
-            </p>
+            </motion.p>
           </div>
         </section>
       </div>

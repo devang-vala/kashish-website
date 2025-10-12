@@ -1,4 +1,4 @@
-// 'use client';
+'use client';
 
 import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
@@ -6,6 +6,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Lato } from "next/font/google";
 import localFont from 'next/font/local';
+import TextStaggerReveal from '@/components/edil-ozi/TextStaggerReveal';
 
 const lato = Lato({
   subsets: ["latin"],
@@ -79,14 +80,12 @@ export default function ZoomParallax({ classes }) {
                 COACHELLA
               </h1>
 
-              <p className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify max-w-3xl mx-auto lg:mx-0`}>
-                Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the 
-                world’s most famous annual music and arts festivals, held in Indio, California. It features 
-                performances from global artists across various genres—pop, rock, indie, hip-hop, and 
-                electronic—alongside large-scale art installations, fashion showcases, and immersive 
-                visual experiences. Coachella represents a vibrant blend of music, creativity, and culture, 
-                known for its bohemian aesthetic and youthful energy.
-              </p>
+              <div className="max-w-3xl mx-auto lg:mx-0 mt-2">
+                <TextStaggerReveal
+                  className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify`}
+                  text={`Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the world’s most famous annual music and arts festivals, held in Indio, California. It features performances from global artists across various genres—pop, rock, indie, hip-hop, and electronic—alongside large-scale art installations, fashion showcases, and immersive visual experiences. Coachella represents a vibrant blend of music, creativity, and culture, known for its bohemian aesthetic and youthful energy.`}
+                />
+              </div>
             </motion.div>
 
             {/* Right Image Section */}
