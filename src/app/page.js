@@ -5,8 +5,7 @@ import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import WaveAnimation from "@/components/WaveAnimation";
 import Typewriter from "@/components/TypeWriter";
-import AboutCoachella from "@/components/AboutCoachella";
-
+import MusicPlayer from '@/components/MusicPlayer';
 
 const handleAnimationComplete = () => {
   console.log('All letters have animated!');
@@ -19,7 +18,7 @@ export default function Home() {
       document.body.classList.remove('bg-fixed', 'bg-cover', 'bg-center');
     };
   }, []);
-/*
+
   return (
     <main className="min-h-screen flex flex-col relative overflow-hidden"
       style={{
@@ -29,8 +28,6 @@ export default function Home() {
         backgroundRepeat: "no-repeat",
       }}
     >
-      
-      <Navbar/>
       <div className="absolute inset-0 bg-black/45 z-0"></div>
       <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8">
         <BlurText
@@ -78,12 +75,5 @@ export default function Home() {
       </div>
       <MusicPlayer/>
     </main>
-  );
-  */
-
-  return (
-    <>
-      <AboutCoachella/>
-    </>
   );
 }
