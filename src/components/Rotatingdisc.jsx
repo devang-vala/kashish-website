@@ -1,56 +1,78 @@
-//src/components/Rotatingdisc.jsx
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 
 const RotatingDisc = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef(null);
+  const discRef = useRef(null);
+  const rotationRef = useRef(0);
+  const reqRef = useRef(null);
+  const lastTimeRef = useRef(null);
 
-  const handleTogglePlay = () => {
-    if (isPlaying) videoRef.current.pause();
-    else videoRef.current.play();
+  // rotation logic
+  const rotate = (time) => {
+    if (!lastTimeRef.current) lastTimeRef.current = time;
+    const delta = time - lastTimeRef.current;
+    lastTimeRef.current = time;
+
+    // 360° every 8 seconds
+    rotationRef.current = (rotationRef.current + (delta * 360) / 8000) % 360;
+    if (discRef.current)
+      discRef.current.style.transform = `rotate(${rotationRef.current}deg)`;
+
+    reqRef.current = requestAnimationFrame(rotate);
   };
 
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      cancelAnimationFrame(reqRef.current);
+      lastTimeRef.current = null;
+    } else {
+      reqRef.current = requestAnimationFrame(rotate);
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  useEffect(() => {
+    return () => cancelAnimationFrame(reqRef.current);
+  }, []);
+
   return (
-    <div className="flex flex-col items-center gap-6 sm:gap-8">
+    <div className="flex flex-col items-center gap-8">
       {/* Rotating Disc */}
       <div
-        className={`relative ${isPlaying ? 'animate-spin' : ''} 
-        w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] xl:w-[32rem] xl:h-[32rem]`}
-        style={{ animationDuration: '8s' }}
+        ref={discRef}
+        className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96"
+        style={{ transformOrigin: '50% 50%' }}
       >
-        <video
-          ref={videoRef}
-          src="/music-video.mp4"
-          loop
-          muted
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          className="absolute w-[85%] h-[85%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full object-cover shadow-lg"
+        {/* Outer Vinyl */}
+        <Image
+          src="/vinyl.jpg"
+          alt="Vinyl record"
+          fill
+          className="object-contain rounded-full select-none pointer-events-none"
+          priority
         />
+
+        {/* Inner Album Art */}
+        <div className="absolute left-1/2 top-1/2 w-2/3 h-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full overflow-hidden border-[3px] border-zinc-800 shadow-md">
+          <Image
+            src="/album.jpg"
+            alt="Album art"
+            fill
+            className="object-cover select-none pointer-events-none"
+          />
+        </div>
       </div>
 
-      {/* Music Controls */}
-      <div className="relative flex items-center justify-around w-52 h-14 sm:w-64 sm:h-16 md:w-72 md:h-18 rounded-full border border-gray-300 px-3 bg-white/80 backdrop-blur-sm shadow-lg">
-        {/* Previous */}
-        <button className="text-gray-700 hover:text-black text-xl sm:text-2xl p-2 transition-colors">
-          ⏮
-        </button>
-
-        {/* Play/Pause */}
-        <button
-          onClick={handleTogglePlay}
-          className="bg-black text-white text-3xl sm:text-4xl w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
-        >
-          {isPlaying ? '❚❚' : '►'}
-        </button>
-
-        {/* Next */}
-        <button className="text-gray-700 hover:text-black text-xl sm:text-2xl p-2 transition-colors">
-          ⏭
-        </button>
-      </div>
+      {/* Play / Pause Button */}
+      <button
+        onClick={handleTogglePlay}
+        className="bg-black text-white text-3xl w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+      >
+        {isPlaying ? '❚❚' : '►'}
+      </button>
     </div>
   );
 };
