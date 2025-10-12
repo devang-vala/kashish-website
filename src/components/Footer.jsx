@@ -5,8 +5,13 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#0064c8]/90 to-[#014f86]/95 text-white z-20 mt-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <footer 
+      className="relative text-white z-20 mt-0 overflow-hidden min-h-[500px] w-full flex items-end"
+      style={{
+        background: "linear-gradient(to bottom, #000000, #431d56, #7b3579)"
+      }}
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 pt-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* About Section */}
           <div className="text-center md:text-left">
