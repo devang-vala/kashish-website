@@ -7,6 +7,7 @@ import SplashScreen from '@/components/SplashScreen';
 // Dynamically import components to avoid hydration issues
 const Navbar = dynamic(() => import('@/components/navbar'), { ssr: false });
 const HeroSection = dynamic(() => import('@/components/HeroSection'), { ssr: false });
+const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
 const MusicPlayer = dynamic(() => import('@/components/MusicPlayer'), { ssr: false });
 
 const handleAnimationComplete = () => {
@@ -108,6 +109,7 @@ export default function Home() {
         <>
           <Navbar />
           <HeroSection />
+          <Footer />
           <MusicPlayer soundEnabled={isSoundEnabled} />
         </>
       )}

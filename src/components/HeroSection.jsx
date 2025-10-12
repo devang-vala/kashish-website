@@ -61,125 +61,89 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <main className="min-h-screen flex flex-col relative overflow-hidden">
+    <>
       {/* Target Cursor */}
       <SimpleTargetCursor 
         spinDuration={2}
         hideDefaultCursor={true}
       />
-      
-      {/* Background - Currently Image, Ready for Video */}
-      <div className="fixed inset-0 w-full h-full z-0">
-        {/* Static Image Background - Replace with video later */}
-        <div 
-          className="w-full h-full object-cover"
-          style={{
-            backgroundImage: "url('/mountainbg.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            backgroundAttachment: 'fixed'
-          }}
-        />
-        
-        {/* Video Element - Commented out but ready for use */}
-        {/*
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="w-full h-full object-cover"
-          poster="/video-poster.jpg"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-          <source src="/hero-video.webm" type="video/webm" />
-          <img src="/background.png" alt="Kashish Background" className="w-full h-full object-cover" />
-        </video>
-        */}
-        
-        {/* Video Overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-pink-800/30 to-black/60"></div>
-        <div className="absolute inset-0 bg-black/20"></div>
-      </div>
 
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden z-1">
-       
-        {/* Floating Particles */}
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full animate-float"
+      {/* Hero Video/Image Section - Full viewport height */}
+      <section className="relative h-screen w-full overflow-hidden">
+        {/* Background - Currently Image, Ready for Video */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          {/* Static Image Background - Replace with video later */}
+          <div 
+            className="w-full h-full object-cover"
             style={{
-              width: `${Math.random() * 6 + 2}px`,
-              height: `${Math.random() * 6 + 2}px`,
-              background: `hsl(${280 + i * 30}, 70%, 60%)`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              opacity: Math.random() * 0.6 + 0.2,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${8 + Math.random() * 10}s`
+              backgroundImage: "url('/mountainbg.jpg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat"
             }}
           />
-        ))}
-      </div>
-
-      
-      {/* Main Hero Content */}
-      <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8 pt-20 pb-32 relative">
-
-         <div className="text-center mb-16 mt-8">
-    <div className="inline-block">
-      <div className="text-sm text-white/80 font-medium tracking-widest uppercase mb-4">
-        Welcome To
-      </div>
-      <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white mb-6 drop-shadow-2xl">
-        KASHISH 2K25
-      </h1>
-      <div className="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
-        The Ultimate Fresher's Experience Where Dreams Meet Reality
-      </div>
-    </div>
-  </div>
-  {/* END OF ADDED SECTION */}
-
-  {/* Your existing content continues below... */}
-        {/* Main Title Section */}
-        <div className="text-center mb-12 max-w-6xl mx-auto">
-          {/* Event Badge */}
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 rounded-full px-6 py-3 mb-8 backdrop-blur-sm">
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-green-300 text-sm font-medium">Fresher's Party 2025</span>
-          </div>
-
-          {/* Main Heading */}
-          <div className="relative mb-8">
-            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mb-4 tracking-tight drop-shadow-2xl">
-              KASHISH
-            </h1>
-            <div className="text-2xl sm:text-3xl md:text-4xl text-white/90 font-light tracking-wider drop-shadow-lg">
-              Where Dreams Meet Reality
-            </div>
-            
-            {/* Animated Border Glow */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl opacity-30 blur-xl -z-10"></div>
-          </div>
-
-          {/* Subtitle */}
-          <BlurText
-            text="The Ultimate Fresher's Experience Awaits You"
-            delay={250}
-            animateBy="words"
-            direction="top"
-            className="text-xl sm:text-2xl md:text-3xl text-white/90 mb-40 h-32 font-light max-w-3xl mx-auto leading-relaxed drop-shadow-lg"
-          />
+          
+          {/* Video Element - Commented out but ready for use */}
+          {/*
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover"
+            poster="/video-poster.jpg"
+          >
+            <source src="/hero-video.mp4" type="video/mp4" />
+            <source src="/hero-video.webm" type="video/webm" />
+          </video>
+          */}
+          
+          {/* Video Overlay for better text readability */}
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-pink-800/30 to-black/60"></div>
+          <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
-        {/* Countdown Timer */}
-        <div className="mb-16 max-w-4xl w-full">
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 overflow-hidden z-1">
+          {/* Floating Particles */}
+          {[...Array(12)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full animate-float"
+              style={{
+                width: `${Math.random() * 6 + 2}px`,
+                height: `${Math.random() * 6 + 2}px`,
+                background: `hsl(${280 + i * 30}, 70%, 60%)`,
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                opacity: Math.random() * 0.6 + 0.2,
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${8 + Math.random() * 10}s`
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Tagline - Left aligned, below navbar */}
+        <div className="absolute top-24 left-0 z-10 px-4 sm:px-6 lg:px-12">
+          <div className="text-left">
+            <div className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-white/95 leading-tight drop-shadow-2xl">
+              <div>The Ultimate</div>
+              <div>Fresher's Experience</div>
+              <div>Awaits You</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Section - Below the video/image */}
+      <section className="relative bg-gradient-to-b from-gray-900 via-purple-900/20 to-gray-900 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+          
+          {/* Countdown Timer */}
+          <div className="mb-16 max-w-4xl w-full">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {Object.entries(timeLeft).map(([unit, value]) => (
               <div key={unit} className="group text-center cursor-target">
@@ -243,16 +207,17 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-          <div className="flex flex-col items-center gap-2 text-white/80">
-            <span className="text-sm font-medium drop-shadow-lg">Scroll to Explore</span>
-            <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center backdrop-blur-sm">
-              <div className="w-1 h-3 bg-white/80 rounded-full mt-2 animate-bounce"></div>
+          {/* Scroll Indicator */}
+          <div className="mt-8">
+            <div className="flex flex-col items-center gap-2 text-white/80">
+              <span className="text-sm font-medium drop-shadow-lg">More to Explore</span>
+              <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center backdrop-blur-sm">
+                <div className="w-1 h-3 bg-white/80 rounded-full mt-2 animate-bounce"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Video Controls - Hidden for now, will be used later */}
       {/*
@@ -275,7 +240,7 @@ const HeroSection = () => {
         </button>
       </div>
       */}
-    </main>
+    </>
   );
 };
 

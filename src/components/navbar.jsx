@@ -19,62 +19,53 @@ const Navbar = () => {
   }, []);
 
   const navItems = [
+    { name: 'HOME', href: '/' },
     { name: 'EVENTS', href: '/events' },
     { name: 'ABOUT', href: '/about' },
     { name: 'TEAM', href: '/team' },
-    { name: 'LOGIN', href: '/login' },
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      isScrolled 
-        ? 'bg-white/95 backdrop-blur-xl shadow-lg border-b border-gray-200' 
-        : 'bg-white/90 backdrop-blur-md'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Empty left side - only for spacing */}
-          <div className="flex-1"></div>
+    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+      {/* Right Section - KASHISH Logo (Bigger text, aligned to right) */}
+      <Link 
+        href="/"
+        onClick={() => setActiveItem('/')}
+        className="absolute right-0 top-0 flex flex-col items-end justify-start pt-4 pr-8 group"
+      >
+        <div className="text-right">
+          <div className="text-8xl md:text-9xl lg:text-[12rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 tracking-tight group-hover:scale-105 transition-transform duration-300 drop-shadow-2xl leading-none">
+            KASHISH
+          </div>
+          <div className="text-5xl md:text-6xl lg:text-7xl text-gray-700 font-bold tracking-wide mt-2 drop-shadow-lg">
+            2k25
+          </div>
+        </div>
+      </Link>
 
-          {/* Center - Logo */}
-          <Link 
-            href="/" 
-            className="flex items-center group absolute left-1/2 transform -translate-x-1/2"
-            onClick={() => setActiveItem('/')}
-          >
-            <div className="text-left">
-              <div className="text-2xl font-black text-gray-900 tracking-tight group-hover:scale-105 transition-transform duration-300">
-                KASHISH
-              </div>
-              <div className="text-xs text-gray-600 font-medium tracking-wide mt-0.5">
-                Fresher's Party 2k25
-              </div>
-            </div>
-          </Link>
-
-          {/* Right Section - All Navigation Items */}
-          <div className="flex items-center space-x-6">
-            {/* Navigation Links */}
+      {/* Curved Navbar - Left side */}
+      <div className="absolute left-4 top-4 w-auto h-16">
+        <div className={`h-full transition-all duration-500 rounded-full shadow-lg flex items-center ${
+          isScrolled 
+            ? 'bg-white/95 backdrop-blur-xl border border-gray-200' 
+            : 'bg-white/90 backdrop-blur-md border border-white/30'
+        }`}>
+          <div className="flex items-center justify-evenly gap-2 px-6 w-full">
+            {/* Navigation Links with Nav Pill Effect */}
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={() => setActiveItem(item.href)}
-                className={`hidden md:block relative text-sm font-medium tracking-wide transition-all duration-300 ${
+                className={`hidden md:block relative text-sm font-semibold tracking-wide transition-all duration-300 px-6 py-2.5 rounded-full ${
                   activeItem === item.href 
-                    ? 'text-gray-900' 
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 text-white shadow-lg transform scale-105' 
+                    : 'text-gray-700 hover:bg-gray-100 hover:scale-105'
                 }`}
               >
                 {item.name}
               </Link>
             ))}
-            
-            {/* CTA Button */}
-            <button className="hidden md:block bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2.5 rounded-full text-sm font-medium tracking-wide shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-              Register Now
-            </button>
 
             {/* Mobile Menu Button */}
             <button
@@ -86,40 +77,32 @@ const Navbar = () => {
             </button>
           </div>
         </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-lg">
-            <div className="px-4 py-6 space-y-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => {
-                    setActiveItem(item.href);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className={`block py-3 text-base font-medium transition-all duration-300 ${
-                    activeItem === item.href 
-                      ? 'text-gray-900 bg-gray-100 rounded-lg px-4' 
-                      : 'text-gray-600 hover:text-gray-900 px-4'
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <div className="pt-4 border-t border-gray-200">
-                <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-lg text-base font-medium shadow-lg">
-                  Register Now
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Optional: Bottom border accent */}
-      <div className="h-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500"></div>
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl border border-gray-200 shadow-lg rounded-3xl overflow-hidden">
+          <div className="px-4 py-6 space-y-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => {
+                  setActiveItem(item.href);
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`block py-3 text-base font-medium transition-all duration-300 ${
+                  activeItem === item.href 
+                    ? 'text-gray-900 bg-gray-100 rounded-lg px-4' 
+                    : 'text-gray-600 hover:text-gray-900 px-4'
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
