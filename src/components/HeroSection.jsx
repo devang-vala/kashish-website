@@ -74,7 +74,7 @@ const HeroSection = () => {
         <div 
           className="w-full h-full object-cover"
           style={{
-            backgroundImage: "url('/background.png')",
+            backgroundImage: "url('/mountainbg.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
@@ -107,14 +107,7 @@ const HeroSection = () => {
 
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden z-1">
-        {/* Grid Pattern Overlay */}
-        <div className="absolute inset-0 opacity-10" 
-             style={{
-               backgroundImage: `linear-gradient(#ffffff 1px, transparent 1px),
-                                linear-gradient(90deg, #ffffff 1px, transparent 1px)`,
-               backgroundSize: '50px 50px'
-             }}></div>
-        
+       
         {/* Floating Particles */}
         {[...Array(12)].map((_, i) => (
           <div
@@ -133,10 +126,27 @@ const HeroSection = () => {
           />
         ))}
       </div>
+
       
       {/* Main Hero Content */}
       <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8 pt-20 pb-32 relative">
-        
+
+         <div className="text-center mb-16 mt-8">
+    <div className="inline-block">
+      <div className="text-sm text-white/80 font-medium tracking-widest uppercase mb-4">
+        Welcome To
+      </div>
+      <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white mb-6 drop-shadow-2xl">
+        KASHISH 2K25
+      </h1>
+      <div className="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
+        The Ultimate Fresher's Experience Where Dreams Meet Reality
+      </div>
+    </div>
+  </div>
+  {/* END OF ADDED SECTION */}
+
+  {/* Your existing content continues below... */}
         {/* Main Title Section */}
         <div className="text-center mb-12 max-w-6xl mx-auto">
           {/* Event Badge */}
