@@ -93,7 +93,7 @@ export default function ZoomParallax({ classes }) {
             <div className="w-full lg:w-1/3 flex justify-center">
               <Image
                 src="/coachella9.png"
-                alt="VIT Event"
+                alt="Coachella"
                 width={420}
                 height={420}
                 className="rounded-2xl shadow-2xl w-[80%] sm:w-[70%] md:w-[400px] lg:w-[420px] object-cover transition-transform duration-300 hover:scale-105"
