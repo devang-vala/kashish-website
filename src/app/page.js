@@ -8,6 +8,7 @@ import Typewriter from "@/components/TypeWriter";
 import MusicPlayer from '@/components/MusicPlayer';
 import Navbar from '@/components/navbar';
 import HeroSection from '@/components/HeroSection';
+import Footer from '@/components/Footer';
 
 const handleAnimationComplete = () => {
   console.log('All letters have animated!');
@@ -77,6 +78,7 @@ export default function Home() {
       <div className="z-10 ">
         <WaveAnimation />
       </div>
+      <Footer />
       <MusicPlayer/>
     </main>
   );
