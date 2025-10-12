@@ -180,7 +180,9 @@ h4, h5, .section-heading {
   animation-delay: -5s;
   animation-duration: 20s;
 }
-
+.coachella-section h2,.coachella-section h1{
+  color:#fff;
+}
 @keyframes move-forever {
   0% {
     transform: translate3d(-90px, 0, 0);

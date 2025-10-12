@@ -49,37 +49,37 @@ export default function ZoomParallax({ classes }) {
 
   const pictures = [
     {
-      src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=40&w=640",
+      src: "./coachella7.png",
       scale: scale1,
-      classes: "relative w-[25%] h-[25%]",
+      classes: "relative w-[25%] h-[25%] opacity-[0.8]",
     },
     {
-      src: "https://images.unsplash.com/photo-1492288991661-058aa541ff43?q=40&w=640",
+      src: "./coachella2.png",
       scale: scale2,
       classes: "relative top-[-30%] left-[5%] w-[35%] h-[30%]",
     },
     {
-      src: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=40&w=640",
+      src: "./coachella3.png",
       scale: scale3,
       classes: "relative top-[-29%] left-[-25%] w-[20%] h-[28%]",
     },
     {
-      src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=40&w=640",
+      src: "./coachella1.png",
       scale: scale2,
       classes: "relative left-[27.5%] w-[25%] h-[25%]",
     },
     {
-      src: "https://images.unsplash.com/photo-1526510747491-58f928ec870f?q=40&w=640",
+      src: "./coachella5.png",
       scale: scale3,
       classes: "relative left-[-27.5%] w-[25%] h-[25%]",
     },
     {
-      src: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=40&w=640",
+      src: "./coachella6.webp",
       scale: scale4,
       classes: "relative top-[27.5%] left-[5%] w-[20%] h-[25%]",
     },
     {
-      src: "https://images.unsplash.com/photo-1508186225823-0963cf9ab0de?q=40&w=640",
+      src: "./coachella4.png",
       scale: scale5,
       classes: "relative top-[22.5%] left-[25%] w-[15%] h-[15%]",
     },
@@ -97,9 +97,8 @@ export default function ZoomParallax({ classes }) {
             <div className={`bg-zinc-200 dark:bg-zinc-800 ${classes}`}>
               <img
                 src={src}
-                fill
                 alt="image of beautiful person"
-                className="object-cover"
+                className="object-cover h-full w-full"
               />
             </div>
           </motion.div>
@@ -124,7 +123,7 @@ export default function ZoomParallax({ classes }) {
             duration: 1.2,
             ease: [0.25, 0.1, 0.25, 1.0],
           }}
-          className="w-full lg:w-2/3 text-center lg:text-left"
+          className="w-full lg:w-2/3 text-center lg:text-left coachella-section"
         >
           <h2
             className={`${headingFont.className} text-6xl font-extrabold tracking-tight uppercase leading-normal`}
@@ -138,7 +137,7 @@ export default function ZoomParallax({ classes }) {
           </h1>
 
           <p
-            className={`${lato.className} text-base sm:text-lg md:text-xl leading-relaxed text-justify max-w-3xl mx-auto lg:mx-0`}
+            className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify max-w-3xl mx-auto lg:mx-0`}
           >
             Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the 
             world’s most famous annual music and arts festivals, held in Indio, California. It features 
@@ -152,7 +151,7 @@ export default function ZoomParallax({ classes }) {
         {/* Right Image Section */}
         <div className="w-full lg:w-1/3 flex justify-center">
           <img
-            src="./about-coachella.jpg"
+            src="./coachella9.png"
             alt="VIT Event"
             className="rounded-2xl shadow-2xl w-[80%] sm:w-[70%] md:w-[400px] lg:w-[420px] object-cover transition-transform duration-300 hover:scale-105"
           />
