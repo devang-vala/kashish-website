@@ -3,6 +3,7 @@
 import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
 import RotatingDisc from '../../components/Rotatingdisc';
+import AboutCoachella from "@/components/AboutCoachella";
 
 // Configure Boldonse using the exact filename
 const headingFont = localFont({
@@ -19,8 +20,8 @@ const bodyFont = Lato({
 
 export default function AboutPage() {
   return (
-    // Apply the Lato font to the main container
-    <main className={`flex min-h-screen items-center justify-center p-8 md:p-12 bg-gray-100 text-black ${bodyFont.className}`}>
+    <>
+    <section className={`flex min-h-screen items-center justify-center p-8 md:p-12 bg-gray-100 text-black ${bodyFont.className}`}>
       <div className="flex flex-col md:flex-row items-center gap-16 lg:gap-24">
         
         {/* Left Column */}
@@ -42,6 +43,10 @@ export default function AboutPage() {
 </div>
 
       </div>
-    </main>
+
+
+    </section>
+           <AboutCoachella/>
+    </>
   );
 }
