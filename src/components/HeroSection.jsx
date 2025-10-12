@@ -3,10 +3,17 @@
 
 import { useEffect, useState, useRef } from 'react';
 import BlurText from "./BlurText";
+import SimpleTargetCursor from './SimpleTargetCursor';
 
 const HeroSection = () => {
-  const [timeLeft, setTimeLeft] = useState({});
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [isClient, setIsClient] = useState(false);
   const videoRef = useRef(null);
+
+  // Hydration-safe: mark client-side rendering
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // Countdown Timer
   useEffect(() => {
@@ -26,13 +33,15 @@ const HeroSection = () => {
       return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     };
 
-    setTimeLeft(calculateTimeLeft());
-    const timer = setInterval(() => {
+    if (isClient) {
       setTimeLeft(calculateTimeLeft());
-    }, 1000);
+      const timer = setInterval(() => {
+        setTimeLeft(calculateTimeLeft());
+      }, 1000);
 
-    return () => clearInterval(timer);
-  }, []);
+      return () => clearInterval(timer);
+    }
+  }, [isClient]);
 
   // Video setup - keeping this for when you add video later
   useEffect(() => {
@@ -53,6 +62,12 @@ const HeroSection = () => {
 
   return (
     <main className="min-h-screen flex flex-col relative overflow-hidden">
+      {/* Target Cursor */}
+      <SimpleTargetCursor 
+        spinDuration={2}
+        hideDefaultCursor={true}
+      />
+      
       {/* Background - Currently Image, Ready for Video */}
       <div className="fixed inset-0 w-full h-full z-0">
         {/* Static Image Background - Replace with video later */}
@@ -157,7 +172,7 @@ const HeroSection = () => {
         <div className="mb-16 max-w-4xl w-full">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {Object.entries(timeLeft).map(([unit, value]) => (
-              <div key={unit} className="group text-center">
+              <div key={unit} className="group text-center cursor-target">
                 <div className="bg-black/40 backdrop-blur-lg border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl">
                   <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 font-mono drop-shadow-lg">
                     {value.toString().padStart(2, '0')}
@@ -175,7 +190,7 @@ const HeroSection = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-16 z-20">
-          <button className="group relative bg-gradient-to-r from-purple-500 to-pink-500 text-white px-10 py-5 rounded-2xl text-lg font-bold shadow-2xl transform hover:scale-105 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-white/30">
+          <button className="cursor-target group relative bg-gradient-to-r from-purple-500 to-pink-500 text-white px-10 py-5 rounded-2xl text-lg font-bold shadow-2xl transform hover:scale-105 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-white/30">
             <span className="relative z-10 flex items-center gap-3 drop-shadow-lg">
               Register Now
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -186,7 +201,7 @@ const HeroSection = () => {
             <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
           </button>
           
-          <button className="group relative border-2 border-white/40 text-white px-10 py-5 rounded-2xl text-lg font-bold backdrop-blur-lg transform hover:scale-105 hover:border-white hover:bg-white/10 transition-all duration-300 shadow-2xl">
+          <button className="cursor-target group relative border-2 border-white/40 text-white px-10 py-5 rounded-2xl text-lg font-bold backdrop-blur-lg transform hover:scale-105 hover:border-white hover:bg-white/10 transition-all duration-300 shadow-2xl">
             <span className="relative z-10 flex items-center gap-3 drop-shadow-lg">
               View Schedule
               <svg className="w-5 h-5 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

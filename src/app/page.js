@@ -1,26 +1,37 @@
 'use client';
 
-import { useEffect } from 'react';
-import SplitText from "@/components/SplitText";
-import BlurText from "@/components/BlurText";
-import WaveAnimation from "@/components/WaveAnimation";
-import Typewriter from "@/components/TypeWriter";
-import MusicPlayer from '@/components/MusicPlayer';
-import Navbar from '@/components/navbar';
-import HeroSection from '@/components/HeroSection';
-import Footer from '@/components/Footer';
+import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
+import SplashScreen from '@/components/SplashScreen';
+
+// Dynamically import components to avoid hydration issues
+const Navbar = dynamic(() => import('@/components/navbar'), { ssr: false });
+const HeroSection = dynamic(() => import('@/components/HeroSection'), { ssr: false });
+const MusicPlayer = dynamic(() => import('@/components/MusicPlayer'), { ssr: false });
 
 const handleAnimationComplete = () => {
   console.log('All letters have animated!');
 };
 
 export default function Home() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [isSoundEnabled, setIsSoundEnabled] = useState(true);
+
   useEffect(() => {
     document.body.classList.add('bg-fixed', 'bg-cover', 'bg-center');
     return () => {
       document.body.classList.remove('bg-fixed', 'bg-cover', 'bg-center');
     };
   }, []);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+  };
+
+  const handleSoundToggle = (enabled) => {
+    setIsSoundEnabled(enabled);
+    // You can add logic here to control the MusicPlayer
+  };
 /*
   return (
     <main className="min-h-screen flex flex-col relative overflow-hidden"
@@ -86,10 +97,20 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
-      <HeroSection />
-     
-      <MusicPlayer />
+      {showSplash ? (
+        /* Splash Screen - Shows First */
+        <SplashScreen 
+          onComplete={handleSplashComplete}
+          onSoundToggle={handleSoundToggle}
+        />
+      ) : (
+        /* Main Content - Shows After Splash - Dynamically loaded to avoid hydration issues */
+        <>
+          <Navbar />
+          <HeroSection />
+          <MusicPlayer soundEnabled={isSoundEnabled} />
+        </>
+      )}
     </>
   );
 }
