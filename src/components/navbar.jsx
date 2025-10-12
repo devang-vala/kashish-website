@@ -31,20 +31,20 @@ const Navbar = () => {
       <Link 
         href="/"
         onClick={() => setActiveItem('/')}
-        className="absolute right-0 top-0 flex flex-col items-end justify-start pt-4 pr-8 group"
+        className="absolute right-0 top-0 flex flex-col items-end justify-start pt-8 pr-8 group"
       >
         <div className="text-right">
-          <div className="text-8xl md:text-9xl lg:text-[12rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 tracking-tight group-hover:scale-105 transition-transform duration-300 drop-shadow-2xl leading-none">
+          <div className="text-9xl md:text-[10rem] lg:text-[14rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 tracking-tight group-hover:scale-105 transition-transform duration-300 drop-shadow-2xl leading-none">
             KASHISH
           </div>
-          <div className="text-5xl md:text-6xl lg:text-7xl text-gray-700 font-bold tracking-wide mt-2 drop-shadow-lg">
+          <div className="text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 tracking-wide mt-2 drop-shadow-lg">
             2k25
           </div>
         </div>
       </Link>
 
       {/* Curved Navbar - Left side */}
-      <div className="absolute left-4 top-4 w-auto h-16">
+      <div className="absolute left-8 top-8 w-auto h-16">
         <div className={`h-full transition-all duration-500 rounded-full shadow-lg flex items-center ${
           isScrolled 
             ? 'bg-white/95 backdrop-blur-xl border border-gray-200' 

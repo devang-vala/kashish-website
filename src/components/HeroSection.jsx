@@ -127,9 +127,9 @@ const HeroSection = () => {
         </div>
 
         {/* Tagline - Left aligned, below navbar */}
-        <div className="absolute top-24 left-0 z-10 px-4 sm:px-6 lg:px-12">
+        <div className="absolute top-28 left-0 z-10 px-4 sm:px-6 lg:px-12">
           <div className="text-left">
-            <div className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-white/95 leading-tight drop-shadow-2xl">
+            <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white/95 leading-tight drop-shadow-2xl">
               <div>The Ultimate</div>
               <div>Fresher's Experience</div>
               <div>Awaits You</div>
