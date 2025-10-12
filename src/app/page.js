@@ -90,6 +90,7 @@ export default function Home() {
       <HeroSection />
      
       <MusicPlayer />
+      <Footer/>
     </>
   );
 }

@@ -1,4 +1,4 @@
-// app/components/navbar.jsx
+// src/components/navbar.jsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,6 +7,7 @@ import Link from 'next/link';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeItem, setActiveItem] = useState('/');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,124 +19,107 @@ const Navbar = () => {
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'Events', href: '/events' },
-    { name: 'About', href: '/about' },
-    { name: 'Team', href: '/team' },
+    { name: 'EVENTS', href: '/events' },
+    { name: 'ABOUT', href: '/about' },
+    { name: 'TEAM', href: '/team' },
+    { name: 'LOGIN', href: '/login' },
   ];
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
       isScrolled 
-        ? 'bg-gradient-to-r from-purple-900 to-pink-800 shadow-2xl' 
-        : 'bg-transparent'
+        ? 'bg-white/95 backdrop-blur-xl shadow-lg border-b border-gray-200' 
+        : 'bg-white/90 backdrop-blur-md'
     }`}>
-      <div className={`max-w-7xl mx-auto transition-all duration-500 ${
-        isScrolled ? 'px-4 sm:px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'
-      }`}>
-        <div className="flex items-center justify-between h-16">
-          {/* Logo with Holographic Effect */}
-          <div className="flex-shrink-0">
-            <Link 
-              href="/" 
-              className="text-2xl font-bold transition-all duration-500 hover:scale-110"
-              style={{ fontFamily: 'Boldones, sans-serif' }}
-            >
-              <span className="holographic-text">Kashish '25</span>
-            </Link>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          
+          {/* Empty left side - only for spacing */}
+          <div className="flex-1"></div>
 
-          {/* Desktop Navigation with Interactive Menu Items */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-2">
-              {navItems.map((item, index) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`relative group px-6 py-3 transition-all duration-300 ${
-                    isScrolled 
-                      ? 'text-white hover:text-yellow-300' 
-                      : 'text-white hover:text-yellow-300'
-                  }`}
-                  style={{ fontFamily: 'Lato, sans-serif' }}
-                >
-                  <span className="relative z-10 font-medium">{item.name}</span>
-                  
-                  {/* Animated Background - Only show on hover */}
-                  <span className={`absolute inset-0 bg-gradient-to-r from-purple-500/80 to-pink-500/80 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 opacity-0 group-hover:opacity-100 blur-sm group-hover:blur-0 ${
-                    isScrolled ? '' : ''
-                  }`}></span>
-                  
-                  {/* Border Glow */}
-                  <span className="absolute inset-0 border-2 border-transparent bg-gradient-to-r from-purple-400 to-pink-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10">
-                    <span className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full blur-sm group-hover:blur-md transition-all duration-300"></span>
-                  </span>
-                </Link>
-              ))}
+          {/* Center - Logo */}
+          <Link 
+            href="/" 
+            className="flex items-center group absolute left-1/2 transform -translate-x-1/2"
+            onClick={() => setActiveItem('/')}
+          >
+            <div className="text-left">
+              <div className="text-2xl font-black text-gray-900 tracking-tight group-hover:scale-105 transition-transform duration-300">
+                KASHISH
+              </div>
+              <div className="text-xs text-gray-600 font-medium tracking-wide mt-0.5">
+                Fresher's Party 2k25
+              </div>
             </div>
-          </div>
+          </Link>
 
-          {/* Enhanced Mobile Menu Button */}
-          <div className="md:hidden">
+          {/* Right Section - All Navigation Items */}
+          <div className="flex items-center space-x-6">
+            {/* Navigation Links */}
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setActiveItem(item.href)}
+                className={`hidden md:block relative text-sm font-medium tracking-wide transition-all duration-300 ${
+                  activeItem === item.href 
+                    ? 'text-gray-900' 
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+            
+            {/* CTA Button */}
+            <button className="hidden md:block bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2.5 rounded-full text-sm font-medium tracking-wide shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+              Register Now
+            </button>
+
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`relative w-8 h-8 flex items-center justify-center focus:outline-none transition-colors duration-300 group ${
-                isScrolled 
-                  ? 'text-white hover:text-yellow-300' 
-                  : 'text-white hover:text-yellow-300'
-              }`}
+              className="md:hidden p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors duration-300"
             >
-              {/* Animated Hamburger */}
-              <span className={`absolute w-6 h-0.5 bg-current transition-all duration-300 ${
-                isMobileMenuOpen ? 'rotate-45 translate-y-0' : '-translate-y-2'
-              }`} />
-              <span className={`absolute w-6 h-0.5 bg-current transition-all duration-300 ${
-                isMobileMenuOpen ? 'opacity-0' : 'opacity-100'
-              }`} />
-              <span className={`absolute w-6 h-0.5 bg-current transition-all duration-300 ${
-                isMobileMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-2'
-              }`} />
-              
-              {/* Glow Effect */}
-              <span className="absolute inset-0 bg-current opacity-0 group-hover:opacity-20 rounded-full blur-sm transition-opacity duration-300"></span>
+              <div className="w-6 h-0.5 bg-gray-700 mb-1.5 transition-all duration-300"></div>
+              <div className="w-6 h-0.5 bg-gray-700 transition-all duration-300"></div>
             </button>
           </div>
         </div>
 
-        {/* Enhanced Mobile Navigation */}
+        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className={`md:hidden transition-all duration-300 ${
-            isScrolled 
-              ? 'bg-gradient-to-b from-purple-800 to-pink-700 border-purple-500' 
-              : 'bg-white/10 backdrop-blur-xl border-white/20'
-          } border rounded-2xl mt-2 shadow-2xl`}>
-            <div className="px-2 pt-2 pb-4 space-y-2 sm:px-3">
+          <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-lg">
+            <div className="px-4 py-6 space-y-4">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`group relative block px-4 py-3 rounded-xl transition-all duration-300 ${
-                    isScrolled 
-                      ? 'text-white hover:text-yellow-300' 
-                      : 'text-white hover:text-yellow-300'
+                  onClick={() => {
+                    setActiveItem(item.href);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`block py-3 text-base font-medium transition-all duration-300 ${
+                    activeItem === item.href 
+                      ? 'text-gray-900 bg-gray-100 rounded-lg px-4' 
+                      : 'text-gray-600 hover:text-gray-900 px-4'
                   }`}
-                  style={{ fontFamily: 'Lato, sans-serif' }}
-                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <span className="relative z-10 font-medium">{item.name}</span>
-                  
-                  {/* Mobile item background effect */}
-                  <span className={`absolute inset-0 rounded-xl scale-95 group-hover:scale-100 opacity-0 group-hover:opacity-100 transition-all duration-300 ${
-                    isScrolled 
-                      ? 'bg-gradient-to-r from-purple-600/50 to-pink-600/50' 
-                      : 'bg-gradient-to-r from-purple-500/30 to-pink-500/30'
-                  }`}></span>
+                  {item.name}
                 </Link>
               ))}
+              <div className="pt-4 border-t border-gray-200">
+                <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-lg text-base font-medium shadow-lg">
+                  Register Now
+                </button>
+              </div>
             </div>
           </div>
         )}
       </div>
+
+      {/* Optional: Bottom border accent */}
+      <div className="h-0.5 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500"></div>
     </nav>
   );
 };
