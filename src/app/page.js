@@ -97,14 +97,7 @@ export default function Home() {
   */
 
   return (
-    <main className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-cover bg-center"
-      style={{
-        backgroundImage: "url('/background.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
+  <main className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-center bg-gradient-to-b from-black via-purple-950/40 to-black">
       {showSplash ? (
         <SplashScreen 
           onComplete={handleSplashComplete}
@@ -118,9 +111,7 @@ export default function Home() {
           <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8 w-full">
             <HeroSection />
           </div>
-          <div className="z-10 w-full">
-            <WaveAnimation />
-          </div>
+          
           <Footer />
           <MusicPlayer soundEnabled={isSoundEnabled} />
         </>

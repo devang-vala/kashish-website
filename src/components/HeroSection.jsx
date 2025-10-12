@@ -74,7 +74,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 w-full h-full z-0">
           {/* Static Image Background - Replace with video later */}
           <div 
-            className="w-full h-full object-cover"
+            className="fixed top-0 left-0 w-screen h-screen object-cover z-0"
             style={{
               backgroundImage: "url('/mountainbg.jpg')",
               backgroundSize: "cover",
@@ -101,8 +101,8 @@ const HeroSection = () => {
           */}
           
           {/* Video Overlay for better text readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-pink-800/30 to-black/60"></div>
-          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="fixed top-0 left-0 w-screen h-screen bg-gradient-to-br from-purple-900/40 via-pink-800/30 to-black/60 z-10 pointer-events-none"></div>
+          <div className="fixed top-0 left-0 w-screen h-screen bg-black/20 z-10 pointer-events-none"></div>
         </div>
 
         {/* Animated Background Elements */}

@@ -78,22 +78,14 @@ export default function RootLayout({ children }) {
   };
 
   return (
-<<<<<<< HEAD
     <html lang="en" suppressHydrationWarning>
-      <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
-=======
-    <html lang="en">
       <head>
-        <meta
-          name="google-site-verification"
-          content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k"
-        />
+        <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
       </head>
->>>>>>> e3319355e8cdfb1dd7b2d3fa7d7a460db58cc1cf
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
