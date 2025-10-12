@@ -97,22 +97,25 @@ export default function Home() {
   */
 
   return (
-    <>
+  <main className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-center bg-gradient-to-b from-black via-purple-950/40 to-black">
       {showSplash ? (
-        /* Splash Screen - Shows First */
         <SplashScreen 
           onComplete={handleSplashComplete}
           onSoundToggle={handleSoundToggle}
         />
       ) : (
-        /* Main Content - Shows After Splash - Dynamically loaded to avoid hydration issues */
         <>
           <Navbar />
-          <HeroSection />
+          {/* Responsive wrapper for main content */}
+          <div className="absolute inset-0 bg-black/45 z-0"></div>
+          <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8 w-full">
+            <HeroSection />
+          </div>
+          
           <Footer />
           <MusicPlayer soundEnabled={isSoundEnabled} />
         </>
       )}
-    </>
+    </main>
   );
 }

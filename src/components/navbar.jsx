@@ -47,9 +47,9 @@ const Navbar = () => {
       <div className="absolute left-8 top-8 w-auto h-16">
         <div className={`h-full transition-all duration-500 rounded-full shadow-lg flex items-center ${
           isScrolled 
-            ? 'bg-white/95 backdrop-blur-xl border border-gray-200' 
-            : 'bg-white/90 backdrop-blur-md border border-white/30'
-        }`}>
+            ? 'bg-black/80 backdrop-blur-xl border border-purple-900/40' 
+            : 'bg-transparent border-none'
+        }`}> 
           <div className="flex items-center justify-evenly gap-2 px-6 w-full">
             {/* Navigation Links with Nav Pill Effect */}
             {navItems.map((item) => (
