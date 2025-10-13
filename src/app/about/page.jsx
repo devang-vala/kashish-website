@@ -5,8 +5,7 @@ import localFont from 'next/font/local';
 import RotatingDisc from '../../components/about page/Rotatingdisc';
 import AboutCoachella from "@/components/about page/AboutCoachella";
 import { motion } from 'framer-motion';
-import TypingText from '@/components/TypingText';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import RotateBetween from '../../components/edil-ozi/textrotatebetween'; // import your rotating component
 
 // Local font for headings
@@ -22,6 +21,12 @@ const bodyFont = Lato({
 
 export default function AboutPage() {
   const [titleDone, setTitleDone] = useState(false);
+
+  // Trigger paragraph animation after heading rotation finishes
+  useEffect(() => {
+    const timer = setTimeout(() => setTitleDone(true), 2000); // 2 seconds, adjust to match RotateBetween duration
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -41,25 +46,20 @@ export default function AboutPage() {
             {/* Rotating Title */}
             <div className={`pb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}>
               <RotateBetween
-                words={["About Kashish 🌟", "Fresher's Party 🎉","Let's Celebrate 🥳"]}
+                words={["About Kashish ", "Fresher's Party ","Let's Celebrate "]}
                 className="inline-block"
               />
             </div>
 
             {/* Paragraph */}
-            <motion.p
-              initial={{ opacity: 0, y: 6, filter: 'blur(3px)' }}
-              animate={titleDone ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 6, filter: 'blur(3px)' }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed"
-            >
-              KalaSangam is a celebration of India's timeless artistry — a fusion
-              of colors, stories, and traditions that echo through generations.
-              From intricate Madhubani paintings to the graceful rhythms of Kathak,
-              we bring every state's cultural essence to life through digital art
-              and storytelling. Step into a world where heritage meets modern
-              expression, and creativity knows no boundaries.
-            </motion.p>
+            <div className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed">
+            KalaSangam is a celebration of India's timeless artistry — a fusion
+            of colors, stories, and traditions that echo through generations.
+            From intricate Madhubani paintings to the graceful rhythms of Kathak,
+            we bring every state's cultural essence to life through digital art
+            and storytelling. Step into a world where heritage meets modern
+            expression, and creativity knows no boundaries.
+            </div>
           </div>
         </section>
       </div>
