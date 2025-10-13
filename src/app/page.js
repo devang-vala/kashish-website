@@ -75,7 +75,7 @@ export default function Home() {
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 5, pointerEvents: 'none' }}>
           <LightRays
             raysOrigin="top-center"
-            raysColor="#00ffff"
+            raysColor="#e8d8ff"
             raysSpeed={1.5}
             lightSpread={0.8}
             rayLength={1.2}
