@@ -26,14 +26,14 @@ const CountdownAndStats = () => {
   }, []);
 
   return (
-    <section className="relative bg-gradient-to-b from-gray-900 via-purple-900/20 to-gray-900 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+    <section className="relative py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center z-10">
         {/* Countdown Timer */}
         <div className="mb-16 max-w-4xl w-full">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {Object.entries(timeLeft).map(([unit, value]) => (
               <div key={unit} className="group text-center cursor-target">
-                <div className="bg-black/40 backdrop-blur-lg border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl">
+                <div className="border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl bg-white/5">
                   <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 font-mono drop-shadow-lg">
                     {value.toString().padStart(2, '0')}
                   </div>
@@ -41,13 +41,12 @@ const CountdownAndStats = () => {
                     {unit}
                   </div>
                 </div>
-                <div className="absolute inset-0 bg-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
               </div>
             ))}
           </div>
         </div>
         {/* Stats Bar */}
-        <div className="bg-black/40 backdrop-blur-lg border border-white/20 rounded-2xl p-6 max-w-4xl w-full shadow-2xl">
+  <div className="backdrop-blur-lg border border-white/20 rounded-2xl p-6 max-w-4xl w-full shadow-2xl bg-white/5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
               { number: '50+', label: 'Events' },

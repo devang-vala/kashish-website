@@ -80,10 +80,6 @@ export default function SplashScreen({ onComplete, onSoundToggle }) {
           {/* Fallback for browsers that don't support video */}
           Your browser does not support the video tag.
         </video>
-        
-        {/* Dark overlay with gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/80 via-black/70 to-pink-900/80" />
-        
         {/* Animated particles - only render on client to avoid hydration issues */}
         {isClient && (
           <div className="absolute inset-0 overflow-hidden">

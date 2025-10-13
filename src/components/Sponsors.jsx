@@ -38,10 +38,7 @@ const Sponsors = () => {
 
         {/* Sponsors Loop */}
         <div className="relative">
-          {/* Gradient Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
-
+          {/* Overlays removed as requested */}
           {/* Scrolling Container */}
           <div className="overflow-hidden">
             <div
