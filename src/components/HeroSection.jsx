@@ -186,7 +186,7 @@ const HeroSection = () => {
           </div>
           
           {/* 2k25 with disco balls on sides */}
-          <div className="text-center mb-6 cursor-pointer flex items-center justify-center gap-8 sm:gap-12 md:gap-16 lg:gap-20">
+          <div className="text-center mb-6 cursor-pointer flex items-center justify-center">
             {/* Left Disco Ball */}
             <img 
               src="/disco.png" 
@@ -196,6 +196,7 @@ const HeroSection = () => {
                 opacity: 0.85,
                 animation: 'discoSwing 3s ease-in-out infinite, discoSpin 8s linear infinite',
                 filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
+                marginRight: '2rem',
               }}
             />
             
@@ -222,6 +223,7 @@ const HeroSection = () => {
                 opacity: 0.85,
                 animation: 'discoSwing 3s ease-in-out infinite 0.5s, discoSpin 8s linear infinite reverse',
                 filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
+                marginLeft: '2rem',
               }}
             />
           </div>
