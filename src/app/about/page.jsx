@@ -7,6 +7,7 @@ import AboutCoachella from "@/components/about page/AboutCoachella";
 import { motion } from 'framer-motion';
 import TypingText from '@/components/TypingText';
 import { useState } from 'react';
+import RotateBetween from '../../components/edil-ozi/textrotatebetween'; // import your rotating component
 
 // Local font for headings
 const headingFont = localFont({
@@ -21,6 +22,7 @@ const bodyFont = Lato({
 
 export default function AboutPage() {
   const [titleDone, setTitleDone] = useState(false);
+
   return (
     <>
       <div className={`flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-12 bg-gray-100 text-black ${bodyFont.className}`}>
@@ -35,16 +37,16 @@ export default function AboutPage() {
 
           {/* Right Column (Text Content) */}
           <div className="flex-1 px-2 sm:px-4 md:px-0 text-center md:text-left">
-            <TypingText
-              text="About Kashish"
-              speed={40}
-              startDelay={150}
-              showCursor={false}
-              onDone={() => setTitleDone(true)}
-              className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}
-              element="h1"
-            />
+            
+            {/* Rotating Title */}
+            <div className={`pb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}>
+              <RotateBetween
+                words={["About Kashish 🌟", "Fresher's Party 🎉","Let's Celebrate 🥳"]}
+                className="inline-block"
+              />
+            </div>
 
+            {/* Paragraph */}
             <motion.p
               initial={{ opacity: 0, y: 6, filter: 'blur(3px)' }}
               animate={titleDone ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 6, filter: 'blur(3px)' }}
@@ -61,6 +63,7 @@ export default function AboutPage() {
           </div>
         </section>
       </div>
+
       <AboutCoachella />
     </>
   );
