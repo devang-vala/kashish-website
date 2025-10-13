@@ -21,7 +21,8 @@ const handleAnimationComplete = () => {
 };
 
 export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
+  // Hide splash during local development for faster iteration.
+  const [showSplash, setShowSplash] = useState(process.env.NODE_ENV === 'development' ? false : true);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
   const [scrollY, setScrollY] = useState(0);
 

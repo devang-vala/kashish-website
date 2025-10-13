@@ -113,18 +113,11 @@ export default function ZoomParallax({ classes }) {
       ></div> */}
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-6 sm:px-10 md:px-16 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
+      <div className="relative z-10 flex flex-col-reverse lg:flex-row items-start justify-start w-full px-4 sm:px-6 md:px-8 lg:px-4 py-12 md:py-20 lg:py-24 gap-12 lg:gap-8">
         
-        {/* Left Text Section with Animation */}
-        <motion.div
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{
-            duration: 1.2,
-            ease: [0.25, 0.1, 0.25, 1.0],
-          }}
-          className="w-full lg:w-2/3 text-center lg:text-left coachella-section"
-        >
+        {/* Left Text Section - Far Left, Bigger & Bold */}
+        <div className="w-full lg:w-[40%] text-left coachella-section">
+
           <h2
             className={`${headingFont.className} text-6xl font-extrabold tracking-tight uppercase leading-normal`}
           >
@@ -137,7 +130,8 @@ export default function ZoomParallax({ classes }) {
           </h1>
 
           <p
-            className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify max-w-3xl mx-auto lg:mx-0`}
+            className={`${lato.className} text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-relaxed text-left max-w-none`}
+            style={{ filter: 'none !important', backdropFilter: 'none !important', WebkitBackdropFilter: 'none !important', opacity: 1 }}
           >
             Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the 
             world’s most famous annual music and arts festivals, held in Indio, California. It features 
@@ -146,15 +140,11 @@ export default function ZoomParallax({ classes }) {
             visual experiences. Coachella represents a vibrant blend of music, creativity, and culture, 
             known for its bohemian aesthetic and youthful energy.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Right Image Section */}
-        <div className="w-full lg:w-1/3 flex justify-center">
-          <img
-            src="./coachella9.png"
-            alt="VIT Event"
-            className="rounded-2xl shadow-2xl w-[80%] sm:w-[70%] md:w-[400px] lg:w-[420px] object-cover transition-transform duration-300 hover:scale-105"
-          />
+        {/* Right Image Section - Hidden, space for THEME text */}
+        <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
+          {/* Space reserved for animated THEME text from hero */}
         </div>
       </div>
     </div>

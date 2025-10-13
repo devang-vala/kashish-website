@@ -116,3 +116,33 @@
   line-height: 1.1;
   letter-spacing: 0.03em;
 }
+
+/* Force-disable blur/backdrop styles for theme/coachella areas to ensure legibility */
+.theme-desc-text,
+.theme-desc-container,
+.theme-heading-text,
+.theme-heading-container,
+.coachella-section,
+.scroll-reveal,
+.scroll-reveal-text {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Make descriptions left aligned on large screens (keep center on small screens) */
+@media (min-width: 1024px) {
+  .theme-desc-container,
+  .theme-heading-container,
+  .coachella-section {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+  .scroll-reveal-text,
+  .theme-desc-text {
+    text-align: left !important;
+    padding-left: 0 !important;
+  }
+}
