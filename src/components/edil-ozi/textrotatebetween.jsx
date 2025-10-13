@@ -9,7 +9,7 @@ export default function RotateBetween({ words, className }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % words.length);
-    }, 1500); // Changed from 2500 to 1500 for faster rotation
+    }, 2000);
 
     return () => clearInterval(interval);
   }, [words.length]);

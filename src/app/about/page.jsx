@@ -7,6 +7,7 @@ import AboutCoachella from "@/components/AboutCoachella";
 import { motion } from 'framer-motion';
 import TypingText from '@/components/TypingText';
 import { useState } from 'react';
+import RotateBetween from "@/components/edil-ozi/textrotatebetween"; // Make sure to import your RotateBetween component
 
 // Local font for headings
 const headingFont = localFont({
@@ -35,15 +36,17 @@ export default function AboutPage() {
 
           {/* Right Column (Text Content) */}
           <div className="flex-1 px-2 sm:px-4 md:px-0 text-center md:text-left">
-            <TypingText
-              text="About Kashish"
-              speed={40}
-              startDelay={150}
-              showCursor={false}
-              onDone={() => setTitleDone(true)}
-              className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}
-              element="h1"
-            />
+            {/* Replace TypingText with RotateBetween */}
+            <div className="mb-6 sm:mb-8">
+              <RotateBetween
+                words={[
+                  "ABOUT KASHISH",
+                  "FRESHER'S PARTY",
+                  "FREEDOM",
+                ]}
+                className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#134856] ${headingFont.className} leading-tight sm:leading-snug md:leading-normal`}
+              />
+            </div>
 
             <motion.p
               initial={{ opacity: 0, y: 6, filter: 'blur(3px)' }}
@@ -51,10 +54,10 @@ export default function AboutPage() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed"
             >
-              KalaSangam is a celebration of India’s timeless artistry — a fusion
+              KalaSangam is a celebration of India's timeless artistry — a fusion
               of colors, stories, and traditions that echo through generations.
               From intricate Madhubani paintings to the graceful rhythms of Kathak,
-              we bring every state’s cultural essence to life through digital art
+              we bring every state's cultural essence to life through digital art
               and storytelling. Step into a world where heritage meets modern
               expression, and creativity knows no boundaries.
             </motion.p>
