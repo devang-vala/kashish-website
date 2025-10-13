@@ -46,9 +46,9 @@ function useMousePositionRef(containerRef) {
 
 const VariableProximity = forwardRef((props, ref) => {
   const {
-    label,
-    fromFontVariationSettings,
-    toFontVariationSettings,
+    label = '',
+    fromFontVariationSettings = '',
+    toFontVariationSettings = '',
     containerRef,
     radius = 50,
     falloff = 'linear',
@@ -64,16 +64,19 @@ const VariableProximity = forwardRef((props, ref) => {
   const lastPositionRef = useRef({ x: null, y: null });
 
   const parsedSettings = useMemo(() => {
-    const parseSettings = settingsStr =>
-      new Map(
+    const parseSettings = settingsStr => {
+      if (typeof settingsStr !== 'string' || settingsStr.trim() === '') return new Map();
+      return new Map(
         settingsStr
           .split(',')
           .map(s => s.trim())
+          .filter(Boolean)
           .map(s => {
             const [name, value] = s.split(' ');
             return [name.replace(/['"]/g, ''), parseFloat(value)];
           })
       );
+    };
 
     const fromSettings = parseSettings(fromFontVariationSettings);
     const toSettings = parseSettings(toFontVariationSettings);

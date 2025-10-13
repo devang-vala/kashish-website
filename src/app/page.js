@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Navbar from '@/components/navbar';
 import SplashScreen from '@/components/SplashScreen';
 import LightRays from '@/components/light';
+import CountdownAndStats from '@/components/CountdownAndStats';
 
 // Dynamically import components to avoid hydration issues
-const Navbar = dynamic(() => import('@/components/navbar'), { ssr: false });
 const HeroSection = dynamic(() => import('@/components/HeroSection'), { ssr: false });
 const Sponsors = dynamic(() => import('@/components/Sponsors'), { ssr: false });
 const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
@@ -37,7 +38,15 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-center bg-gradient-to-b from-black via-purple-950/40 to-black">
+    <main className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-center"
+      style={{
+        backgroundImage: "url('/background.png')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+      }}
+    >
       {showSplash ? (
         <SplashScreen 
           onComplete={handleSplashComplete}
@@ -47,18 +56,23 @@ export default function Home() {
         <>
           <Navbar />
           {/* ...existing code... */}
-          
+
           {/* Responsive wrapper for main content */}
           <div className="absolute inset-0 bg-black/45 z-0"></div>
-          <div className="flex-1 flex flex-col items-center justify-center z-10 px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex-1 flex flex-col items-center justify-center z-20 px-4 sm:px-6 lg:px-8 w-full">
             <HeroSection />
           </div>
-          
+
+          {/* Countdown and Stats (separated component) */}
+          <div className="w-full z-30">
+            <CountdownAndStats />
+          </div>
+
           <Sponsors />
           <Footer />
           <MusicPlayer soundEnabled={isSoundEnabled} />
-        {/* Light rays effect covers the full viewport, topmost layer */}
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 9999, pointerEvents: 'none' }}>
+        {/* Light rays effect covers the full viewport, behind content */}
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 5, pointerEvents: 'none' }}>
           <LightRays
             raysOrigin="top-center"
             raysColor="#00ffff"

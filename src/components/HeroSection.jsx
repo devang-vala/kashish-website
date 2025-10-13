@@ -5,12 +5,27 @@ import { useEffect, useState, useRef } from 'react';
 import BlurText from "./BlurText";
 import SimpleTargetCursor from './SimpleTargetCursor';
 import ScrambleText from './ScrambleText';
+import VariableProximityText from './VariableProximity';
+import './VariableProximity.css';
 
 const HeroSection = () => {
+  // Apply theme preference at component mount (user requested theme script inside HeroSection)
+  useEffect(() => {
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isClient, setIsClient] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [parallaxOffset, setParallaxOffset] = useState(0);
   const videoRef = useRef(null);
 
   // Hydration-safe: mark client-side rendering
@@ -35,8 +50,7 @@ const HeroSection = () => {
         setScrollProgress(progress);
       }
       
-      // Calculate parallax offset
-      setParallaxOffset(scrollY);
+      // no local parallax -- page background covers full viewport
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -101,9 +115,9 @@ const HeroSection = () => {
       <section className="relative h-screen w-full overflow-hidden">
         {/* Background - With Parallax Effect */}
         <div className="absolute inset-0 w-full h-full z-0">
-          {/* Mountain Background - Fixed, stays throughout entire page */}
+          {/* Mountain Background - covers only this section (absolute) */}
           <div 
-            className="fixed top-0 left-0 w-screen h-screen object-cover z-0"
+            className="absolute inset-0 w-full h-full object-cover z-0"
             style={{
               backgroundImage: "url('/mountainbg.jpg')",
               backgroundSize: "cover",
@@ -114,7 +128,7 @@ const HeroSection = () => {
           
           {/* Foreground Background.png - Parallax effect (moves on scroll) */}
           <div 
-            className="fixed bottom-0 left-0 w-screen pointer-events-none z-5"
+            className="absolute bottom-0 left-0 w-full pointer-events-none z-5"
             style={{
               height: 'auto',
               minHeight: '60vh',
@@ -155,11 +169,9 @@ const HeroSection = () => {
           */}
           
           {/* Video Overlay for better text readability - Reduced opacity */}
-          <div className="fixed top-0 left-0 w-screen h-screen bg-gradient-to-br from-purple-900/15 via-pink-800/10 to-black/30 z-10 pointer-events-none"></div>
-          <div className="fixed top-0 left-0 w-screen h-screen bg-black/10 z-10 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/15 via-pink-800/10 to-black/30 z-10 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-black/10 z-10 pointer-events-none"></div>
         </div>
-
-
 
         {/* Main Title Section - Transitions from center to right */}
         <div 
@@ -238,109 +250,37 @@ const HeroSection = () => {
           </div>
         </div>
       </section>
-
-      {/* Content Section - Below the video/image */}
-      <section className="relative bg-transparent py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-          
-          {/* Countdown Timer */}
-          <div className="mb-16 max-w-4xl w-full">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-            {Object.entries(timeLeft).map(([unit, value]) => (
-              <div key={unit} className="group text-center cursor-target">
-                <div className="bg-black/40 backdrop-blur-lg border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl">
-                  <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 font-mono drop-shadow-lg">
-                    {value.toString().padStart(2, '0')}
-                  </div>
-                  <div className="text-white/80 text-sm sm:text-base uppercase tracking-wider font-medium">
-                    {unit}
-                  </div>
-                </div>
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-16 z-20">
-          <button className="cursor-target group relative bg-gradient-to-r from-purple-500 to-pink-500 text-white px-10 py-5 rounded-2xl text-lg font-bold shadow-2xl transform hover:scale-105 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-white/30">
-            <span className="relative z-10 flex items-center gap-3 drop-shadow-lg">
-              Register Now
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-          </button>
-          
-          <button className="cursor-target group relative border-2 border-white/40 text-white px-10 py-5 rounded-2xl text-lg font-bold backdrop-blur-lg transform hover:scale-105 hover:border-white hover:bg-white/10 transition-all duration-300 shadow-2xl">
-            <span className="relative z-10 flex items-center gap-3 drop-shadow-lg">
-              View Schedule
-              <svg className="w-5 h-5 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </span>
-            <div className="absolute inset-0 bg-white/5 rounded-2xl scale-0 group-hover:scale-100 transition-transform duration-300"></div>
-          </button>
-        </div>
-
-        {/* Stats Bar */}
-        <div className="bg-black/40 backdrop-blur-lg border border-white/20 rounded-2xl p-6 max-w-4xl w-full shadow-2xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
-              { number: '50+', label: 'Events' },
-              { number: '1000+', label: 'Participants' },
-              { number: '3', label: 'Days' },
-              { number: '25+', label: 'Colleges' }
-            ].map((stat, index) => (
-              <div key={index} className="group">
-                <div className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2 drop-shadow-lg">
-                  {stat.number}
-                </div>
-                <div className="text-white/80 text-sm uppercase tracking-wider font-medium">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-          {/* Scroll Indicator */}
-          <div className="mt-8">
-            <div className="flex flex-col items-center gap-2 text-white/80">
-              <span className="text-sm font-medium drop-shadow-lg">More to Explore</span>
-              <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center backdrop-blur-sm">
-                <div className="w-1 h-3 bg-white/80 rounded-full mt-2 animate-bounce"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Video Controls - Hidden for now, will be used later */}
-      {/*
-      <div className="fixed bottom-4 right-4 z-30">
-        <button 
-          onClick={() => {
-            if (videoRef.current) {
-              if (videoRef.current.muted) {
-                videoRef.current.muted = false;
-              } else {
-                videoRef.current.muted = true;
-              }
-            }
+      {/* Theme overlay: centered and appears while title moves right */}
+      <div
+        aria-hidden="false"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        style={{ zIndex: 22 }}
+      >
+        <div
+          className="w-full max-w-4xl mx-auto text-center transition-all duration-300"
+          style={{
+            pointerEvents: 'auto',
+            transform: `translateY(${(1 - Math.min(Math.max((scrollProgress - 0.05) / 0.4, 0), 1)) * 10}px) scale(${0.95 + Math.min(Math.max((scrollProgress - 0.05) / 0.4, 0), 1) * 0.05})`,
+            opacity: Math.min(Math.max((scrollProgress - 0.05) / 0.4, 0), 1),
           }}
-          className="bg-black/50 backdrop-blur-sm text-white p-3 rounded-full border border-white/20 hover:bg-black/70 transition-all duration-300"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072M12 6a9 9 0 010 12m-4.5-9.5L12 12l-4.5 4.5" />
-          </svg>
-        </button>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-8 sm:mb-12 text-silvery-white">
+            <VariableProximityText
+              text="THEME"
+              fontFamily="Boldose, sans-serif"
+              className="theme-heading"
+            />
+          </h1>
+
+          <div className="text-lg sm:text-xl md:text-2xl leading-relaxed sm:leading-loose text-silvery-white">
+            <VariableProximityText
+              text="Kashish embraces Coachella's vibrant spirit, chanelling its iconic spirit of boundless creativity and authentic self-expression. This theme is a deliberate reflection of our shared core values: a celebration of diverse musical artistry, a platform for bold visual and performance creativity, and, most importantly, the power of building a vibrant, inclusive community. By fusing Kashish's unique identity with Coachella's legendary energy, we create an unforgettable experience where every moment is designed to inspire connection and collective joy."
+              fontFamily="Lato, sans-serif"
+              className="theme-description"
+            />
+          </div>
+        </div>
       </div>
-      */}
     </>
   );
 };
