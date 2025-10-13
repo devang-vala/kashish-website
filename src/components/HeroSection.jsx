@@ -26,6 +26,7 @@ const HeroSection = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isClient, setIsClient] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [parallaxOffset, setParallaxOffset] = useState(0);
   const videoRef = useRef(null);
 
   // Hydration-safe: mark client-side rendering
@@ -50,7 +51,8 @@ const HeroSection = () => {
         setScrollProgress(progress);
       }
       
-      // no local parallax -- page background covers full viewport
+  // update local parallax offset for hero foreground
+  setParallaxOffset(scrollY);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -115,41 +117,7 @@ const HeroSection = () => {
       <section className="relative h-screen w-full overflow-hidden">
         {/* Background - With Parallax Effect */}
         <div className="absolute inset-0 w-full h-full z-0">
-          {/* Mountain Background - covers only this section (absolute) */}
-          <div 
-            className="absolute inset-0 w-full h-full object-cover z-0"
-            style={{
-              backgroundImage: "url('/mountainbg.jpg')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          />
-          
-          {/* Foreground Background.png - Parallax effect (moves on scroll) */}
-          <div 
-            className="absolute bottom-0 left-0 w-full pointer-events-none z-5"
-            style={{
-              height: 'auto',
-              minHeight: '60vh',
-              backgroundImage: "url('/background.png')",
-              backgroundSize: "contain",
-              backgroundPosition: "bottom center",
-              backgroundRepeat: "no-repeat",
-              aspectRatio: 'auto',
-              transform: `translateY(${parallaxOffset * 0.5}px)`,
-              transition: 'transform 0.05s ease-out',
-            }}
-          >
-            <img 
-              src="/background.png" 
-              alt="" 
-              className="w-full h-auto opacity-0"
-              style={{
-                display: 'block',
-              }}
-            />
-          </div>
+          {/* Background is handled globally in page.js; local hero keeps only overlays for readability */}
           
           {/* Video Element - Commented out but ready for use */}
           {/*
