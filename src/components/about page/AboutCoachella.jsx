@@ -14,7 +14,7 @@ const lato = Lato({
 });
 
 const headingFont = localFont({
-  src: '../app/fonts/Boldonse-Regular.ttf',
+  src: '../../app/fonts/Boldonse-Regular.ttf',
 });
 
 export default function ZoomParallax({ classes }) {
