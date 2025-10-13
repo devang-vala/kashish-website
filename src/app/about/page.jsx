@@ -2,8 +2,8 @@
 
 import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
-import RotatingDisc from '../../components/Rotatingdisc';
-import AboutCoachella from "@/components/AboutCoachella";
+import RotatingDisc from '../../components/about page/Rotatingdisc';
+import AboutCoachella from "@/components/about page/AboutCoachella";
 import { motion } from 'framer-motion';
 import TypingText from '@/components/TypingText';
 import { useState } from 'react';
