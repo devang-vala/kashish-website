@@ -52,12 +52,12 @@ const Navbar = () => {
           <div 
             className="transition-all duration-700 ease-in-out rounded-full shadow-lg backdrop-blur-lg"
             style={{
-              background: scrollProgress > 0
-                ? `linear-gradient(to right, 
-                    rgba(147, 51, 234, 0.95),
-                    rgba(219, 39, 119, 0.95),
-                    rgba(147, 51, 234, 0.95))` 
-                : 'transparent',
+             background: scrollProgress > 0
+  ? `linear-gradient(to right, 
+      rgb(103, 232, 249),  /* from-cyan-300 */
+      rgb(96, 165, 250),   /* via-blue-400 */
+      rgb(168, 85, 247))`  /* to-purple-500 */
+  : 'transparent',
               border: scrollProgress > 0
                 ? '2px solid rgba(255, 255, 255, 0.2)' 
                 : '1px solid rgba(255, 255, 255, 0.1)',

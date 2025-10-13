@@ -90,7 +90,15 @@ export default function Home() {
           <div className="flex-1 flex flex-col items-center justify-center z-20 px-4 sm:px-6 lg:px-8 w-full">
             <HeroSection />
           </div>
-
+         <div className="text-center mb-12">
+          <h2 
+            className="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mb-4"
+            style={{ fontFamily: 'var(--font-baldonse)' }}
+          >
+            EVENTS
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mx-auto rounded-full"></div>
+        </div>
           <div style={{ height: '600px', position: 'relative' }}>
                <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} scrollEase={0.02}/>
           </div>
