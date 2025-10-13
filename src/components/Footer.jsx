@@ -8,7 +8,7 @@ const Footer = () => {
     <footer 
       className="relative text-white z-20 mt-0 overflow-hidden min-h-[500px] w-full flex items-end"
       style={{
-        background: "linear-gradient(to bottom, #000000, #431d56, #7b3579)"
+        background: "transparent"
       }}
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 pt-8 w-full">

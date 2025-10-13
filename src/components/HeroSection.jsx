@@ -4,15 +4,44 @@
 import { useEffect, useState, useRef } from 'react';
 import BlurText from "./BlurText";
 import SimpleTargetCursor from './SimpleTargetCursor';
+import ScrambleText from './ScrambleText';
 
 const HeroSection = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isClient, setIsClient] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [parallaxOffset, setParallaxOffset] = useState(0);
   const videoRef = useRef(null);
 
   // Hydration-safe: mark client-side rendering
   useEffect(() => {
     setIsClient(true);
+  }, []);
+
+  // Track scroll progress for KASHISH text transition and parallax effect
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const startScroll = window.innerHeight * 0.3; // Start at 30% of viewport
+      const endScroll = window.innerHeight; // Complete at 100vh
+      
+      // Calculate scroll progress for text transition
+      if (scrollY < startScroll) {
+        setScrollProgress(0);
+      } else if (scrollY > endScroll) {
+        setScrollProgress(1);
+      } else {
+        const progress = (scrollY - startScroll) / (endScroll - startScroll);
+        setScrollProgress(progress);
+      }
+      
+      // Calculate parallax offset
+      setParallaxOffset(scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Countdown Timer
@@ -70,18 +99,43 @@ const HeroSection = () => {
 
       {/* Hero Video/Image Section - Full viewport height */}
       <section className="relative h-screen w-full overflow-hidden">
-        {/* Background - Currently Image, Ready for Video */}
+        {/* Background - With Parallax Effect */}
         <div className="absolute inset-0 w-full h-full z-0">
-          {/* Static Image Background - Replace with video later */}
+          {/* Mountain Background - Fixed, stays throughout entire page */}
           <div 
             className="fixed top-0 left-0 w-screen h-screen object-cover z-0"
             style={{
               backgroundImage: "url('/mountainbg.jpg')",
               backgroundSize: "cover",
               backgroundPosition: "center",
-              backgroundRepeat: "no-repeat"
+              backgroundRepeat: "no-repeat",
             }}
           />
+          
+          {/* Foreground Background.png - Parallax effect (moves on scroll) */}
+          <div 
+            className="fixed bottom-0 left-0 w-screen pointer-events-none z-5"
+            style={{
+              height: 'auto',
+              minHeight: '60vh',
+              backgroundImage: "url('/background.png')",
+              backgroundSize: "contain",
+              backgroundPosition: "bottom center",
+              backgroundRepeat: "no-repeat",
+              aspectRatio: 'auto',
+              transform: `translateY(${parallaxOffset * 0.5}px)`,
+              transition: 'transform 0.05s ease-out',
+            }}
+          >
+            <img 
+              src="/background.png" 
+              alt="" 
+              className="w-full h-auto opacity-0"
+              style={{
+                display: 'block',
+              }}
+            />
+          </div>
           
           {/* Video Element - Commented out but ready for use */}
           {/*
@@ -100,36 +154,81 @@ const HeroSection = () => {
           </video>
           */}
           
-          {/* Video Overlay for better text readability */}
-          <div className="fixed top-0 left-0 w-screen h-screen bg-gradient-to-br from-purple-900/40 via-pink-800/30 to-black/60 z-10 pointer-events-none"></div>
-          <div className="fixed top-0 left-0 w-screen h-screen bg-black/20 z-10 pointer-events-none"></div>
+          {/* Video Overlay for better text readability - Reduced opacity */}
+          <div className="fixed top-0 left-0 w-screen h-screen bg-gradient-to-br from-purple-900/15 via-pink-800/10 to-black/30 z-10 pointer-events-none"></div>
+          <div className="fixed top-0 left-0 w-screen h-screen bg-black/10 z-10 pointer-events-none"></div>
         </div>
 
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden z-1">
-          {/* Floating Particles */}
-          {[...Array(12)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute rounded-full animate-float"
+
+
+        {/* Main Title Section - Transitions from center to right */}
+        <div 
+          className="fixed top-20 sm:top-24 md:top-32 z-20 flex flex-col items-center px-4 transition-all duration-700 ease-in-out w-full"
+          style={{
+            left: `${50 + (scrollProgress * 35)}%`,
+            transform: `translateX(-50%) scale(${1 - (scrollProgress * 0.65)})`,
+          }}
+        >
+          {/* KASHISH Title with scramble effect */}
+          <div className="text-center mb-2 sm:mb-4 cursor-pointer">
+            <h1 
+              className="text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] xl:text-[12rem] 2xl:text-[16rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 tracking-tight leading-none"
+              style={{ 
+                fontFamily: 'var(--font-baldonse)',
+              }}
+            >
+              <ScrambleText 
+                text="KASHISH"
+                scrambleSpeed={30}
+                scrambleWords={['SVNIT', 'KOLLEGE', 'FRESHERS', 'FEST']}
+              />
+            </h1>
+          </div>
+          
+          {/* 2k25 with disco balls on sides */}
+          <div className="text-center mb-6 cursor-pointer flex items-center justify-center gap-8 sm:gap-12 md:gap-16 lg:gap-20">
+            {/* Left Disco Ball */}
+            <img 
+              src="/disco.png" 
+              alt="" 
+              className="w-16 sm:w-20 md:w-24 lg:w-32 xl:w-36 pointer-events-none"
               style={{
-                width: `${Math.random() * 6 + 2}px`,
-                height: `${Math.random() * 6 + 2}px`,
-                background: `hsl(${280 + i * 30}, 70%, 60%)`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                opacity: Math.random() * 0.6 + 0.2,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${8 + Math.random() * 10}s`
+                opacity: 0.85,
+                animation: 'discoSwing 3s ease-in-out infinite, discoSpin 8s linear infinite',
+                filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
               }}
             />
-          ))}
-        </div>
-
-        {/* Tagline - Left aligned, below navbar */}
-        <div className="absolute top-28 left-0 z-10 px-4 sm:px-6 lg:px-12">
-          <div className="text-left">
-            <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white/95 leading-tight drop-shadow-2xl">
+            
+            {/* 2k25 Text */}
+            <h2 
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 tracking-wide"
+              style={{ 
+                fontFamily: 'var(--font-baldonse)',
+              }}
+            >
+              <ScrambleText 
+                text="2k25"
+                scrambleSpeed={30}
+                scrambleWords={['2k24', '2k23', '2k22', '2k21', '2k20', '2k19', '2k18']}
+              />
+            </h2>
+            
+            {/* Right Disco Ball */}
+            <img 
+              src="/disco.png" 
+              alt="" 
+              className="w-16 sm:w-20 md:w-24 lg:w-32 xl:w-36 pointer-events-none"
+              style={{
+                opacity: 0.85,
+                animation: 'discoSwing 3s ease-in-out infinite 0.5s, discoSpin 8s linear infinite reverse',
+                filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
+              }}
+            />
+          </div>
+          
+          {/* The Ultimate Fresher's Experience */}
+          <div className="text-center max-w-3xl px-4">
+            <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-light text-white/95 leading-tight drop-shadow-2xl">
               <div>The Ultimate</div>
               <div>Fresher's Experience</div>
               <div>Awaits You</div>
@@ -139,7 +238,7 @@ const HeroSection = () => {
       </section>
 
       {/* Content Section - Below the video/image */}
-      <section className="relative bg-black py-16">
+      <section className="relative bg-transparent py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
           
           {/* Countdown Timer */}

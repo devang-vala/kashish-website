@@ -9,9 +9,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'heading': ['Boldones', 'sans-serif'],
-        'body': ['Lato', 'sans-serif'],
-        'sans': ['Montserrat', 'sans-serif'],
+        'heading': ['var(--font-baldonse)', 'sans-serif'],
+        'body': ['var(--font-lato)', 'sans-serif'],
+        'sans': ['var(--font-lato)', 'sans-serif'],
       },
       colors: {
         'kashish': {
