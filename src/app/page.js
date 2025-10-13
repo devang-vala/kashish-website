@@ -7,6 +7,8 @@ import SplashScreen from '@/components/SplashScreen';
 import LightRays from '@/components/light';
 import CountdownAndStats from '@/components/CountdownAndStats';
 import DecorativeOverlay from '@/components/DecorativeOverlay';
+import CircularGallery from '@/components/CircularGallery'
+
 
 // Dynamically import components to avoid hydration issues
 const HeroSection = dynamic(() => import('@/components/HeroSection'), { ssr: false });
@@ -57,24 +59,22 @@ export default function Home() {
         backgroundAttachment: 'fixed',
       }}
     >
-      {/* Parallax background.png layer - disappears quickly after scrolling */}
-      {scrollY < 600 && (
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: "url('/background.png')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'top center',
-            backgroundRepeat: 'no-repeat',
-            transform: `translateY(${-scrollY * 2}px)`,
-            willChange: 'transform',
-            zIndex: 1,
-            top: 0,
-            height: '100vh',
-            opacity: Math.max(0, 1 - scrollY / 400),
-          }}
-        />
-      )}
+      {/* Parallax background.png layer - smooth parallax effect */}
+      <div 
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          backgroundImage: "url('/background.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          transform: `translate3d(0, ${scrollY * 0.3}px, 0) scale(1.05)`,
+          willChange: 'transform',
+          zIndex: 1,
+          opacity: Math.max(0, 1 - scrollY / 1500),
+          transition: 'transform 0.1s ease-out',
+          backfaceVisibility: 'hidden',
+        }}
+      />
       {showSplash ? (
         <SplashScreen 
           onComplete={handleSplashComplete}
@@ -89,6 +89,10 @@ export default function Home() {
           {/* Removed annoying overlay */}
           <div className="flex-1 flex flex-col items-center justify-center z-20 px-4 sm:px-6 lg:px-8 w-full">
             <HeroSection />
+          </div>
+
+          <div style={{ height: '600px', position: 'relative' }}>
+               <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} scrollEase={0.02}/>
           </div>
 
           {/* Countdown and Stats (separated component) */}

@@ -5,8 +5,10 @@ import { useEffect, useState, useRef } from 'react';
 import BlurText from "./BlurText";
 import SimpleTargetCursor from './SimpleTargetCursor';
 import ScrambleText from './ScrambleText';
-import VariableProximityText from './VariableProximity';
-import './VariableProximity.css';
+import ScrollReveal from './ScrollReveal.jsx';
+import './ScrollReveal.css';
+
+
 
 const HeroSection = () => {
   // Apply theme preference at component mount (user requested theme script inside HeroSection)
@@ -174,26 +176,46 @@ const HeroSection = () => {
         </div>
       </section>
 
-      {/* Theme Section - Standalone section after hero */}
-      <section className="relative min-h-screen w-full flex items-center justify-center py-20 px-4 z-50">
-        <div className="w-full max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-8 sm:mb-12 text-white drop-shadow-2xl">
-            <BlurText
-              text="THEME"
-              fontFamily="Boldose, sans-serif"
-              className="theme-heading"
-            />
-          </h1>
+     {/* Theme Section - Standalone section after hero */}
+<section className="relative min-h-screen w-full flex items-center justify-center py-20 px-4 z-50">
+  <div className="w-full max-w-6xl mx-auto text-center">
+    {/* THEME Heading - Larger and Silvery White */}
+    <ScrollReveal
+      text="THEME"
+      containerClassName="theme-heading-container mb-16"
+      textClassName="theme-heading-text"
+      rotationEnd="top center"
+      wordAnimationEnd="top center"
+    />
 
-          <div className="text-lg sm:text-xl md:text-2xl leading-relaxed sm:leading-loose text-white/90 drop-shadow-lg">
-            <BlurText
-              text="Kashish embraces Coachella's vibrant spirit, chanelling its iconic spirit of boundless creativity and authentic self-expression. This theme is a deliberate reflection of our shared core values: a celebration of diverse musical artistry, a platform for bold visual and performance creativity, and, most importantly, the power of building a vibrant, inclusive community. By fusing Kashish's unique identity with Coachella's legendary energy, we create an unforgettable experience where every moment is designed to inspire connection and collective joy."
-              fontFamily="Lato, sans-serif"
-              className="theme-description"
-            />
-          </div>
-        </div>
-      </section>
+    {/* Theme Description - Larger and Silvery White */}
+    <div className="max-w-6xl mx-auto">
+      <ScrollReveal
+        text="Kashish embraces Coachella's vibrant spirit, chanelling its iconic spirit of boundless creativity and authentic self-expression."
+        textClassName="theme-desc-text text-xl md:text-2xl lg:text-3xl leading-relaxed"
+        containerClassName="theme-desc-container mb-8 text-center"
+        rotationEnd="top center"
+        wordAnimationEnd="top center"
+      />
+      
+      <ScrollReveal
+        text="This theme is a deliberate reflection of our shared core values: a celebration of diverse musical artistry, a platform for bold visual and performance creativity, and, most importantly, the power of building a vibrant, inclusive community."
+        textClassName="theme-desc-text text-xl md:text-2xl lg:text-3xl leading-relaxed"
+        containerClassName="theme-desc-container mb-8 text-center"
+        rotationEnd="top center"
+        wordAnimationEnd="top center"
+      />
+      
+      <ScrollReveal
+        text="By fusing Kashish's unique identity with Coachella's legendary energy, we create an unforgettable experience where every moment is designed to inspire connection and collective joy."
+        textClassName="theme-desc-text text-xl md:text-2xl lg:text-3xl leading-relaxed"
+        containerClassName="theme-desc-container text-center"
+        rotationEnd="top center"
+        wordAnimationEnd="top center"
+      />
+    </div>
+  </div>
+</section>
     </>
   );
 };

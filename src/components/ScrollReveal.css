@@ -1,0 +1,114 @@
+.scroll-reveal {
+  margin: 20px 0;
+}
+
+.scroll-reveal-text {
+  font-family: 'Lato', var(--font-sans), Arial, sans-serif;
+  text-align: left;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto;
+  width: 100%;
+  word-break: break-word;
+  padding: 0 0.5rem;
+}
+
+/* ===== THEME SECTION STYLES ===== */
+.theme-heading-container {
+  width: 100%;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.theme-heading-text {
+  color: #f8f8ff;
+  font-family: var(--font-baldonse), 'Boldose', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 6rem); /* Reduced size */
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, 
+    #ffffff 0%, 
+    #e8e8e8 25%, 
+    #c0c0c0 50%, 
+    #e8e8e8 75%, 
+    #ffffff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.6),
+    0 0 60px rgba(255, 255, 255, 0.4);
+}
+
+.theme-desc-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.theme-desc-text {
+  font-family: 'Lato', var(--font-sans), Arial, sans-serif;
+  text-align: center;
+  font-size: clamp(1.2rem, 3vw, 1.8rem); /* Reduced size */
+  line-height: 1.4;
+  font-weight: 400;
+  background: linear-gradient(135deg, 
+    #f8f8f8 0%, 
+    #d0d0d0 50%, 
+    #f8f8f8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.5),
+    0 0 40px rgba(255, 255, 255, 0.3);
+  margin: 0 auto;
+  width: 100%;
+  word-break: break-word;
+  padding: 0 1rem;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Scroll reveal animations */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.word.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep old coachella styles for backup */
+.coachella-desc-text {
+  font-family: 'Lato', var(--font-sans), Arial, sans-serif;
+  text-align: left;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto;
+  width: 100%;
+  word-break: break-word;
+  padding: 0 0.5rem;
+}
+
+.coachella-heading-text {
+  color: #f8f8ff;
+  font-family: 'Boldose', 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
