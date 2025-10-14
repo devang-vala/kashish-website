@@ -1,6 +1,7 @@
 import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import FixedInstaIcon from "@/components/FixedInstaIcon";
+import { AuthProvider } from "@/context/AuthContext";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -94,7 +95,7 @@ export default function RootLayout({ children }) {
         style={{ fontFamily: 'var(--font-lato)' }}
         suppressHydrationWarning
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <FixedInstaIcon />
       </body>
     </html>
