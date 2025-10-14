@@ -1,33 +1,41 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { user, sendOtp, verifyOtpLink } = useAuth();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (user) window.location.href = "/profile";
+  }, [user]);
+
+  // Handle when user opens the verification link
+  useEffect(() => {
+    verifyOtpLink();
+  }, [verifyOtpLink]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await register(email, password);
+      await sendOtp(email);
     } catch (err) {
-      console.error(err);
+      alert(err.message);
     }
   };
 
   return (
     <div className="p-6">
-      <h1>Register</h1>
+      <h1>Register via OTP</h1>
       <form onSubmit={handleSubmit}>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
         <input
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-          type="password"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="College Email"
+          required
         />
-        <button type="submit">Register</button>
+        <button type="submit">Send OTP Link</button>
       </form>
     </div>
   );

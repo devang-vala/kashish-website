@@ -1,4 +1,3 @@
-// src/app/api/auth/login/route.js
 import { db } from "@/lib/firebaseClient";
 import { doc, getDoc } from "firebase/firestore";
 
