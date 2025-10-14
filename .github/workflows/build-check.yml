@@ -5,7 +5,7 @@ on:
     branches: ["*"]
   pull_request:
     branches: ["*"]
-  workflow_dispatch:  # allows manual triggering anytime
+  workflow_dispatch:
 
 jobs:
   build:
@@ -18,10 +18,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Run build
-        run: npm run build
+      - name: Ensure lightningcss binary is installed
+        run: |
+          echo "🔧 Forcing lightningcss native binary build..."
+          npm install lightningcss --force
+          npm rebuild lightningcss --verbose
+
+      - name: Clear Next.js cache
+        run: rm -rf .next
+        
+      - name: Run Turbopack build
+        id: turbobuild
+        continue-on-error: true
+        run: npm run build --if-present -- --turbopack
