@@ -14,7 +14,7 @@ const lato = Lato({
 });
 
 const headingFont = localFont({
-  src: '../app/fonts/Boldonse-Regular.ttf',
+  src: '../../app/fonts/Boldonse-Regular.ttf',
 });
 
 export default function ZoomParallax({ classes }) {
@@ -31,7 +31,7 @@ export default function ZoomParallax({ classes }) {
   const scale5 = useTransform(scrollYProgress, [0, 1], [1, 9]);
 
   const pictures = [
-    { src: "/coachella7.png", scale: scale1, classes: "relative w-[25%] h-[25%] opacity-[0.8]" },
+    { src: "/coachella7.png", scale: scale1, classes: "relative w-[25%] h-[25%]" },
     { src: "/coachella2.png", scale: scale2, classes: "relative top-[-30%] left-[5%] w-[35%] h-[30%]" },
     { src: "/coachella3.png", scale: scale3, classes: "relative top-[-29%] left-[-25%] w-[20%] h-[28%]" },
     { src: "/coachella1.png", scale: scale2, classes: "relative left-[27.5%] w-[25%] h-[25%]" },
@@ -42,6 +42,7 @@ export default function ZoomParallax({ classes }) {
 
   return (
     <section ref={container} className={cn("relative h-[200vh] w-full", classes)}>
+      {/* Zooming section */}
       <div className="sticky top-0 h-screen overflow-hidden">
         {pictures.map(({ src, scale, classes }, index) => (
           <motion.div
@@ -49,21 +50,34 @@ export default function ZoomParallax({ classes }) {
             style={{ scale }}
             className="absolute top-0 flex h-full w-full items-center justify-center"
           >
-            <div className={`bg-zinc-200 dark:bg-zinc-800 ${classes}`}>
+            <div className={`relative ${classes}`}>
+              {/* Background Image */}
               <Image
                 src={src}
                 fill
                 alt={`Coachella scene ${index + 1}`}
                 className="object-cover h-full w-full"
               />
+
+              {/* 🖤 Dark overlay + slight blur for coachella7 */}
+              {src === "/coachella7.png" && (
+                <div
+                  className="absolute inset-0 z-20 pointer-events-none"
+                  style={{
+                    backgroundColor: "rgba(0,0,0,0.5)",
+                    backdropFilter: "blur(0.4px) brightness(75%)",
+                    WebkitBackdropFilter: "blur(0.4px) brightness(75%)",
+                  }}
+                />
+              )}
             </div>
           </motion.div>
         ))}
       </div>
 
+      {/* Content Section */}
       <div className="h-[100vh] leading-[0]">
         <div className="relative w-full min-h-screen text-white overflow-hidden">
-
           <div className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-6 sm:px-10 md:px-16 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
 
             {/* Left Text Section */}
