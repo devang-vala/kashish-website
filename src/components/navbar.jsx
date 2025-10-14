@@ -15,7 +15,7 @@ const Navbar = () => {
       // Start transition at 30vh, complete at 100vh (faster transition)
       const startScroll = window.innerHeight * 0.3;
       const endScroll = window.innerHeight;
-      
+
       if (scrollY < startScroll) {
         setScrollProgress(0);
       } else if (scrollY > endScroll) {
@@ -43,23 +43,26 @@ const Navbar = () => {
     <>
       {/* Navbar - Smoothly transitions from center to left */}
       <nav className="fixed top-0 left-0 right-0 z-50">
-        <div 
+        <div
           className="transition-all duration-700 ease-in-out"
           style={{
             padding: '20px',
           }}
         >
-          <div 
+          <div
             className="transition-all duration-700 ease-in-out rounded-full shadow-lg backdrop-blur-lg"
             style={{
-             background: scrollProgress > 0
-  ? `linear-gradient(to right, 
-      rgb(103, 232, 249),  /* from-cyan-300 */
-      rgb(96, 165, 250),   /* via-blue-400 */
-      rgb(168, 85, 247))`  /* to-purple-500 */
-  : 'transparent',
+      //         background: scrollProgress > 0
+      //           ? `linear-gradient(to right, 
+      // rgb(103, 232, 249),  /* from-cyan-300 */
+      // rgb(96, 165, 250),   /* via-blue-400 */
+      // rgb(168, 85, 247))`  /* to-purple-500 */
+      //           : 'transparent',
+              background: scrollProgress > 0
+              ? 'linear-gradient(to right, #a855f7, #ec4899)':'transparent',
+              backdropFilter: scrollProgress > 0 ? 'blur(20px)' : 'blur(10px)',
               border: scrollProgress > 0
-                ? '2px solid rgba(255, 255, 255, 0.2)' 
+                ? '2px solid rgba(255, 255, 255, 0.2)'
                 : '1px solid rgba(255, 255, 255, 0.1)',
               height: scrollProgress > 0 ? '60px' : '80px',
               width: scrollProgress > 0 ? 'fit-content' : '100%',
@@ -67,8 +70,8 @@ const Navbar = () => {
               marginLeft: `${50 - (scrollProgress * 50)}%`,
               transform: `translateX(-${50 - (scrollProgress * 50)}%)`,
             }}
-          > 
-            <div 
+          >
+            <div
               className="flex items-center transition-all duration-1000 ease-in-out h-full"
               style={{
                 padding: scrollProgress > 0 ? '0 24px' : '0 32px',
@@ -76,7 +79,7 @@ const Navbar = () => {
               }}
             >
               {/* Navigation Links */}
-              <div 
+              <div
                 className="flex items-center transition-all duration-700 ease-in-out"
                 style={{
                   gap: scrollProgress > 0 ? '12px' : '48px',
@@ -91,7 +94,7 @@ const Navbar = () => {
                     style={{
                       fontSize: scrollProgress > 0 ? '14px' : '16px',
                       padding: scrollProgress > 0 ? '8px 16px' : '12px 28px',
-                      background: activeItem === item.href 
+                      background: activeItem === item.href
                         ? 'white'
                         : 'transparent',
                       color: activeItem === item.href
@@ -141,11 +144,10 @@ const Navbar = () => {
                       setActiveItem(item.href);
                       setIsMobileMenuOpen(false);
                     }}
-                    className={`block py-3 text-base font-medium transition-all duration-300 ${
-                      activeItem === item.href 
-                        ? 'text-gray-900 bg-gray-100 rounded-lg px-4' 
-                        : 'text-gray-600 hover:text-gray-900 px-4'
-                    }`}
+                    className={`block py-3 text-base font-medium transition-all duration-300 ${activeItem === item.href
+                      ? 'text-gray-900 bg-gray-100 rounded-lg px-4'
+                      : 'text-gray-600 hover:text-gray-900 px-4'
+                      }`}
                   >
                     {item.name}
                   </Link>
