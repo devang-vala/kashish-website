@@ -24,26 +24,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      # ⚙️ Fix for missing lightningcss binary on Linux runners
       - name: Ensure lightningcss binary is installed
         run: |
           echo "🔧 Forcing lightningcss native binary build..."
           npm install lightningcss --force
           npm rebuild lightningcss --verbose
 
-      # 🧹 Optional cleanup
       - name: Clear Next.js cache
         run: rm -rf .next
-
-      # 🚀 Try Turbopack first
+        
       - name: Run Turbopack build
         id: turbobuild
         continue-on-error: true
         run: npm run build --if-present -- --turbopack
-
-      # 🔁 Retry fallback if Turbopack fails
-      - name: Retry with Webpack
-        if: steps.turbobuild.outcome != 'success'
-        run: |
-          echo "⚠️ Turbopack build failed — retrying with Webpack..."
-          npm run build --no-turbo
