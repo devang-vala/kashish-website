@@ -53,7 +53,7 @@ const MusicPlayer = ({ soundEnabled = true }) => {
 
   return (
     <>
-      <audio ref={audioRef} src="/music.mp3" loop />
+      <audio ref={audioRef} src="./music.mp3" loop />
       <button
         onClick={togglePlay}
         className="fixed bottom-5 right-5 z-20 bg-white/30 hover:bg-white/50 rounded-full p-3 shadow-lg backdrop-blur-md"
