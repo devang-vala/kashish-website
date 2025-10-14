@@ -1,28 +1,31 @@
-// app/components/HeroSection.jsx
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
 import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BlurText from "./BlurText";
 import SimpleTargetCursor from './SimpleTargetCursor';
 import ScrambleText from './ScrambleText';
 import ScrollReveal from './ScrollReveal.jsx';
 import './ScrollReveal.css';
 
-// Local font for headings - EXACTLY like in AboutPage
+// Register GSAP plugin
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 const headingFont = localFont({
   src: '../app/fonts/Boldonse-Regular.ttf',
 });
 
-// Google font for body - EXACTLY like in AboutPage
 const bodyFont = Lato({
   subsets: ['latin'],
   weight: ['400', '700'],
 });
 
 const HeroSection = () => {
-  // Apply theme preference at component mount
   useEffect(() => {
     try {
       const t = localStorage.getItem('theme');
@@ -31,140 +34,143 @@ const HeroSection = () => {
       } else {
         document.documentElement.classList.remove('dark');
       }
-    } catch (e) {
-      // ignore
-    }
+    } catch (e) {}
   }, []);
 
   const [isClient, setIsClient] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [parallaxOffset, setParallaxOffset] = useState(0);
+  const [hideHero, setHideHero] = useState(false);
+  const kashishWrapperRef = useRef(null);
   const videoRef = useRef(null);
 
-  // Hydration-safe: mark client-side rendering
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  useEffect(() => setIsClient(true), []);
 
-  // Track scroll progress for KASHISH text transition and parallax effect
+  // Use IntersectionObserver to detect when hero section is out of view
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const startScroll = window.innerHeight * 0.3;
-      const endScroll = window.innerHeight;
-      
-      if (scrollY < startScroll) {
-        setScrollProgress(0);
-      } else if (scrollY > endScroll) {
-        setScrollProgress(1);
-      } else {
-        const progress = (scrollY - startScroll) / (endScroll - startScroll);
-        setScrollProgress(progress);
+    if (!isClient || typeof window === 'undefined') return;
+
+    const heroSection = document.querySelector('.hero');
+    if (!heroSection) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          console.log('Hero visible:', entry.isIntersecting, 'Ratio:', entry.intersectionRatio);
+          // Hide hero elements when section is less than 50% visible
+          setHideHero(entry.intersectionRatio < 0.5);
+        });
+      },
+      {
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+        root: null, // viewport
       }
-      
-      setParallaxOffset(scrollY);
+    );
+
+    observer.observe(heroSection);
+
+    return () => {
+      observer.disconnect();
     };
+  }, [isClient]);
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Video setup
+  // GSAP ScrollTrigger for parallax effects on theme text (in page.js now)
   useEffect(() => {
-    const setupVideo = async () => {
-      if (videoRef.current) {
-        try {
-          console.log('Video setup ready - add video file later');
-        } catch (err) {
-          console.log('Video setup complete');
-        }
+    if (!isClient || typeof window === 'undefined') return;
+
+    const timer = setTimeout(() => {
+      // Clear any existing ScrollTriggers
+      ScrollTrigger.getAll().forEach(st => st.kill());
+
+      // Add parallax to theme section content
+      const themeTexts = document.querySelectorAll('.theme-text');
+      if (themeTexts.length > 0) {
+        gsap.fromTo(themeTexts,
+          { y: 50, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.15,
+            duration: 1,
+            scrollTrigger: {
+              trigger: '.section-theme',
+              start: 'top 80%',
+              end: 'top 50%',
+              scrub: 1,
+              markers: false,
+            }
+          }
+        );
       }
+
+      ScrollTrigger.refresh();
+    }, 500);
+
+    return () => {
+      clearTimeout(timer);
+      ScrollTrigger.getAll().forEach(st => st.kill());
     };
-    setupVideo();
+  }, [isClient]);
+
+  useEffect(() => {
+    if (videoRef.current) console.log('Video setup ready - add video file later');
   }, []);
 
   return (
     <div className={bodyFont.className}>
-      {/* Target Cursor */}
-      <SimpleTargetCursor 
-        spinDuration={2}
-        hideDefaultCursor={true}
-      />
+      <SimpleTargetCursor spinDuration={2} hideDefaultCursor={true} />
 
-      {/* Hero Video/Image Section */}
-      <section className="relative h-screen w-full overflow-hidden">
-        <div className="absolute inset-0 w-full h-full z-0">
-          {/* Background handled globally */}
-        </div>
+      {/* Hero Section with padding below navbar */}
+      <section className="hero relative h-screen w-full overflow-hidden pt-24 ">
+        <div className="absolute inset-0 w-full h-full z-0"></div>
 
-        {/* Main Title Section */}
+        {/* Title - will hide on scroll */}
         <div 
-          className="fixed top-20 sm:top-24 md:top-32 z-20 flex flex-col items-center px-4 transition-all duration-700 ease-in-out w-full"
+          ref={kashishWrapperRef}
+          className="fixed z-20 flex flex-col items-center px-4 transition-all duration-500"
           style={{
-            left: `${50 + (scrollProgress * 35)}%`,
-            transform: `translateX(-50%) scale(${1 - (scrollProgress * 0.65)})`,
+            left: '50%',
+            top: '4rem',
+            transform: 'translateX(-50%)',
+            opacity: hideHero ? 0 : 1,
+            pointerEvents: hideHero ? 'none' : 'auto',
           }}
         >
           {/* KASHISH Title */}
-          <div className="text-center mb-6  cursor-pointer">
+          <div className="kashish-title mb-6 cursor-pointer text-center">
             <h1 
-              className="text-6xl sm:text-8xl md:text-9xl lg:text-[4rem] xl:text-[6rem] 2xl:text-[10rem] font-black tracking-tight leading-none"
+              className="font-black tracking-tight leading-none"
               style={{ 
                 fontFamily: headingFont.style.fontFamily,
+                fontSize: 'clamp(4rem, 10vw, 10rem)',
               }}
             >
               <ScrambleText 
-  text="KASHISH"
-  scrambleSpeed={30}
-  scrambleWords={['SVNIT', 'KOLLEGE', 'FRESHERS', 'FEST']}
-  className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500"
-/>
-</h1>
-</div>
+                text={"KASHISH"}
+                scrambleSpeed={30}
+                scrambleWords={['SVNIT', 'COLLEGE', 'FRESHERS', 'FEST']}
+                className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] text-center"
+              />
 
-{/* 2k25 with disco balls */}
-<div className="text-center mb-6 cursor-pointer flex items-center justify-center mt-4 sm:mt-6"> {/* Added margin-top */}
-  <img 
-    src="/disco.png" 
-    alt="" 
-    className="w-16 sm:w-20 md:w-24 lg:w-32 xl:w-36 pointer-events-none"
-    style={{
-      opacity: 0.85,
-      animation: 'discoSwing 3s ease-in-out infinite 0.5s, discoSpin 8s linear infinite reverse',
-      filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
-      marginRight: '2rem',
-    }}
-  />
-  
-  <h2 
-    className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-wide"
-    style={{ 
-      fontFamily: headingFont.style.fontFamily,
-    }}
-  >
-    <ScrambleText 
-      text="2k25"
-      scrambleSpeed={30}
-      scrambleWords={['2k24', '2k23', '2k22', '2k21', '2k20', '2k19', '2k18']}
-      className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500"
-    />
-  </h2>
-            <img 
-              src="/disco.png" 
-              alt="" 
-              className="w-16 sm:w-20 md:w-24 lg:w-32 xl:w-36 pointer-events-none"
-              style={{
-                opacity: 0.85,
-                animation: 'discoSwing 3s ease-in-out infinite 0.5s, discoSpin 8s linear infinite reverse',
-                filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
-                marginLeft: '2rem',
-              }}
-            />
+
+            </h1>
+          </div>
+
+          {/* 2k25 Text */}
+          <div className="mb-6 cursor-pointer flex items-center justify-center mt-4 sm:mt-6">
+            <h2 
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-wide"
+              style={{ fontFamily: headingFont.style.fontFamily }}
+            >
+              <ScrambleText 
+                text="2k25"
+                scrambleSpeed={30}
+                scrambleWords={['2k24', '2k23', '2k22', '2k21', '2k20', '2k19', '2k18']}
+                className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500"
+              />
+            </h2>
           </div>
           
-          {/* The Ultimate Fresher's Experience */}
-          <div className="text-center max-w-3xl px-4">
+          {/* Tagline */}
+          <div className="max-w-3xl px-4 text-center">
             <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-light text-white/95 leading-tight drop-shadow-2xl">
               <div>The Ultimate</div>
               <div>Fresher's Experience</div>
@@ -172,46 +178,27 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Theme Section */}
-      <section className="relative min-h-screen w-full flex items-center justify-center py-20 px-4 z-50">
-        <div className="w-full max-w-6xl mx-auto text-center">
-          {/* THEME Heading */}
-          <ScrollReveal
-            text="THEME"
-            containerClassName="theme-heading-container mb-16"
-            textClassName="theme-heading-text"
-            rotationEnd="top center"
-            wordAnimationEnd="top center"
+        {/* Single Disco Ball - Fixed position, hides on scroll */}
+        <div 
+          className="fixed z-20 transition-all duration-500"
+          style={{
+            left: '50%',
+            top: '75vh',
+            transform: 'translateX(-50%)',
+            opacity: hideHero ? 0 : 1,
+          }}
+        >
+          <img 
+            src="/disco.png" 
+            alt="Disco ball" 
+            className="disco-ball w-20 sm:w-24 md:w-28 lg:w-32 xl:w-40 pointer-events-none"
+            style={{
+              opacity: 0.85,
+              animation: 'discoSwing 3s ease-in-out infinite 0.5s, discoSpin 8s linear infinite',
+              filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))',
+            }}
           />
-
-          {/* Theme Description */}
-          <div className="max-w-6xl mx-auto">
-            <ScrollReveal
-              text="Kashish embraces Coachella's vibrant spirit, chanelling its iconic spirit of boundless creativity and authentic self-expression."
-              textClassName="theme-desc-text"
-              containerClassName="theme-desc-container mb-8 text-center"
-              rotationEnd="top center"
-              wordAnimationEnd="top center"
-            />
-            
-            <ScrollReveal
-              text="This theme is a deliberate reflection of our shared core values: a celebration of diverse musical artistry, a platform for bold visual and performance creativity, and, most importantly, the power of building a vibrant, inclusive community."
-              textClassName="theme-desc-text"
-              containerClassName="theme-desc-container mb-8 text-center"
-              rotationEnd="top center"
-              wordAnimationEnd="top center"
-            />
-            
-            <ScrollReveal
-              text="By fusing Kashish's unique identity with Coachella's legendary energy, we create an unforgettable experience where every moment is designed to inspire connection and collective joy."
-              textClassName="theme-desc-text"
-              containerClassName="theme-desc-container text-center"
-              rotationEnd="top center"
-              wordAnimationEnd="top center"
-            />
-          </div>
         </div>
       </section>
     </div>
