@@ -6,7 +6,7 @@
 
 | Layer | Technology |
 |-------|-------------|
-| **Frontend** | Next.js 14 (App Router) |
+| **Frontend** | Next.js 14 (App Router)|
 | **Styling** | Tailwind CSS + Framer Motion |
 | **Deployment** | Vercel |
 | **Database (optional)** | Supabase / Firebase |

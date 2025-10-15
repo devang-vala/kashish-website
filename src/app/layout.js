@@ -1,6 +1,8 @@
 import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
 import FixedInstaIcon from "@/components/FixedInstaIcon";
+import { AuthProvider } from "@/context/AuthContext";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -14,6 +16,13 @@ const baldonse = Bebas_Neue({
   subsets: ["latin"],
   weight: ["400"],
 });
+
+const myCustomFont = localFont({
+  src: "./fonts/Strong Matrix Display.otf", // relative path from this file
+  variable: "--font-myfont",
+  display: "swap", // improves performance
+});
+
 
 export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
@@ -88,13 +97,14 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
+        <link rel="preload" as="video" href="/loader.mp4" type="video/mp4" />
       </head>
       <body
-        className={`${lato.variable} ${baldonse.variable} antialiased`}
-        style={{ fontFamily: 'var(--font-lato)' }}
+        className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} antialiased`}
+        style={{ fontFamily: 'var(--font-mycustom)' }}
         suppressHydrationWarning
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <FixedInstaIcon />
       </body>
     </html>

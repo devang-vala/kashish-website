@@ -3,10 +3,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+html {
+  font-family: var(--font-myfont);
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: #000;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
 .text-silvery-white {
   color: #f8f8ff; /* Silvery white color */
 }
 
+/* Parallax Overlay Styles */
+.parallax-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
 
 :root {
   --font-heading: var(--font-baldonse);
@@ -159,7 +187,7 @@ h4, h5, .section-heading {
   animation-delay: -5s;
   animation-duration: 20s;
 }
-.coachella-section h2,.coachella-section h1{
+.coachella-section h2,.coachella-section h1,.white-text{
   color:#fff;
 }
 @keyframes move-forever {
@@ -283,46 +311,12 @@ h4, h5, .section-heading {
   }
 }
 
-@keyframes scroll-infinite {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-100% / 3));
-  }
-}
-
-.animate-scroll-infinite {
-  animation: scroll-infinite 40s linear infinite;
-}
-
-.animate-scroll-infinite.paused {
-  animation-play-state: paused;
-}
-
+/* Custom animations */
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
 
 .animate-glow {
   animation: glow 2s ease-in-out infinite;
-}
-
-/* Custom scrollbar for party vibe */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #000;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #ff00ff, #00ffff);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #ff00ff, #ffff00);
 }
 
