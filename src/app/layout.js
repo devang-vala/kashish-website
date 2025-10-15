@@ -1,15 +1,19 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import FixedInstaIcon from "@/components/FixedInstaIcon";
+import { AuthProvider } from "@/context/AuthContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const lato = Lato({
+  variable: "--font-lato",
   subsets: ["latin"],
+  weight: ["300", "400", "700", "900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Using Bebas Neue as alternative to Baldonse - similar bold display font
+const baldonse = Bebas_Neue({
+  variable: "--font-baldonse",
   subsets: ["latin"],
+  weight: ["400"],
 });
 
 export const metadata = {
@@ -78,21 +82,20 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta
-          name="google-site-verification"
-          content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k"
-        />
+        <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${lato.variable} ${baldonse.variable} antialiased`}
+        style={{ fontFamily: 'var(--font-lato)' }}
+        suppressHydrationWarning
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <FixedInstaIcon />
       </body>
     </html>

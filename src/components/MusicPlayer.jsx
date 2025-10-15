@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Music } from "lucide-react";
 
-const MusicPlayer = () => {
+const MusicPlayer = ({ soundEnabled = true }) => {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -10,32 +10,30 @@ const MusicPlayer = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Try to autoplay on page load
-    audio.play()
-      .then(() => setIsPlaying(true))
-      .catch(() => {
-        // Autoplay blocked
-        console.log("Autoplay blocked by browser. Waiting for user interaction...");
-      });
+    // Only auto-play if sound is enabled
+    if (soundEnabled) {
+      const handleFirstInteraction = () => {
+        audio.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {
+            // Silently fail if still blocked
+          });
+        window.removeEventListener("click", handleFirstInteraction);
+        window.removeEventListener("touchstart", handleFirstInteraction);
+        window.removeEventListener("keydown", handleFirstInteraction);
+      };
 
-    // Fallback: auto-play on first interaction
-    const handleFirstInteraction = () => {
-      audio.play().then(() => setIsPlaying(true));
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
-      window.removeEventListener("scroll", handleFirstInteraction);
-    };
+      window.addEventListener("click", handleFirstInteraction, { once: true });
+      window.addEventListener("touchstart", handleFirstInteraction, { once: true });
+      window.addEventListener("keydown", handleFirstInteraction, { once: true });
 
-    window.addEventListener("click", handleFirstInteraction);
-    window.addEventListener("touchstart", handleFirstInteraction);
-    window.addEventListener("scroll", handleFirstInteraction);
-
-    return () => {
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
-      window.removeEventListener("scroll", handleFirstInteraction);
-    };
-  }, []);
+      return () => {
+        window.removeEventListener("click", handleFirstInteraction);
+        window.removeEventListener("touchstart", handleFirstInteraction);
+        window.removeEventListener("keydown", handleFirstInteraction);
+      };
+    }
+  }, [soundEnabled]);
 
   const togglePlay = () => {
     const audio = audioRef.current;
@@ -45,14 +43,17 @@ const MusicPlayer = () => {
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio.play();
-      setIsPlaying(true);
+      audio.play()
+        .then(() => setIsPlaying(true))
+        .catch((error) => {
+          console.log("Audio play failed:", error.message);
+        });
     }
   };
 
   return (
     <>
-      <audio ref={audioRef} src="/music.mp3" loop />
+      <audio ref={audioRef} src="./music.mp3" loop />
       <button
         onClick={togglePlay}
         className="fixed bottom-5 right-5 z-20 bg-white/30 hover:bg-white/50 rounded-full p-3 shadow-lg backdrop-blur-md"
