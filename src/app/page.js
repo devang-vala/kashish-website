@@ -78,7 +78,7 @@ export default function Home() {
               <div className="text-center mb-12">
                 <h2 
                   className="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mb-4"
-                  style={{ fontFamily: 'var(--font-baldonse)' }}
+                  style={{ fontFamily: 'var(--font-myfont)' }}
                 >
                   THEME
                 </h2>
