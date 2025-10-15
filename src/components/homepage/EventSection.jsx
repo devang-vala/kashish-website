@@ -150,7 +150,7 @@ function EventSection() {
 
             {/* Checkout More Card - Remaining width */}
             <div 
-              className="relative top-[2%] w-[20%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
+              className="relative w-[20%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
               style={{
                 background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
                 transform: `translateY(${-checkoutParallax}px)`,
