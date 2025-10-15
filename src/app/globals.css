@@ -201,7 +201,7 @@ h4, h5, .section-heading {
   animation-delay: -5s;
   animation-duration: 20s;
 }
-.coachella-section h2,.coachella-section h1{
+.coachella-section h2,.coachella-section h1,.white-text{
   color:#fff;
 }
 @keyframes move-forever {
