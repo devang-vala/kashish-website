@@ -7,6 +7,8 @@ import Navbar from '@/components/navbar';
 import LightRays from '@/components/light.jsx'; // Assuming LightRays is the component for light effects
 import EventGrid from '@/components/EventGrid'; // New component
 import { FiCalendar, FiArrowLeft } from 'react-icons/fi'; // Icons for visual appeal
+// import ContactSection from "@/components/Glass_effect/ContactSection";
+
 
 // Dynamically import components
 const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });

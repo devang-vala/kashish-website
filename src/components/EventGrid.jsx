@@ -20,7 +20,8 @@ const ALL_EVENTS = [
     description: 'A comprehensive musical competition featuring various genres. Prizes for the top three acts. Contact: John Doe (9876543210).',
     prize: '₹20,000 + Merch',
     coordinator: 'John Doe',
-    contact: '9876543210'
+    contact: '9876543210',
+    image: '/coachella3.png',
   },
   {
     id: 2,
@@ -35,7 +36,8 @@ const ALL_EVENTS = [
     description: 'A fast-paced coding competition where teams develop innovative solutions. Rules include strict time limits and theme-based development. Contact: Jane Smith (9998887776).',
     prize: '₹30,000 + Internship Opps',
     coordinator: 'Jane Smith',
-    contact: '9998887776'
+    contact: '9998887776',
+    image: '/coachella2.png',
   },
   {
     id: 3,
@@ -50,7 +52,8 @@ const ALL_EVENTS = [
     description: 'A high-energy, open-style dance battle. Judges will score based on originality, technique, and musicality. Contact: Mike Ross (9000111222).',
     prize: 'Trophy + ₹15,000',
     coordinator: 'Mike Ross',
-    contact: '9000111222'
+    contact: '9000111222',
+    image: '/coachella1.png',
   },
   {
     id: 4,
@@ -65,7 +68,8 @@ const ALL_EVENTS = [
     description: 'Participants will create a painting based on a surprise theme announced at the start. All materials provided. Contact: Rachel Green (9900990099).',
     prize: 'Art Kit + ₹10,000',
     coordinator: 'Rachel Green',
-    contact: '9900990099'
+    contact: '9900990099',
+    image: '/coachella4.png',
   },
   {
     id: 5,
@@ -80,7 +84,8 @@ const ALL_EVENTS = [
     description: 'Present your research on AI, Blockchain, or Sustainable Tech. Best presentations win. Contact: Donna Paulsen (9112233445).',
     prize: 'Certificate + ₹12,000',
     coordinator: 'Donna Paulsen',
-    contact: '9112233445'
+    contact: '9112233445',
+    image: '/coachella5.png',
   },
   // Add more events...
 ];
