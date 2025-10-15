@@ -23,6 +23,12 @@ const myCustomFont = localFont({
   display: "swap", // improves performance
 });
 
+const biotrons = localFont({
+  src: "./fonts/Biotrons.otf",
+  variable: "--font-biotrons",
+  display: "swap",
+});
+
 
 export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
@@ -98,10 +104,10 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
         <link rel="preload" as="video" href="/loader.mp4" type="video/mp4" />
+        
       </head>
       <body
-        className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} antialiased`}
-        style={{ fontFamily: 'var(--font-mycustom)' }}
+        className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
         suppressHydrationWarning
       >
         <AuthProvider>{children}</AuthProvider>
