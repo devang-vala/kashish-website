@@ -40,12 +40,12 @@ export default function Landing() {
         style={{
           width: 'auto',
           height: 'auto',
-          maxWidth: '104vw',
-          maxHeight: '104vh',
+          maxWidth: '55vw',
+          maxHeight: '55vh',
           objectFit: 'contain',
           animation: 'fadeIn 2s ease-in-out forwards',
           opacity: 0,
-          transition: 'transform 0.3s ease-out'
+          transition: 'transform 0.2s ease-out'
         }}
       />
 
