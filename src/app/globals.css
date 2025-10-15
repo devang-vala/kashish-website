@@ -9,7 +9,6 @@ html {
   scroll-behavior: smooth;
   overflow-y: scroll;
   height: 100%;
-  font-family: var(--font-myfont);
 }
 
 body {
@@ -17,6 +16,13 @@ body {
   /* overflow-x: hidden;*/
   background-color: #000;
   /* Background is now handled by ParallaxOverlay component */
+}
+
+.font-biotrons {
+  font-family: var(--font-biotrons), sans-serif;
+}
+.font-myfont {
+  font-family: var(--font-myfont), sans-serif;
 }
 
 .snap-container {
@@ -146,7 +152,7 @@ body {
 }
 
 /* Updated Typography with Boldones */
-h1, h2, h3, .hero-title {
+h2, h3, .hero-title {
   font-family: var(--font-heading);
   color: hsl(var(--color-primary));
 }

@@ -12,6 +12,8 @@ module.exports = {
         'heading': ['var(--font-baldonse)', 'sans-serif'],
         'body': ['var(--font-lato)', 'sans-serif'],
         'sans': ['var(--font-lato)', 'sans-serif'],
+      myfont: ["var(--font-myfont)"],
+      biotrons: ["var(--font-biotrons)"],
       },
       colors: {
         'kashish': {
