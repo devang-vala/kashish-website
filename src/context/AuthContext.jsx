@@ -2,12 +2,14 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import {
   onAuthStateChanged,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   sendSignInLinkToEmail,
   signInWithEmailLink,
   signOut,
+  isSignInWithEmailLink,
+  signInWithPopup,
 } from "firebase/auth";
-import { auth, provider, isSignInWithEmailLink } from "@/lib/firebaseClient";
+import { auth, provider } from "@/lib/firebaseClient";
 
 const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
@@ -16,15 +18,22 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  /**
+   * Subscribe to Firebase authentication state.
+   * Updates the user whenever authentication status changes.
+   */
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
       setLoading(false);
     });
-    return unsub;
+    return unsubscribe;
   }, []);
 
-  // Validate email on server before login/register
+  /**
+   * Validate email from server before login/register.
+   * Used for domain whitelisting or admin-only access control.
+   */
   async function checkEmail(email) {
     const res = await fetch("/api/auth/login", {
       method: "POST",
@@ -35,51 +44,83 @@ export function AuthProvider({ children }) {
     if (!data.ok) throw new Error(data.message);
   }
 
-  // OTP-based register/login
+  /**
+   * Standard email-password login.
+   * Verifies if email is allowed before authenticating.
+   */
+  async function login(email, password) {
+    await checkEmail(email);
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    return result.user;
+  }
+  // i would have commented it but for now it works, i will recheck it once again but for now, just in case we want a login with password ya agar requiremnt chanage hui toh, we can quickly implement it. At final stage, the above code shall be removed -aayush
+
+  /**
+   * Sends an OTP link to user's email using Firebase email-link authentication.
+   */
   async function sendOtp(email) {
     await checkEmail(email);
     const actionCodeSettings = {
-      url: `${window.location.origin}/register`,
+      url: `${window.location.origin}/login`,
       handleCodeInApp: true,
     };
     await sendSignInLinkToEmail(auth, email, actionCodeSettings);
     window.localStorage.setItem("emailForSignIn", email);
-    alert("OTP link sent! Check your inbox and open the link on this device.");
+    alert("An OTP link has been sent to your email. Please check your inbox.");
   }
 
-  // Verify OTP from email link
+  /**
+   * Verifies the email link when user clicks from inbox.
+   */
   async function verifyOtpLink() {
     if (!isSignInWithEmailLink(auth, window.location.href)) return false;
     let email = window.localStorage.getItem("emailForSignIn");
     if (!email) {
-      // email = window.prompt("Please confirm your email for verification");
-      // another looc tobe inserted here in furtue
+      email = window.prompt("Please confirm your email for verification");
     }
     await signInWithEmailLink(auth, email, window.location.href);
     window.localStorage.removeItem("emailForSignIn");
-    alert("Email verified successfully!");
+    alert("Email verified successfully.");
     return true;
   }
 
-  // Google OAuth with whitelist
+  /**
+   * Google OAuth login with whitelist enforcement.
+   */
   async function googleLogin() {
-    const result = await signInWithPopup(auth, provider);
-    const email = result.user.email;
     try {
+      const result = await signInWithPopup(auth, provider);
+      const email = result.user.email;
       await checkEmail(email);
+      return result.user;
     } catch (err) {
+      if (err.message.includes("Failed to fetch")) {
+        console.warn("Ignoring transient fetch error after successful login.");
+        return;
+      }
       alert(err.message);
       await signOut(auth);
     }
   }
 
+  /**
+   * Logs out the currently authenticated user.
+   */
   async function logout() {
     await signOut(auth);
   }
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, sendOtp, verifyOtpLink, googleLogin, logout }}
+      value={{
+        user,
+        loading,
+        sendOtp,
+        login,
+        verifyOtpLink,
+        googleLogin,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

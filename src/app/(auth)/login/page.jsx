@@ -3,37 +3,43 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
-  const { login, googleLogin, user } = useAuth();
+  const { sendOtp, verifyOtpLink, googleLogin, user } = useAuth();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
 
   useEffect(() => {
     if (user) window.location.href = "/profile";
   }, [user]);
 
+  useEffect(() => {
+    verifyOtpLink();
+  }, [verifyOtpLink]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login(email, password);
+      await sendOtp(email);
     } catch (err) {
-      console.error(err);
+      alert(err.message);
     }
   };
 
   return (
-    <div className="p-6">
-      <h1>Login</h1>
+    <div>
+      <div className="p-6">
+      <h1>Register via Email</h1>
       <form onSubmit={handleSubmit}>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
         <input
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-          type="password"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="College Email"
+          required
         />
-        <button type="submit">Login</button>
+        <button type="submit">Send Verification Link</button>
       </form>
+    </div>
+    <div className="p-6">
       <button onClick={googleLogin}>Login with Google</button>
+    </div>
     </div>
   );
 }
