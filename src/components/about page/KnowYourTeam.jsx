@@ -140,7 +140,7 @@ export default function KnowYourTeam() {
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <div className="mb-10">
           <h2 className={`${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase bg-gradient-to-r from-[#ec4899] to-[#a78bfa] bg-clip-text text-transparent`}>Know Your Team</h2>
-          <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>Faces behind the vibe. Double-tap (mobile) or double-click (desktop) a card to flip and reveal the details.</p>
+          <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>Faces behind the vibe.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {members.map((m) => (
