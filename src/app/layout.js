@@ -105,7 +105,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
         <link rel="preload" as="video" href="/loader.mp4" type="video/mp4" />
-        
+        <link rel="preload" as="video" href="/loader_mobile.mp4" type="video/mp4" />
       </head>
       <body
         className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
