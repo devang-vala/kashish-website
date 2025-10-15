@@ -11,7 +11,7 @@ function EventSection() {
           style={{ 
             transformOrigin: 'center', 
             fontFamily: 'var(--font-myfont)',
-             fontSize: 'clamp(6rem, 12vw, 24rem)',
+            fontSize: 'clamp(6rem, 12vw, 24rem)',
             color: '#ffffff !important',
             WebkitTextFillColor: '#ffffff',
             textFillColor: '#ffffff'
