@@ -5,6 +5,7 @@ import SplashScreen from "@/components/SplashScreen";
 import EventSection from "@/components/Homepage/EventSection";
 import Landing from "@/components/Homepage/Landing";
 import ThemeRevealSection from "@/components/Homepage/ThemeRevealSection";
+import CountdownAndStats from "@/components/Homepage/CountdownAndStats";
 
 export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
@@ -34,6 +35,7 @@ export default function Home() {
           <Landing />
           <ThemeRevealSection />
           <EventSection />
+          <CountdownAndStats />
         </div>
       )}
     </>

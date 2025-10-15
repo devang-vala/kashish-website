@@ -1,7 +1,6 @@
 import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
-import FixedInstaIcon from "@/components/FixedInstaIcon";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/navbar";
 
@@ -112,7 +111,6 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         <AuthProvider><Navbar/>{children}</AuthProvider>
-        <FixedInstaIcon />
       </body>
     </html>
   );
