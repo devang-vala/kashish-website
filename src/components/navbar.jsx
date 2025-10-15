@@ -16,6 +16,7 @@ export default function Navbar({
   onLogoClick,
 }) {
   const [scrolled, setScrolled] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeId, setActiveId] = useState("")
 
@@ -25,6 +26,7 @@ export default function Navbar({
     const onScroll = () => {
       const y = typeof window !== "undefined" ? window.scrollY : 0
       setScrolled(y > 8)
+      setIsVisible(y > 100) // Navbar becomes visible after scrolling 100px
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
@@ -76,11 +78,17 @@ export default function Navbar({
     }
   }
 
-  const headerBg = scrolled ? "bg-[rgba(0,0,0,0.6)] backdrop-blur-[10px]" : "bg-transparent"
+  const headerBg = scrolled ? "bg-[rgba(0,0,0,0.85)] backdrop-blur-[12px]" : "bg-[rgba(0,0,0,0.6)] backdrop-blur-[8px]"
 
   return (
     <header
-      className={["fixed inset-x-0 top-0 z-50", "border-b border-transparent", headerBg].join(" ")}
+      className={[
+        "fixed inset-x-0 top-0 z-50",
+        "border-b border-white/10",
+        headerBg,
+        "transition-transform duration-300 ease-out",
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      ].join(" ")}
       style={{
         fontFamily: "var(--font-myfont)",
         "--cp-yellow": CYBER_YELLOW,
@@ -88,23 +96,23 @@ export default function Navbar({
       }}
       aria-label="Site header"
     >
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="flex h-36 items-center justify-between">
+      <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
+        <div className="flex h-20 sm:h-24 md:h-28 lg:h-32 xl:h-36 items-center justify-between">
           {/* Logo */}
           <button
             onClick={onLogoClick}
             aria-label="Go to home"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md"
+            className="flex items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md shrink-0"
           >
-            <div className="relative flex items-center justify-center h-24">
+            <div className="relative flex items-center justify-center h-16 sm:h-20 md:h-20 lg:h-22 xl:h-24">
               <span 
                 className="font-bold tracking-wider relative z-10"
                 style={{
                   color: '#ffffff',
-                  textShadow: '3px 3px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000',
+                  textShadow: '2px 2px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000',
                   fontFamily: 'var(--font-myfont)',
                   letterSpacing: '0.05em',
-                  fontSize: '5rem',
+                  fontSize: 'clamp(2rem, 5vw, 5rem)',
                   lineHeight: '1'
                 }}
               >
@@ -114,14 +122,14 @@ export default function Navbar({
                 className="font-bold absolute z-20"
                 style={{
                   color: '#9ACD32',
-                  textShadow: '4px 4px 0px #FFD700, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000',
+                  textShadow: '3px 3px 0px #FFD700, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000',
                   fontFamily: '"Brush Script MT", "Brush Script Std", cursive',
                   fontStyle: 'italic',
                   letterSpacing: '0.1em',
-                  fontSize: '4.5rem',
+                  fontSize: 'clamp(1.8rem, 4.5vw, 4.5rem)',
                   lineHeight: '1',
                   left: '45%',
-                  top: '45px',
+                  top: 'clamp(20px, 5vw, 45px)',
                   transform: 'translateX(-50%) skewX(-5deg)'
                 }}
               >
@@ -139,12 +147,11 @@ export default function Navbar({
                   "linear-gradient(90deg, rgba(95,96,38,0.88) 0%, rgba(48,39,24,0.88) 50%, rgba(86,78,34,0.88) 100%)",
                 borderTop: "1px solid rgba(255,216,0,0.9)",
                 borderBottom: "1px solid rgba(255,216,0,0.9)",
-                clipPath: "polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%, 0 20px)",
+                clipPath: "polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%, 0 15px)",
               }}
             >
               {links.map((item, idx) => {
                 const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
-                const isLast = idx === links.length - 1
                 
                 if (item.isButton) {
                   return (
@@ -157,14 +164,14 @@ export default function Navbar({
                       <button
                         onClick={(e) => handleNavClick(e, item.href)}
                         className={[
-                          "inline-flex items-center justify-center px-8 py-4 text-base font-semibold uppercase",
+                          "inline-flex items-center justify-center px-4 sm:px-6 md:px-8 py-3 md:py-4 text-sm md:text-base font-semibold uppercase",
                           "transition-none duration-0 ease-linear",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]",
-                          "text-black relative",
+                          "text-black relative whitespace-nowrap",
                         ].join(" ")}
                         style={{
                           backgroundColor: "var(--cp-yellow)",
-                          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)",
+                          clipPath: "polygon(0 0, 100% 0, calc(100% + 15px) 100%, 0 100%)",
                         }}
                       >
                         {item.label}
@@ -179,7 +186,7 @@ export default function Navbar({
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={[
-                      "relative inline-flex items-center px-8 py-4 text-base tracking-wide uppercase",
+                      "relative inline-flex items-center px-4 sm:px-6 md:px-8 py-3 md:py-4 text-sm md:text-base tracking-wide uppercase whitespace-nowrap",
                       "text-[color:var(--cp-white)] hover:bg-[color:var(--cp-yellow)] hover:text-black",
                       "border-r border-white/20",
                       "transition-none duration-0 ease-linear",
@@ -207,7 +214,7 @@ export default function Navbar({
             >
               <span className="sr-only">Open menu</span>
               <svg
-                className="h-6 w-6 text-[oklch(var(--color-foreground))]"
+                className="h-6 w-6 text-white"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -240,12 +247,12 @@ export default function Navbar({
           mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
         ].join(" ")}
       >
-        <div className="px-4 pb-4">
-          <div className="rounded-md p-2 backdrop-blur-md border border-white/10">
+        <div className="px-3 sm:px-4 pb-4">
+          <div className="rounded-md p-2 backdrop-blur-md border border-white/10 bg-black/40">
             {links.map((item) => {
               const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
               const common =
-                "flex w-full items-center justify-between rounded-sm px-4 py-3 text-base uppercase tracking-wide"
+                "flex w-full items-center justify-between rounded-sm px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base uppercase tracking-wide"
               if (item.isButton) {
                 return (
                   <button
@@ -260,7 +267,7 @@ export default function Navbar({
                     style={{
                       color: "black",
                       backgroundColor: "var(--cp-yellow)",
-                      clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%)",
+                      clipPath: "polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)",
                     }}
                   >
                     <span>{item.label}</span>
