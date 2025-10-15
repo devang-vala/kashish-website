@@ -3,6 +3,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import FixedInstaIcon from "@/components/FixedInstaIcon";
 import { AuthProvider } from "@/context/AuthContext";
+import Navbar from "@/components/navbar";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -110,7 +111,7 @@ export default function RootLayout({ children }) {
         className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
         suppressHydrationWarning
       >
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider><Navbar/>{children}</AuthProvider>
         <FixedInstaIcon />
       </body>
     </html>
