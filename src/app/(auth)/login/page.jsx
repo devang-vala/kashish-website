@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
+import EventTagline from "@/components/EventTagline";
 
 export default function LoginPage() {
   const { sendOtp, verifyOtpLink, googleLogin, user } = useAuth();
@@ -43,7 +44,24 @@ export default function LoginPage() {
             <h1 className="text-4xl font-myfont text-yellow-400 mb-2 tracking-wider"> 
               Hola Freshers!
             </h1>
-            <div className="h-1 w-20 bg-yellow-400"></div>
+            <div className="h-1 w-20 bg-yellow-400 mb-4"></div>
+            
+            {/* Event Tagline Component */}
+            <EventTagline 
+              texts={[
+                "Registration Open",
+                "Join the Fun",
+                "Be Part of Kashish",
+                "Experience Magic",
+                "Create Memories"
+              ]}
+              autoRotate={true}
+              rotationInterval={2000}
+              className="mb-2"
+              style={{
+                transform: 'scale(0.85)'
+              }}
+            />
           </div>
 
           {/* Email Registration */}

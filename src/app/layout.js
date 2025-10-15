@@ -3,7 +3,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import FixedInstaIcon from "@/components/FixedInstaIcon";
 import { AuthProvider } from "@/context/AuthContext";
-import Navbar from "@/components/navbar";
+import Navbar from "@/components/Homepage/navbar";
 
 const lato = Lato({
   variable: "--font-lato",
