@@ -4,6 +4,7 @@ import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
 import RotatingDisc from '../../components/about page/Rotatingdisc';
 import AboutCoachella from "@/components/about page/AboutCoachella";
+import KnowYourTeam from "@/components/about page/KnowYourTeam";
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import RotateBetween from '../../components/edil-ozi/textrotatebetween'; // import your rotating component
@@ -65,6 +66,7 @@ export default function AboutPage() {
       </div>
 
       <AboutCoachella />
+      <KnowYourTeam />
     </>
   );
 }
