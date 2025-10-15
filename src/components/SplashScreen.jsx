@@ -43,17 +43,9 @@ export default function SplashScreen({ onComplete, onSoundToggle }) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleContinueWithSound = () => {
+  const handleContinue = () => {
     setIsLoaded(true);
-    onSoundToggle?.(true);
-    setTimeout(() => {
-      onComplete?.();
-    }, 800);
-  };
-
-  const handleContinueWithoutSound = () => {
-    setIsLoaded(true);
-    onSoundToggle?.(false);
+    if (onSoundToggle) onSoundToggle(false); // Default: no sound
     setTimeout(() => {
       onComplete?.();
     }, 800);
@@ -118,78 +110,30 @@ export default function SplashScreen({ onComplete, onSoundToggle }) {
           </div>
         </div>
 
-        {/* Lottie Loading Animation */}
-        {isClient && animationData && (
-          <div className="max-w-xs mx-auto mb-8 animate-fade-in-delayed">
-            <Lottie
-              animationData={animationData}
-              loop={true}
-              style={{ width: '200px', height: '200px', margin: '0 auto' }}
-            />
-            <div className="mt-3 text-white/70 text-sm font-medium">
-              Loading... {Math.floor(Math.min(progress, 100))}%
-            </div>
-          </div>
-        )}
-
-        {/* Fallback loading if Lottie doesn't load */}
-        {(!animationData || !isClient) && (
-          <div className="max-w-md mx-auto mb-8 animate-fade-in-delayed">
+        {/* Modern Spinner Loading Animation */}
+        {!showPrompt && (
+          <div className="flex flex-col items-center justify-center mb-8 animate-fade-in-delayed">
+            {/* Spinner with gradient ring */}
             <div className="relative">
-              {/* Progress bar background */}
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm border border-white/20">
-                {/* Progress bar fill */}
-                <div
-                  className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 transition-all duration-300 ease-out relative"
-                  style={{ width: `${Math.min(progress, 100)}%` }}
-                >
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
-                </div>
-              </div>
-              
-              {/* Progress percentage */}
-              <div className="mt-3 text-white/70 text-sm font-medium">
-                Loading... {Math.floor(Math.min(progress, 100))}%
-              </div>
+              <div className="loader-spinner"></div>
+              <div className="loader-spinner-inner"></div>
+            </div>
+            <div className="mt-6 text-white/70 text-sm font-medium">
+              Loading your experience...
             </div>
           </div>
         )}
 
-        {/* Loading text animation or Prompt */}
-        {!showPrompt ? (
-          <div className="text-white/60 text-sm animate-pulse">
-            <div className="flex items-center justify-center gap-1">
-              <span>Preparing your experience</span>
-              <span className="animate-bounce">.</span>
-              <span className="animate-bounce" style={{ animationDelay: '0.2s' }}>.</span>
-              <span className="animate-bounce" style={{ animationDelay: '0.4s' }}>.</span>
-            </div>
-          </div>
-        ) : (
+        {/* Continue Button Prompt */}
+        {showPrompt && (
           <div className="mt-8 animate-fade-in-up">
-            <p className="text-white/90 text-lg mb-6 font-medium">
-              Continue the experience
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              {/* With Sound Button */}
-              <button
-                onClick={handleContinueWithSound}
-                className="group relative px-8 py-4 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 rounded-full font-semibold text-white shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 flex items-center gap-3 min-w-[200px] justify-center"
-              >
-                <Volume2 className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span>With Sound</span>
-              </button>
-
-              {/* Without Sound Button */}
-              <button
-                onClick={handleContinueWithoutSound}
-                className="group relative px-8 py-4 bg-white/10 backdrop-blur-md border-2 border-white/30 rounded-full font-semibold text-white shadow-xl hover:bg-white/20 hover:border-white/50 transition-all duration-300 hover:scale-105 flex items-center gap-3 min-w-[200px] justify-center"
-              >
-                <VolumeX className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span>Without Sound</span>
-              </button>
-            </div>
+            <button
+              onClick={handleContinue}
+              className="group relative px-12 py-4 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 rounded-full font-bold text-white text-lg shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-110 active:scale-95 min-w-[220px]"
+            >
+              <span className="relative z-10">Continue</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
           </div>
         )}
       </div>
@@ -277,6 +221,41 @@ export default function SplashScreen({ onComplete, onSoundToggle }) {
 
         .animate-pulse-slow {
           animation: pulse-slow 3s ease-in-out infinite;
+        }
+
+        /* Modern Spinner Styles */
+        .loader-spinner {
+          border: 5px solid rgba(255, 255, 255, 0.1);
+          border-top: 5px solid #a855f7;
+          border-right: 5px solid #ec4899;
+          border-bottom: 5px solid #eab308;
+          border-radius: 50%;
+          width: 70px;
+          height: 70px;
+          animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+          position: relative;
+        }
+
+        .loader-spinner-inner {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          border: 3px solid transparent;
+          border-top: 3px solid rgba(255, 255, 255, 0.6);
+          border-radius: 50%;
+          width: 45px;
+          height: 45px;
+          animation: spin 0.8s linear infinite reverse;
+        }
+
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
         }
       `}</style>
     </div>

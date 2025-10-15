@@ -7,7 +7,8 @@ import SplashScreen from '@/components/SplashScreen';
 import LightRays from '@/components/light';
 import CountdownAndStats from '@/components/CountdownAndStats';
 import DecorativeOverlay from '@/components/DecorativeOverlay';
-import CircularGallery from '@/components/CircularGallery'
+import CircularGallery from '@/components/CircularGallery';
+import ParallaxOverlay from '@/components/ParallaxOverlay';
 
 
 // Dynamically import components to avoid hydration issues
@@ -24,22 +25,6 @@ export default function Home() {
   // Show splash screen on initial load
   const [showSplash, setShowSplash] = useState(true);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    document.body.classList.add('bg-fixed', 'bg-cover', 'bg-center');
-    
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    return () => {
-      document.body.classList.remove('bg-fixed', 'bg-cover', 'bg-center');
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   const handleSplashComplete = () => {
     setShowSplash(false);
@@ -52,38 +37,34 @@ export default function Home() {
 
   return (
     <>
-      {/* Parallax background.png layer - smooth parallax effect */}
-      <div 
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          backgroundImage: "url('/background.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          transform: `translate3d(0, ${scrollY * 0.3}px, 0) scale(1.05)`,
-          willChange: 'transform',
-          zIndex: 1,
-          opacity: Math.max(0, 1 - scrollY / 1500),
-          transition: 'transform 0.1s ease-out',
-          backfaceVisibility: 'hidden',
-        }}
-      />
-      
       {showSplash ? (
         <SplashScreen 
           onComplete={handleSplashComplete}
           onSoundToggle={handleSoundToggle}
         />
       ) : (
-        <main className="snap-container relative bg-fixed bg-center"
-          style={{
-            backgroundImage: "url('/mountainbg.jpg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center bottom',
-            backgroundRepeat: 'no-repeat',
-            backgroundAttachment: 'fixed',
-          }}
-        >
+        <main className="snap-container relative">
+          {/* Parallax background layer */}
+          <ParallaxOverlay 
+            image="/background.png" 
+            speed={0.5} 
+            opacity={1} 
+            zIndex={1} 
+          />
+          
+          {/* Fixed mountain background */}
+          <div 
+            className="fixed inset-0 pointer-events-none"
+            style={{
+              backgroundImage: "url('/mountainbg.jpg')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center bottom',
+              backgroundRepeat: 'no-repeat',
+              backgroundAttachment: 'fixed',
+              zIndex: 0,
+            }}
+          />
+          
           <Navbar />
 
           {/* PANEL 1: KASHISH Hero Section */}
