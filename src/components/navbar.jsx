@@ -1,164 +1,297 @@
-// src/components/navbar.jsx
-'use client';
+"use client"
+import { useEffect, useMemo, useRef, useState } from "react"
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+const CYBER_YELLOW = "#FFD800"
 
-const Navbar = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState('/');
+const DEFAULT_LINKS = [
+  { label: "Home", href: "#" },
+  { label: "Events", href: "/events" },
+  { label: "About Us", href: "/about" },
+  { label: "Login", href: "/login", isButton: true },
+]
+
+export default function Navbar({
+  links = DEFAULT_LINKS,
+  logoSrc,
+  onLogoClick,
+}) {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState("")
+
+  const observerRef = useRef(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      // Start transition at 30vh, complete at 100vh (faster transition)
-      const startScroll = window.innerHeight * 0.3;
-      const endScroll = window.innerHeight;
+    const onScroll = () => {
+      const y = typeof window !== "undefined" ? window.scrollY : 0
+      setScrolled(y > 8)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
-      if (scrollY < startScroll) {
-        setScrollProgress(0);
-      } else if (scrollY > endScroll) {
-        setScrollProgress(1);
-      } else {
-        // Gradual progress between 0 and 1
-        const progress = (scrollY - startScroll) / (endScroll - startScroll);
-        setScrollProgress(progress);
+  const sectionIds = useMemo(
+    () => links.map((l) => (l.href?.startsWith("#") ? l.href.replace("#", "") : null)).filter(Boolean),
+    [links],
+  )
+
+  useEffect(() => {
+    if (!sectionIds.length) return
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!sections.length) return
+
+    const handleIntersect = (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+      if (visible[0]) {
+        setActiveId(visible[0].target.id)
       }
-    };
+    }
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const observer = new IntersectionObserver(handleIntersect, {
+      root: null,
+      rootMargin: "0px 0px -50% 0px",
+      threshold: [0.25, 0.5, 0.75, 1],
+    })
+    observerRef.current = observer
+    sections.forEach((s) => observer.observe(s))
+    return () => {
+      sections.forEach((s) => observer.unobserve(s))
+      observer.disconnect()
+    }
+  }, [sectionIds])
 
-  const navItems = [
-    { name: 'HOME', href: '/' },
-    { name: 'EVENTS', href: '/events' },
-    { name: 'ABOUT', href: '/about' },
-    { name: 'TEAM', href: '/team' },
-  ];
+  const handleNavClick = (e, href) => {
+    if (!href) return
+    if (href.startsWith("#")) {
+      e.preventDefault()
+      const id = href.slice(1)
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" })
+        setMobileOpen(false)
+      }
+    } else {
+      location.href = href
+    }
+  }
+
+  const headerBg = scrolled ? "bg-[rgba(0,0,0,0.6)] backdrop-blur-[10px]" : "bg-transparent"
 
   return (
-    <>
-      {/* Navbar - Smoothly transitions from center to left */}
-      <nav className="fixed top-0 left-0 right-0 z-50">
-        <div
-          className="transition-all duration-700 ease-in-out"
-          style={{
-            padding: '20px',
-          }}
-        >
-          <div
-            className="transition-all duration-700 ease-in-out rounded-full shadow-lg backdrop-blur-lg"
-            style={{
-      //         background: scrollProgress > 0
-      //           ? `linear-gradient(to right, 
-      // rgb(103, 232, 249),  /* from-cyan-300 */
-      // rgb(96, 165, 250),   /* via-blue-400 */
-      // rgb(168, 85, 247))`  /* to-purple-500 */
-      //           : 'transparent',
-              background: scrollProgress > 0
-              ? 'linear-gradient(to right, #a855f7, #ec4899)':'transparent',
-              backdropFilter: scrollProgress > 0 ? 'blur(20px)' : 'blur(10px)',
-              border: scrollProgress > 0
-                ? '2px solid rgba(255, 255, 255, 0.2)'
-                : '1px solid rgba(255, 255, 255, 0.1)',
-              height: scrollProgress > 0 ? '60px' : '80px',
-              width: scrollProgress > 0 ? 'fit-content' : '100%',
-              // Smooth transition from center (50%) to left (0)
-              marginLeft: `${50 - (scrollProgress * 50)}%`,
-              transform: `translateX(-${50 - (scrollProgress * 50)}%)`,
-            }}
+    <header
+      className={["fixed inset-x-0 top-0 z-50", "border-b border-transparent", headerBg].join(" ")}
+      style={{
+        fontFamily: "var(--font-myfont)",
+        "--cp-yellow": CYBER_YELLOW,
+        "--cp-white": "#ffffff",
+      }}
+      aria-label="Site header"
+    >
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="flex h-36 items-center justify-between">
+          {/* Logo */}
+          <button
+            onClick={onLogoClick}
+            aria-label="Go to home"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md"
           >
-            <div
-              className="flex items-center transition-all duration-1000 ease-in-out h-full"
-              style={{
-                padding: scrollProgress > 0 ? '0 24px' : '0 32px',
-                justifyContent: 'center',
-              }}
-            >
-              {/* Navigation Links */}
-              <div
-                className="flex items-center transition-all duration-700 ease-in-out"
+            <div className="relative flex items-center justify-center h-24">
+              <span 
+                className="font-bold tracking-wider relative z-10"
                 style={{
-                  gap: scrollProgress > 0 ? '12px' : '48px',
+                  color: '#ffffff',
+                  textShadow: '3px 3px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000',
+                  fontFamily: 'var(--font-myfont)',
+                  letterSpacing: '0.05em',
+                  fontSize: '5rem',
+                  lineHeight: '1'
                 }}
               >
-                {navItems.map((item) => (
-                  <Link
-                    key={item.name}
+                Kashish
+              </span>
+              <span 
+                className="font-bold absolute z-20"
+                style={{
+                  color: '#9ACD32',
+                  textShadow: '4px 4px 0px #FFD700, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000',
+                  fontFamily: '"Brush Script MT", "Brush Script Std", cursive',
+                  fontStyle: 'italic',
+                  letterSpacing: '0.1em',
+                  fontSize: '4.5rem',
+                  lineHeight: '1',
+                  left: '45%',
+                  top: '45px',
+                  transform: 'translateX(-50%) skewX(-5deg)'
+                }}
+              >
+                2k25  
+              </span>
+            </div>
+          </button>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center justify-end">
+            <div
+              className="relative flex items-stretch pl-0 pr-0 py-0 backdrop-blur-[3px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(95,96,38,0.88) 0%, rgba(48,39,24,0.88) 50%, rgba(86,78,34,0.88) 100%)",
+                borderTop: "1px solid rgba(255,216,0,0.9)",
+                borderBottom: "1px solid rgba(255,216,0,0.9)",
+                clipPath: "polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%, 0 20px)",
+              }}
+            >
+              {links.map((item, idx) => {
+                const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
+                const isLast = idx === links.length - 1
+                
+                if (item.isButton) {
+                  return (
+                    <div key={item.label} className="relative flex items-stretch">
+                      {/* Separator line before button */}
+                      <div
+                        className="w-[1px] bg-black self-stretch"
+                        style={{ height: '100%' }}
+                      />
+                      <button
+                        onClick={(e) => handleNavClick(e, item.href)}
+                        className={[
+                          "inline-flex items-center justify-center px-8 py-4 text-base font-semibold uppercase",
+                          "transition-none duration-0 ease-linear",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]",
+                          "text-black relative",
+                        ].join(" ")}
+                        style={{
+                          backgroundColor: "var(--cp-yellow)",
+                          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)",
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    </div>
+                  )
+                }
+                
+                return (
+                  <a
+                    key={item.label}
                     href={item.href}
-                    onClick={() => setActiveItem(item.href)}
-                    className="hidden md:block relative font-semibold tracking-wide transition-all duration-700 ease-in-out rounded-full whitespace-nowrap"
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={[
+                      "relative inline-flex items-center px-8 py-4 text-base tracking-wide uppercase",
+                      "text-[color:var(--cp-white)] hover:bg-[color:var(--cp-yellow)] hover:text-black",
+                      "border-r border-white/20",
+                      "transition-none duration-0 ease-linear",
+                    ].join(" ")}
                     style={{
-                      fontSize: scrollProgress > 0 ? '14px' : '16px',
-                      padding: scrollProgress > 0 ? '8px 16px' : '12px 28px',
-                      background: activeItem === item.href
-                        ? 'white'
-                        : 'transparent',
-                      color: activeItem === item.href
-                        ? 'rgb(147, 51, 234)'
-                        : 'white',
-                      boxShadow: activeItem === item.href ? '0 10px 25px rgba(0,0,0,0.2)' : 'none',
-                      transform: activeItem === item.href ? 'scale(1.05)' : 'scale(1)',
-                    }}
-                    onMouseEnter={(e) => {
-                      if (activeItem !== item.href) {
-                        e.target.style.background = 'rgba(255,255,255,0.2)';
-                        e.target.style.transform = 'scale(1.05)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (activeItem !== item.href) {
-                        e.target.style.background = 'transparent';
-                        e.target.style.transform = 'scale(1)';
-                      }
+                      "--cp-yellow": CYBER_YELLOW,
+                      "--cp-white": "#ffffff",
                     }}
                   >
-                    {item.name}
-                  </Link>
-                ))}
-
-                {/* Mobile Menu Button */}
-                <button
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="md:hidden p-2 rounded-lg bg-white/20 hover:bg-white/30 transition-colors duration-300"
-                >
-                  <div className="w-6 h-0.5 bg-white mb-1.5 transition-all duration-300"></div>
-                  <div className="w-6 h-0.5 bg-white transition-all duration-300"></div>
-                </button>
-              </div>
+                    <span>{item.label}</span>
+                  </a>
+                )
+              })}
             </div>
+          </nav>
+
+          {/* Mobile Hamburger */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label="Toggle navigation"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]"
+            >
+              <span className="sr-only">Open menu</span>
+              <svg
+                className="h-6 w-6 text-[oklch(var(--color-foreground))]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {mobileOpen ? (
+                  <path d="M18 6L6 18M6 6l12 12" />
+                ) : (
+                  <>
+                    <path d="M3 6h18" />
+                    <path d="M3 12h18" />
+                    <path d="M3 18h18" />
+                  </>
+                )}
+              </svg>
+            </button>
           </div>
-
-          {/* Mobile Menu */}
-          {isMobileMenuOpen && (
-            <div className="md:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl border border-gray-200 shadow-lg rounded-3xl overflow-hidden">
-              <div className="px-4 py-6 space-y-4">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => {
-                      setActiveItem(item.href);
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className={`block py-3 text-base font-medium transition-all duration-300 ${activeItem === item.href
-                      ? 'text-gray-900 bg-gray-100 rounded-lg px-4'
-                      : 'text-gray-600 hover:text-gray-900 px-4'
-                      }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
-      </nav>
-    </>
-  );
-};
+      </div>
 
-export default Navbar;
+      {/* Mobile Menu Panel */}
+      <div
+        id="mobile-menu"
+        className={[
+          "md:hidden",
+          "transition-[max-height,opacity] duration-300 ease-out overflow-hidden",
+          mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+        ].join(" ")}
+      >
+        <div className="px-4 pb-4">
+          <div className="rounded-md p-2 backdrop-blur-md border border-white/10">
+            {links.map((item) => {
+              const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
+              const common =
+                "flex w-full items-center justify-between rounded-sm px-4 py-3 text-base uppercase tracking-wide"
+              if (item.isButton) {
+                return (
+                  <button
+                    key={item.label}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={[
+                      common,
+                      "mt-2",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]",
+                      "transition-none duration-0 ease-linear",
+                    ].join(" ")}
+                    style={{
+                      color: "black",
+                      backgroundColor: "var(--cp-yellow)",
+                      clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%)",
+                    }}
+                  >
+                    <span>{item.label}</span>
+                  </button>
+                )
+              }
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={[
+                    common,
+                    "text-[color:var(--cp-white)]",
+                    "hover:bg-[color:var(--cp-yellow)] hover:text-black",
+                    isActive ? "border-l-2" : "border-l-2 border-transparent",
+                    "transition-none duration-0 ease-linear",
+                  ].join(" ")}
+                  style={{
+                    "--cp-yellow": CYBER_YELLOW,
+                    "--cp-white": "#ffffff",
+                    borderColor: isActive ? "var(--cp-yellow)" : "transparent",
+                  }}
+                >
+                  <span>{item.label}</span>
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
