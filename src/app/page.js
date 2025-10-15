@@ -35,7 +35,7 @@ export default function Home() {
         >
           <Landing />
           <ThemeRevealSection />
-          <EventSection /> // aa homepage thi aave che nhi k Homepage ---> Welcome to dev's of kashish website
+          <EventSection /> // aa homepage thi aave che nhi k Homepage, Welcome to dev's of kashish website
           <CountdownAndStats />
         </div>
       )}
