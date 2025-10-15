@@ -11,28 +11,28 @@ const headingFont = localFont({ src: "../../app/fonts/Boldonse-Regular.ttf" });
 const members = [
   {
     id: 1,
-    name: "Aarav Sharma",
-    role: "Design Lead",
+    name: "Name",
+    role: "Developer",
     img: "/coachella1.png",
-    short: "Design + Art Direction",
+    short: "Frontend",
     desc:
       "Crafts bold visuals and layouts. Obsessed with grids, textures, and brutal edges.",
   },
   {
     id: 2,
-    name: "Ishita Verma",
-    role: "Content Strategist",
+    name: "Name",
+    role: "Developer",
     img: "/coachella5.png",
-    short: "Words + Narrative",
+    short: "Backend",
     desc:
       "Shapes the story. Ensures every line hits hard and stays on-theme.",
   },
   {
     id: 3,
-    name: "Rohan Gupta",
-    role: "Frontend Engineer",
+    name: "Name",
+    role: "Developer",
     img: "/coachella3.png",
-    short: "Code + Interactions",
+    short: "Backend",
     desc:
       "Builds slick interactions with solid performance. Flips, snaps, and scales.",
   },
@@ -93,16 +93,6 @@ function TeamCard({ name, role, img, short, desc }) {
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] text-black shadow-[0_4px_20px_rgba(124,58,237,0.45)] border border-[#4c1d95]">{role}</span>
             <h3 className="white-text text-2xl font-extrabold tracking-tight mt-2 text-white drop-shadow-[0_0_10px_rgba(0,0,0,0.25)]">{name}</h3>
             <p className="mt-2 text-sm text-violet-100/90">{short}</p>
-            <div className="mt-3 space-y-2 text-[13px] text-violet-100/80">
-              <div className="flex items-center gap-2">
-                <span className="text-[#f59e0b]">🕒</span>
-                <span>3+ yrs experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[#f59e0b]">📍</span>
-                <span>Based in Campus</span>
-              </div>
-            </div>
 
             <button
               type="button"
