@@ -1,13 +1,18 @@
+"use client";
+
 import { useEffect, useState } from 'react';
 
 const CountdownAndStats = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
+    // 📌 Set target date to 23 days from now
+    const now = new Date();
+    const targetDate = new Date(now.getTime() + (23 * 24 * 60 * 60 * 1000));
+
     const calculateTimeLeft = () => {
-      const targetDate = new Date('2025-02-15T00:00:00');
-      const now = new Date();
-      const difference = targetDate - now;
+      const nowTime = new Date();
+      const difference = targetDate - nowTime;
       if (difference > 0) {
         return {
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -18,6 +23,7 @@ const CountdownAndStats = () => {
       }
       return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     };
+
     setTimeLeft(calculateTimeLeft());
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
@@ -45,8 +51,10 @@ const CountdownAndStats = () => {
             ))}
           </div>
         </div>
-        {/* Stats Bar */}
-  <div className="backdrop-blur-lg border border-white/20 rounded-2xl p-6 max-w-4xl w-full shadow-2xl bg-white/5">
+
+        {/* Stats Bar -->iski itni jarrurat ni hai abhi<-- */}
+
+        {/* <div className="backdrop-blur-lg border border-white/20 rounded-2xl p-6 max-w-4xl w-full shadow-2xl bg-white/5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
               { number: '50+', label: 'Events' },
@@ -64,7 +72,7 @@ const CountdownAndStats = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
