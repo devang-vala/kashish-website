@@ -27,10 +27,6 @@ export default function Landing() {
     <div 
       className="w-screen h-screen flex items-center justify-center"
       style={{
-        backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('/home/home-landing.jpg')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
         margin: 0,
         padding: 0,
         overflow: 'hidden'

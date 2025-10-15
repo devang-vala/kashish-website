@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 const CYBER_YELLOW = "#FFD800"
 
 const DEFAULT_LINKS = [
-  { label: "Home", href: "#" },
+  { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
   { label: "About Us", href: "/about" },
   { label: "Login", href: "/login", isButton: true },
