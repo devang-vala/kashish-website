@@ -9,7 +9,7 @@ import CountdownAndStats from '@/components/CountdownAndStats';
 import DecorativeOverlay from '@/components/DecorativeOverlay';
 import CircularGallery from '@/components/CircularGallery';
 import ParallaxOverlay from '@/components/ParallaxOverlay';
-
+import EventSection from '@/components/homepage/EventSection';
 
 // Dynamically import components to avoid hydration issues
 const HeroSection = dynamic(() => import('@/components/HeroSection'), { ssr: false });
@@ -65,7 +65,7 @@ export default function Home() {
             }}
           />
           
-          <Navbar />
+          {/* <Navbar /> */}
 
           {/* PANEL 1: KASHISH Hero Section */}
           <section className="snap-section flex flex-col items-center justify-center z-20 px-4 sm:px-6 lg:px-8 w-full">
@@ -102,7 +102,7 @@ export default function Home() {
 
           {/* PANEL 3: Events Section */}
           <section className="snap-section events-section flex flex-col items-center justify-center z-20 px-4 py-20">
-            <div className="text-center mb-12">
+            {/* <div className="text-center mb-12">
               <h2 
                 className="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mb-4"
                 style={{ fontFamily: 'var(--font-baldonse)' }}
@@ -113,7 +113,9 @@ export default function Home() {
             </div>
             <div style={{ height: '600px', position: 'relative', width: '100%' }}>
               <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} scrollEase={0.02}/>
-            </div>
+            </div> */}
+
+            <EventSection />
           </section>
 
           {/* PANEL 4: Countdown, Sponsors, Footer */}
