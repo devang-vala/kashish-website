@@ -3,7 +3,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/navbar";
-// import Footer from "@/components/Footer";
+import Footer from "@/components/Footer";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -116,7 +116,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <Navbar />
           {children}
-          {/* <Footer /> */}
+          <Footer />
         </AuthProvider>
       </body>
     </html>
