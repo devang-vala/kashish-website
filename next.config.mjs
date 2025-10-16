@@ -1,10 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    turbo: {
-      enabled: false,
-    },
-  },
+  // Turbopack is disabled by default in Next.js 15+
 };
 
 export default nextConfig;

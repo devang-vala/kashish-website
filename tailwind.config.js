@@ -1,4 +1,3 @@
-// tailwind.config.js
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -12,6 +11,8 @@ module.exports = {
         'heading': ['var(--font-baldonse)', 'sans-serif'],
         'body': ['var(--font-lato)', 'sans-serif'],
         'sans': ['var(--font-lato)', 'sans-serif'],
+        myfont: ["var(--font-myfont)"],
+        biotrons: ["var(--font-biotrons)"],
       },
       colors: {
         'kashish': {
@@ -26,6 +27,10 @@ module.exports = {
       animation: {
         'fade-in': 'fadeIn 0.8s ease-in-out',
         'fade-in-up': 'fadeInUp 0.8s ease-in-out',
+        'glitch': 'glitchWave 0.3s ease-in-out',
+        'neonPulse': 'neonPulse 2s ease-in-out infinite',
+        'slideUp': 'slideUp 0.8s ease-out forwards',
+        'scanline': 'scanline 3s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -41,7 +46,24 @@ module.exports = {
             opacity: '1',
             transform: 'translateY(0)'
           },
-        }
+        },
+        glitchWave: {
+          '0%, 100%': { transform: 'translateX(0) skewX(0deg)' },
+          '25%': { transform: 'translateX(-2px) skewX(-2deg)' },
+          '75%': { transform: 'translateX(2px) skewX(2deg)' },
+        },
+        neonPulse: {
+          '0%, 100%': { textShadow: '0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor' },
+          '50%': { textShadow: '0 0 20px currentColor, 0 0 30px currentColor, 0 0 40px currentColor, 0 0 50px currentColor' },
+        },
+        slideUp: {
+          'from': { opacity: '0', transform: 'translateY(30px)' },
+          'to': { opacity: '1', transform: 'translateY(0)' },
+        },
+        scanline: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100%)' },
+        },
       }
     },
   },

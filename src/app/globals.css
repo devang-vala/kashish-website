@@ -131,7 +131,7 @@ body {
 }
 
 /* Updated Typography with Boldones */
-h1, h2, h3, .hero-title {
+h2, h3, .hero-title {
   font-family: var(--font-heading);
   color: hsl(var(--color-primary));
 }
