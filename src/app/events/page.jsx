@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Navbar from '@/components/navbar';
+import Navbar from '@/components/Navbar';
 import LightRays from '@/components/light.jsx'; // Assuming LightRays is the component for light effects
 import EventGrid from '@/components/EventGrid'; // New component
 import { FiCalendar, FiArrowLeft } from 'react-icons/fi'; // Icons for visual appeal

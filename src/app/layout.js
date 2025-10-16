@@ -2,7 +2,8 @@ import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
-import Navbar from "@/components/navbar";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -45,7 +46,7 @@ export const metadata = {
   openGraph: {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
-      "Experience the energy of Kashish 2025 — SVNIT’s annual freshers’ party happening on 8–9 November 2025. Celebrate music, dance, and togetherness!",
+      "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 8–9 November 2025. Celebrate music, dance, and togetherness!",
     url: "https://kashish-svnit.vercel.app/",
     siteName: "Kashish 2025",
     type: "website",
@@ -66,7 +67,7 @@ export default function RootLayout({ children }) {
     "@type": "Event",
     name: "Kashish 2025 - SVNIT Freshers Party",
     description:
-      "Kashish 2025 is the annual Freshers’ Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
+      "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
     startDate: "2025-11-08T18:00",
     endDate: "2025-11-09T23:59",
     eventStatus: "https://schema.org/EventScheduled",
@@ -110,7 +111,12 @@ export default function RootLayout({ children }) {
         className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
         suppressHydrationWarning
       >
-        <AuthProvider><Navbar/>{children}</AuthProvider>
+        <AuthProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </AuthProvider>
+        <FixedInstaIcon />
       </body>
     </html>
   );
