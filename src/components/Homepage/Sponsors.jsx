@@ -26,9 +26,9 @@ function Sponsors() {
           {/* Sponsors Content */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center justify-items-center">
             {/* Placeholder sponsor logos - Replace with actual sponsor images/logos */}
-            {[ " ", " ", " ", " ", " ", " ", " ", " "].map((sponsor) => (
+            {[ " ", " ", " ", " ", " ", " ", " ", " "].map((sponsor, index) => (
               <div 
-                key={sponsor}
+                key={index}
                 className="w-full h-32 bg-white/10 rounded-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-105"
               >
                 <span className="text-white/50 text-lg font-semibold">
