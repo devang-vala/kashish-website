@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import SplashScreen from "@/components/SplashScreen";
-import EventSection from "@/components/homepage_temp/EventSection";
-
+import EventSection from "@/components/Homepage_temp/EventSection";
 import Landing from "@/components/Homepage/Landing";
 import ThemeRevealSection from "@/components/Homepage/ThemeRevealSection";
 import CountdownAndStats from "@/components/Homepage/CountdownAndStats";
@@ -36,7 +35,7 @@ export default function Home() {
         >
           <Landing />
           <ThemeRevealSection />
-          <EventSection /> // aa homepage thi aave che nhi k Homepage, Welcome to dev's of kashish website
+          <EventSection /> 
           <CountdownAndStats />
           <Sponsors />
         </div>
