@@ -34,21 +34,41 @@ const CountdownAndStats = () => {
   return (
     <section className="relative py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center z-10">
-        {/* Countdown Timer */}
-        <div className="mb-16 max-w-4xl w-full">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-            {Object.entries(timeLeft).map(([unit, value]) => (
-              <div key={unit} className="group text-center cursor-target">
-                <div className="border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl bg-white/5">
-                  <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 font-mono drop-shadow-lg">
-                    {value.toString().padStart(2, '0')}
-                  </div>
-                  <div className="text-white/80 text-sm sm:text-base uppercase tracking-wider font-medium">
-                    {unit}
+        
+        {/* Blur Background Container with Heading and Countdown */}
+        <div className="backdrop-blur-lg bg-white/5 border border-white/20 rounded-3xl p-8 md:p-12 max-w-5xl w-full shadow-2xl">
+          
+          {/* Heading */}
+          <div className="text-center mb-12">
+            <h2 
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold"
+              style={{ 
+                fontFamily: 'var(--font-myfont)',
+                color: '#ffffff',
+                WebkitTextFillColor: '#ffffff',
+                textFillColor: '#ffffff'
+              }}
+            >
+              ARE YOU READY!!
+            </h2>
+          </div>
+
+          {/* Countdown Timer */}
+          <div className="max-w-4xl w-full mx-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+              {Object.entries(timeLeft).map(([unit, value]) => (
+                <div key={unit} className="group text-center cursor-target">
+                  <div className="border border-white/20 rounded-2xl p-6 sm:p-8 transform group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300 shadow-2xl bg-white/5">
+                    <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 font-mono drop-shadow-lg">
+                      {value.toString().padStart(2, '0')}
+                    </div>
+                    <div className="text-white/80 text-sm sm:text-base uppercase tracking-wider font-medium">
+                      {unit}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
