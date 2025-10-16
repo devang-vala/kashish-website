@@ -40,8 +40,13 @@ export default function LoginPage() {
         <div className="backdrop-blur-sm bg-black/60 border border-cyan-500/30 shadow-2xl shadow-cyan-500/20 p-8">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-4xl font-myfont text-yellow-400 mb-2 tracking-wider"> 
-              Hola Freshers!
+            <h1 className="text-4xl font-myfont text-yellow-400 mb-2 tracking-wider" style={{ 
+              fontFamily: 'var(--font-myfont)',
+              color: '#fcc700',
+              WebkitTextFillColor: '#fcc700',
+              textFillColor: '#fcc700'
+            }}> 
+              Hola Freshers
             </h1>
             <div className="h-1 w-20 bg-yellow-400"></div>
           </div>
@@ -49,7 +54,9 @@ export default function LoginPage() {
           {/* Email Registration */}
           <div className="mb-6">
             <div className="mb-6">
-              <label className="block text-cyan-400 font-biotrons text-4xl  mb-2 uppercase tracking-wide">
+              <label className="block text-cyan-400 font-biotrons text-4xl  mb-2 uppercase tracking-wide" style={{ 
+              fontFamily: 'var(--font-myfont)',
+            }}>
                 Email Address
               </label>
               <input

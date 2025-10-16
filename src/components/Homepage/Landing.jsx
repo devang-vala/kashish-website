@@ -43,7 +43,7 @@ export default function Landing() {
           maxWidth: '55vw',
           maxHeight: '55vh',
           objectFit: 'contain',
-          animation: 'fadeIn 2s ease-in-out forwards',
+          animation: 'fadeIn 0.8s ease-in-out forwards',
           opacity: 0,
           transition: 'transform 0.2s ease-out'
         }}

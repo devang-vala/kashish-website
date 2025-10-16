@@ -6,6 +6,44 @@ import { Instagram, Mail, MapPin, Calendar, Music } from "lucide-react";
 const CYBER_YELLOW = "#FFD800";
 const NEON_GREEN = "#39FF14";
 
+// Component to render text with mixed fonts
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  
+  const segments = [];
+  let currentSegment = { text: '', isLetters: /[a-zA-Z]/.test(text[0]) };
+  
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters 
+              ? 'var(--font-myfont), monospace' 
+              : '"Inter", system-ui, sans-serif'
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 export default function Footer() {
   const [hoveredLink, setHoveredLink] = useState(null);
 
@@ -34,8 +72,6 @@ export default function Footer() {
     { label: "Home", href: "#" },
     { label: "Events", href: "/events" },
     { label: "About Us", href: "/about" },
-    { label: "Gallery", href: "/gallery" },
-    { label: "Contact", href: "/contact" }
   ];
 
   const eventInfo = [
@@ -45,7 +81,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-black text-white overflow-hidden">
+    <footer className="relative bg-black text-white overflow-hidden" style={{ 
+              fontFamily: 'var(--font-myfont), monospace',
+              color: '#ffffff',
+              WebkitTextFillColor: '#ffffff',
+              textFillColor: '#ffffff'
+            }}>
       {/* Animated Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div 
@@ -93,16 +134,23 @@ export default function Footer() {
                 >
                   KASHISH
                 </h3>
-                <p className="text-sm" style={{ color: NEON_GREEN }}>2K25</p>
+                <MixedFontText 
+                  text="2K25" 
+                  className="text-sm font-bold" 
+                  style={{ color: NEON_GREEN }} 
+                />
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Experience the ultimate fresher's party with Coachella vibes meets cyberpunk energy. 
-              Where music, lights, and memories collide.
-            </p>
+            <MixedFontText 
+              text="Experience the ultimate fresher's party with Coachella vibes meets cyberpunk energy. Where music, lights, and memories collide."
+              className="text-gray-400 text-sm leading-relaxed"
+            />
             <div className="flex items-center gap-2 text-sm">
               <Music className="w-4 h-4" style={{ color: CYBER_YELLOW }} />
-              <span className="text-gray-400">Coachella Theme Festival</span>
+              <MixedFontText 
+                text="Coachella Theme Festival"
+                className="text-gray-400"
+              />
             </div>
           </div>
 
@@ -151,8 +199,14 @@ export default function Footer() {
             <ul className="space-y-4">
               {eventInfo.map((info, idx) => (
                 <li key={idx} className="space-y-1">
-                  <p className="text-xs text-gray-500 uppercase tracking-wide">{info.label}</p>
-                  <p className="text-white font-semibold">{info.value}</p>
+                  <MixedFontText 
+                    text={info.label}
+                    className="text-xs text-gray-500 uppercase tracking-wide block"
+                  />
+                  <MixedFontText 
+                    text={info.value}
+                    className="text-white font-semibold block"
+                  />
                 </li>
               ))}
             </ul>
@@ -210,7 +264,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2 text-gray-500 text-sm">
               <Calendar className="w-4 h-4" style={{ color: CYBER_YELLOW }} />
-              <span>© 2025 Kashish SVNIT. All Rights Reserved.</span>
+              <span style={{ fontFamily: '"Inter", system-ui, sans-serif' }}>© 2025 Kashish SVNIT. All Rights Reserved.</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
               <a 
