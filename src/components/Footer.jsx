@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from "react"
 import { Instagram, Mail, MapPin, Calendar, Music } from "lucide-react"
 
