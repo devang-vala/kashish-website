@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SplashScreen from "@/components/SplashScreen";
-import EventSection from "@/components/homepage/EventSection";
+import EventSection from "@/components/homepage_temp/EventSection";
 
 import Landing from "@/components/Homepage/Landing";
 import ThemeRevealSection from "@/components/Homepage/ThemeRevealSection";

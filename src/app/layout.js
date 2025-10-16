@@ -2,32 +2,35 @@ import { Lato, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
 
 const lato = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
   weight: ["300", "400", "700", "900"],
+  display: "swap"
 });
 
-// Using Bebas Neue as alternative to Baldonse - similar bold display font
 const baldonse = Bebas_Neue({
   variable: "--font-baldonse",
   subsets: ["latin"],
   weight: ["400"],
+  display: "swap"
 });
 
 const myCustomFont = localFont({
-  src: "./fonts/Strong Matrix Display.otf", // relative path from this file
+  src: "./fonts/Strong Matrix Display.otf",
   variable: "--font-myfont",
-  display: "swap", // improves performance
+  display: "swap",
+  fallback: ['system-ui', 'sans-serif']
 });
 
 const biotrons = localFont({
   src: "./fonts/Biotrons.otf",
   variable: "--font-biotrons",
   display: "swap",
+  fallback: ['system-ui', 'sans-serif']
 });
 
 
@@ -66,8 +69,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "Kashish 2025 - SVNIT Freshers Party",
-    description:
-      "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
+    description: "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
     startDate: "2025-11-08T18:00",
     endDate: "2025-11-09T23:59",
     eventStatus: "https://schema.org/EventScheduled",
@@ -116,7 +118,6 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </AuthProvider>
-        <FixedInstaIcon />
       </body>
     </html>
   );
