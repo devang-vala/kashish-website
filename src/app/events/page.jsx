@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Navbar from '@/components/Navbar';
 import LightRays from '@/components/light.jsx'; // Assuming LightRays is the component for light effects
 import EventGrid from '@/components/EventGrid'; // New component
 import { FiCalendar, FiArrowLeft } from 'react-icons/fi'; // Icons for visual appeal
@@ -58,8 +57,6 @@ export default function EventsPage() {
         }}
       />
 
-      <Navbar />
-
       <div className="flex-1 flex flex-col items-center justify-start z-20 px-4 sm:px-6 lg:px-8 w-full py-16">
         {/* Events Header */}
         <header className="text-center mb-16 mt-8 w-full max-w-7xl">
@@ -84,8 +81,6 @@ export default function EventsPage() {
           <EventGrid />
         </section>
       </div>
-
-      <Footer />
 
       {/* Light rays effect */}
       <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 5, pointerEvents: 'none' }}>
