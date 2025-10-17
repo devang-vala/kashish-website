@@ -10,6 +10,8 @@ import {
   Crown
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { PartyPopper } from "lucide-react";
+import { Mic2 } from "lucide-react";
 
 export const Sidebar = ({ open, setOpen }) => {
   const { logout } = useAuth();
@@ -28,7 +30,7 @@ export const Sidebar = ({ open, setOpen }) => {
             open ? "opacity-100" : "opacity-0 w-0"
           }`}
         >
-          Admin
+          <span style={{ fontFamily: 'Arial'}}>Kashish</span>
         </div>
       </div>
 
@@ -49,6 +51,22 @@ export const Sidebar = ({ open, setOpen }) => {
           <Crown size={20} />
           {open && <span>Mr & Miss Kashish</span>}
         </Link>
+
+        <Link
+            href="/admin/dancing-night"
+            className="flex items-center gap-3 px-6 py-3 hover:bg-[#4738b3]"
+        >
+        <PartyPopper size={20} />
+        {open && <span>Dancing Night</span>}
+        </Link>
+
+        <Link
+            href="/admin/singing-night"
+            className="flex items-center gap-3 px-6 py-3 hover:bg-[#4738b3]"
+        >
+        <Mic2 size={20} />
+        {open && <span>Singing Night</span>}
+            </Link>
       </nav>
 
       {/* Bottom Buttons */}
