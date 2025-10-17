@@ -1,4 +1,5 @@
 import { db } from "@/lib/firebaseClient";
+import { adminAuth } from "@/lib/firebaseAdmin";
 import {
   collection,
   addDoc,
@@ -10,6 +11,29 @@ import {
 
 export async function POST(req) {
   try {
+    // 🔒 Step 1: Verify user authentication
+    const authHeader = req.headers.get("authorization");
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return new Response(
+        JSON.stringify({ success: false, message: "Unauthorized: Missing token" }),
+        { status: 401 }
+      );
+    }
+
+    const idToken = authHeader.split("Bearer ")[1];
+    let decodedToken;
+    try {
+      decodedToken = await adminAuth.verifyIdToken(idToken);
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ success: false, message: "Unauthorized: Invalid token" }),
+        { status: 401 }
+      );
+    }
+
+    const userEmail = decodedToken.email;
+
+    // 🔹 Parse body
     const body = await req.json();
     const { teamName, eventId, leader, members } = body;
 
@@ -27,7 +51,7 @@ export async function POST(req) {
     const participantsRef = collection(db, "participants");
     const eventsRef = doc(db, "events", eventId);
 
-    // 1️⃣ Fetch event info (to validate maxMembers)
+    // 🔹 Step 2: Fetch event to validate max members
     const eventSnap = await getDoc(eventsRef);
     if (!eventSnap.exists()) {
       return new Response(
@@ -41,7 +65,6 @@ export async function POST(req) {
 
     const eventData = eventSnap.data();
     const maxMembers = eventData.maxMembers || 1;
-
     if (members.length > maxMembers - 1) {
       return new Response(
         JSON.stringify({
@@ -52,7 +75,7 @@ export async function POST(req) {
       );
     }
 
-    // 2️⃣ Check for duplicate registration (anyone already registered for this event)
+    // 🔹 Step 3: Check duplicate registration
     const allRollNumbers = [
       leader.rollNumber,
       ...members.map((m) => m.rollNumber),
@@ -79,7 +102,7 @@ export async function POST(req) {
       }
     }
 
-    // 3️⃣ Create team document
+    // 🔹 Step 4: Create team
     const newTeam = {
       teamName,
       EventId: eventId,
@@ -91,12 +114,13 @@ export async function POST(req) {
         rollNumber: m.rollNumber,
       })),
       createdAt: serverTimestamp(),
+      createdBy: userEmail, // 🧑‍💻 store who submitted
     };
 
     const teamDocRef = await addDoc(teamsRef, newTeam);
     const teamId = teamDocRef.id;
 
-    // 4️⃣ Update participants collection
+    // 🔹 Step 5: Update participants collection
     for (const roll of allRollNumbers) {
       const isLeader = roll === leader.rollNumber;
       const participantDoc = doc(participantsRef, roll);
@@ -125,7 +149,6 @@ export async function POST(req) {
       }
     }
 
-    // ✅ 5️⃣ Success
     return new Response(
       JSON.stringify({
         success: true,
