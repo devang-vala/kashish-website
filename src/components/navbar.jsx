@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useMemo, useRef, useState } from "react"
 
-const CYBER_YELLOW = "#FFD800"
+const CYBER_YELLOW = "#FF66CC" // updated to pink-magenta primary (used as --cp-yellow)
 
 const DEFAULT_LINKS = [
   { label: "Home", href: "/" },
@@ -112,10 +112,10 @@ export default function Navbar({
         
         @keyframes glowPulse {
           0%, 100% {
-            filter: drop-shadow(0 0 5px rgba(255, 216, 0, 0.2));
+            filter: drop-shadow(0 0 5px rgba(255, 102, 204, 0.2));
           }
           50% {
-            filter: drop-shadow(0 0 10px rgba(255, 216, 0, 0.4));
+            filter: drop-shadow(0 0 10px rgba(255, 102, 204, 0.4));
           }
         }
         
@@ -126,11 +126,11 @@ export default function Navbar({
         .navbar-bg {
           background: linear-gradient(
             135deg,
-            rgba(0, 0, 0, 0.92) 0%,
-            rgba(20, 20, 20, 0.90) 25%,
-            rgba(30, 30, 0, 0.88) 50%,
-            rgba(20, 20, 20, 0.90) 75%,
-            rgba(0, 0, 0, 0.92) 100%
+            rgba(10, 4, 20, 0.95) 0%,
+            rgba(25, 10, 30, 0.92) 25%,
+            rgba(40, 8, 60, 0.90) 50%,
+            rgba(25, 10, 30, 0.92) 75%,
+            rgba(10, 4, 20, 0.95) 100%
           );
           background-size: 200% 200%;
           animation: shimmer 3s ease-in-out infinite;
@@ -191,7 +191,7 @@ export default function Navbar({
                     width: '80px',
                     height: '80px',
                     objectFit: 'cover',
-                    filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.6))',
+                    filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 102, 204, 0.6))',
                   }}
                 />
               </div>
@@ -203,17 +203,17 @@ export default function Navbar({
                 className="relative flex items-stretch pl-0 pr-0 py-0 overflow-hidden"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(95,96,38,0.88) 0%, rgba(48,39,24,0.88) 50%, rgba(86,78,34,0.88) 100%)",
-                  borderTop: "1px solid rgba(255,216,0,0.9)",
-                  borderBottom: "1px solid rgba(255,216,0,0.9)",
+                    "linear-gradient(90deg, rgba(40,16,56,0.88) 0%, rgba(48,24,72,0.88) 50%, rgba(64,20,88,0.88) 100%)",
+                  borderTop: "1px solid rgba(255,102,204,0.95)",
+                  borderBottom: "1px solid rgba(255,102,204,0.95)",
                   clipPath: "polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%, 0 15px)",
                 }}
               >
                 {/* Animated shine effect */}
                 <div 
                   className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'linear-gradient(90deg, transparent, rgba(255, 216, 0, 0.1), transparent)',
+                    style={{
+                    background: 'linear-gradient(90deg, transparent, rgba(255, 102, 204, 0.14), transparent)',
                     backgroundSize: '200% 100%',
                     animation: 'shimmer 3s ease-in-out infinite',
                   }}
@@ -242,7 +242,7 @@ export default function Navbar({
                           style={{
                             backgroundColor: "var(--cp-yellow)",
                             clipPath: "polygon(0 0, 100% 0, calc(100% + 15px) 100%, 0 100%)",
-                            boxShadow: '0 0 15px rgba(255, 216, 0, 0.4)',
+                            boxShadow: '0 0 20px rgba(255, 102, 204, 0.45)',
                           }}
                         >
                           {item.label}
@@ -331,17 +331,17 @@ export default function Navbar({
           ].join(" ")}
         >
           <div className="px-3 sm:px-4 pb-4">
-            <div 
+              <div 
               className="rounded-md p-2 border border-white/10 relative overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(30, 30, 0, 0.6) 50%, rgba(0, 0, 0, 0.7) 100%)',
+                background: 'linear-gradient(135deg, rgba(10,4,20,0.75) 0%, rgba(40,12,48,0.6) 50%, rgba(10,4,20,0.75) 100%)',
               }}
             >
               {/* Animated background gradient */}
               <div 
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                  background: 'linear-gradient(45deg, transparent, rgba(255, 216, 0, 0.05), transparent)',
+                  background: 'linear-gradient(45deg, transparent, rgba(255, 102, 204, 0.06), transparent)',
                   backgroundSize: '200% 200%',
                   animation: 'shimmer 3s ease-in-out infinite',
                 }}
@@ -367,7 +367,7 @@ export default function Navbar({
                         color: "black",
                         backgroundColor: "var(--cp-yellow)",
                         clipPath: "polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)",
-                        boxShadow: '0 0 10px rgba(255, 216, 0, 0.3)',
+                        boxShadow: '0 0 14px rgba(255, 102, 204, 0.32)',
                         animationDelay: `${(idx + 1) * 0.1}s`,
                       }}
                     >

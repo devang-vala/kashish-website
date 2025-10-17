@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Lato } from "next/font/google";
 import localFont from 'next/font/local';
 import TextStaggerReveal from '@/components/edil-ozi/TextStaggerReveal';
+import TextRotateBetween from "../edil-ozi/textrotatebetween";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -76,7 +77,7 @@ export default function ZoomParallax({ classes }) {
       </div>
 
       {/* Content Section */}
-      <div className="h-[100vh] leading-[0]">
+      <div className="h-[300vh] leading-[0]">
         <div className="relative w-full min-h-screen text-white overflow-hidden">
           <div className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-6 sm:px-10 md:px-16 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
 
@@ -87,12 +88,16 @@ export default function ZoomParallax({ classes }) {
               transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1.0] }}
               className="w-full lg:w-2/3 text-center lg:text-left coachella-section"
             >
-              <h2 className={`${headingFont.className} text-6xl font-extrabold tracking-tight uppercase leading-normal text-white`}>
-                Theme
-              </h2>
-              <h1 className={`${headingFont.className} text-[52px] sm:text-[70px] md:text-[90px] lg:text-[110px] font-extrabold uppercase leading-normal mb-8`}>
-                COACHELLA
-              </h1>
+              <div className="mt-2 sm:mt-4 md:mt-6 mb-6 sm:mb-8 md:mb-10">
+                <TextRotateBetween
+                  words={[
+                    "THEME COACHELLA",
+                    "MUSIC FESTIVAL",
+                    "ART FESTIVAL",
+                  ]}
+                  className={`${headingFont.className} text-[32px] xs:text-[38px] sm:text-[52px] md:text-[70px] lg:text-[85px] xl:text-[100px] 2xl:text-[110px] font-extrabold uppercase leading-tight sm:leading-normal text-white drop-shadow-xl`}
+                />
+              </div>
 
               <div className="max-w-3xl mx-auto lg:mx-0 mt-2">
                 <TextStaggerReveal
