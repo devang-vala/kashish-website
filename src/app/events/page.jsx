@@ -1,101 +1,186 @@
-// src/app/events/page.jsx
 'use client';
 
-import { useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
-import LightRays from '@/components/light.jsx'; // Assuming LightRays is the component for light effects
-import EventGrid from '@/components/EventGrid'; // New component
-import { FiCalendar, FiArrowLeft } from 'react-icons/fi'; // Icons for visual appeal
+import React, { useState } from 'react';
+import EventCard from '@/components/event/eventCard';
+import CategoryGrid from '@/components/event/categoryGrid';
 
-// Dynamically import components
-const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
+// Component to render text with mixed fonts
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  
+  const segments = [];
+  let currentSegment = { text: '', isLetters: /[a-zA-Z]/.test(text[0]) };
+  
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters 
+              ? 'var(--font-myfont), monospace' 
+              : '"Inter", system-ui, sans-serif'
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
 
-export default function EventsPage() {
-  const [scrollY, setScrollY] = useState(0);
+// Sample events data - replace with your actual data
+const EVENTS_DATA = [
+  // {
+  //   id: 1,
+  //   title: 'Mr & Miss Kashish',
+  //   image: '/home/mr_miss_kashish4.png',
+  //   category: 'competition',
+  //   description: 'Showcase your talent and personality',
+  //   date: 'Coming Soon'
+  // },
+  // {
+  //   id: 2,
+  //   title: 'Dancing Night',
+  //   image: '/home/dancing_nights.png',
+  //   category: 'cultural',
+  //   description: 'Dance the night away with amazing performances',
+  //   date: 'Coming Soon'
+  // },
+  // Add more events as needed
+];
 
-  useEffect(() => {
-    // Apply background classes
-    document.body.classList.add('bg-fixed', 'bg-cover', 'bg-center');
+const CATEGORIES = ['all', 'cultural', 'competition'];
 
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
+function EventsPage() {
+  const [activeCategory, setActiveCategory] = useState('all');
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+  const filteredEvents = activeCategory === 'all' 
+    ? EVENTS_DATA 
+    : EVENTS_DATA.filter(event => event.category === activeCategory);
 
-    return () => {
-      document.body.classList.remove('bg-fixed', 'bg-cover', 'bg-center');
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const handleViewDetails = (eventId) => {
+    console.log('View details for event:', eventId);
+    // Add navigation logic here
+  };
+
+  const handleRegister = (eventId) => {
+    console.log('Register for event:', eventId);
+    // Add registration logic here
+  };
 
   return (
-    <main
-      className="min-h-screen flex flex-col relative overflow-hidden bg-fixed bg-center pt-20" // Added pt-20 to push content below fixed navbar
-      style={{
-        backgroundImage: "url('/mountainbg.jpg')", // Reusing your bg image
-        backgroundSize: 'cover',
-        backgroundPosition: 'center bottom',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      {/* Parallax background.png layer */}
-      <div
-        className="fixed inset-0 pointer-events-none"
+    <div className="min-h-screen relative w-full overflow-x-hidden">
+      {/* Background Image with Overlay */}
+      <div 
+        className="fixed inset-0 w-screen h-screen bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/background.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          transform: `translate3d(0, ${scrollY * 0.3}px, 0) scale(1.05)`,
-          willChange: 'transform',
-          zIndex: 1,
-          opacity: Math.max(0.5, 1 - scrollY / 1500), // Slightly visible even when scrolled
-          transition: 'transform 0.1s ease-out',
-          backfaceVisibility: 'hidden',
+          backgroundImage: "url('/event-bg.jpg')",
+          zIndex: -1
         }}
-      />
+      >
+        <div className="absolute inset-0 bg-black/70"></div>
+      </div>
 
-      <div className="flex-1 flex flex-col items-center justify-start z-20 px-4 sm:px-6 lg:px-8 w-full py-16">
-        {/* Events Header */}
-        <header className="text-center mb-16 mt-8 w-full max-w-7xl">
-          <div className="flex items-center justify-center space-x-2 text-white/70 mb-2">
-            <FiCalendar className="text-xl text-pink-400" />
-            <p className="text-sm uppercase tracking-widest">Kashish 2K25</p>
-          </div>
-          <h1
-            className="text-6xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400"
-            style={{ fontFamily: 'var(--font-baldonse)' }}
+      {/* Main Content */}
+      <div className="relative z-10 pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-full">
+        {/* Page Header */}
+        <div className="max-w-7xl mx-auto mb-12">
+          <h1 
+            className="text-6xl md:text-8xl lg:text-9xl font-bold text-center mb-8"
+            style={{ 
+              fontFamily: 'var(--font-myfont)',
+              color: '#ffffff',
+              WebkitTextFillColor: '#ffffff',
+              textShadow: '0 0 30px rgba(255, 102, 204, 0.6), 0 0 60px rgba(255, 102, 204, 0.4)'
+            }}
           >
             EVENTS
           </h1>
-          <p className="text-xl text-white/80 mt-4 max-w-3xl mx-auto">
-            Browse, filter, and register for all the festival events across Music, Dance, Art, and Tech categories.
-          </p>
-          <div className="w-32 h-1 bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 mx-auto rounded-full mt-4"></div>
-        </header>
 
-        {/* Event Grid Section */}
-        <section className="w-full max-w-7xl">
-          <EventGrid />
-        </section>
+          {/* Category Navigation Grid */}
+          <CategoryGrid 
+            categories={CATEGORIES}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
+        </div>
+
+        {/* Events Grid or Empty State */}
+        {filteredEvents.length > 0 ? (
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  onViewDetails={handleViewDetails}
+                  onRegister={handleRegister}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          // Empty State
+          <div className="max-w-4xl mx-auto text-center py-20">
+            <div 
+              className="relative inline-block p-12 border-2 border-[#FF66CC]/30 rounded-lg backdrop-blur-sm"
+              style={{
+                background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
+              }}
+            >
+              <div className="mb-6">
+                <div className="flex justify-center gap-2 mb-4">
+                  <span className="text-6xl">⏳</span>
+                </div>
+                <h2 
+                  className="text-5xl md:text-7xl font-bold mb-4"
+                  style={{ 
+                    fontFamily: 'var(--font-myfont)',
+                    color: '#FF66CC',
+                    WebkitTextFillColor: '#FF66CC',
+                    textShadow: '0 0 20px rgba(255, 102, 204, 0.5)'
+                  }}
+                >
+                  STAY TUNED
+                </h2>
+                <p 
+                  className="text-2xl text-cyan-400 mb-2"
+                  style={{ fontFamily: 'var(--font-myfont)' }}
+                >
+                  Amazing events coming soon!
+                </p>
+                <p className="text-gray-400">
+                  Check back later for exciting updates
+                </p>
+              </div>
+              
+              {/* Decorative Elements */}
+              <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-[#fcc700]"></div>
+              <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-[#FF66CC]"></div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Light rays effect */}
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 5, pointerEvents: 'none' }}>
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#e8d8ff"
-          raysSpeed={1.5}
-          lightSpread={0.8}
-          rayLength={1.2}
-          followMouse={false} // Disabled for static page
-          noiseAmount={0.1}
-          distortion={0.05}
-          className="custom-rays"
-        />
-      </div>
-    </main>
+      {/* Ambient Glow Effects */}
+      <div className="fixed top-1/4 left-1/4 w-96 h-96 bg-[#FF66CC]/10 rounded-full blur-3xl pointer-events-none translate-x-[-10%] translate-y-[-10%]"></div>
+      <div className="fixed bottom-1/4 right-1/4 w-96 h-96 bg-[#fcc700]/10 rounded-full blur-3xl pointer-events-none translate-x-[10%] translate-y-[10%]"></div>
+    </div>
   );
 }
+
+export default EventsPage;
