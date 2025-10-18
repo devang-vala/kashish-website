@@ -37,7 +37,9 @@ export default function Home() {
           <ThemeRevealSection />
           <EventSection /> 
           <CountdownAndStats />
+
           {/* <Sponsors /> */}
+
         </div>
       )}
     </>
