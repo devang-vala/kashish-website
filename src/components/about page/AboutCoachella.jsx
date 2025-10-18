@@ -42,9 +42,9 @@ export default function ZoomParallax({ classes }) {
   ];
 
   return (
-    <section ref={container} className={cn("relative h-[200vh] w-full", classes)}>
+    <section ref={container} className={cn("relative z-50 h-[200vh] w-full", classes)}>
       {/* Zooming section */}
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="sticky top-0 h-screen overflow-hidden z-40">
         {pictures.map(({ src, scale, classes }, index) => (
           <motion.div
             key={index}
@@ -78,8 +78,8 @@ export default function ZoomParallax({ classes }) {
 
       {/* Content Section */}
       <div className="h-[300vh] leading-[0]">
-        <div className="relative w-full min-h-screen text-white overflow-hidden">
-          <div className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-6 sm:px-10 md:px-16 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
+        <div className="relative w-full min-h-screen text-white overflow-hidden px-4 sm:px-6 md:px-8 pb-24 md:pb-28 lg:pb-32">
+          <div className="relative z-40 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-2 sm:px-6 md:px-10 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
 
             {/* Left Text Section */}
             <motion.div
@@ -93,13 +93,13 @@ export default function ZoomParallax({ classes }) {
                   words={[
                     "THEME COACHELLA",
                     "MUSIC FESTIVAL",
-                    "ART FESTIVAL",
+                    "ART\nFESTIVAL",
                   ]}
-                  className={`${headingFont.className} text-[32px] xs:text-[38px] sm:text-[52px] md:text-[70px] lg:text-[85px] xl:text-[100px] 2xl:text-[110px] font-extrabold uppercase leading-tight sm:leading-normal text-white drop-shadow-xl`}
+                  className={`${headingFont.className} whitespace-pre-line text-[32px] xs:text-[38px] sm:text-[52px] md:text-[70px] lg:text-[85px] xl:text-[100px] 2xl:text-[110px] font-extrabold uppercase leading-tight sm:leading-normal text-white drop-shadow-xl`}
                 />
               </div>
 
-              <div className="max-w-3xl mx-auto lg:mx-0 mt-2">
+              <div className="mx-auto lg:mx-0 mt-2 bg-black/55 lg:bg-transparent backdrop-blur-[1px] lg:backdrop-blur-0 rounded-lg lg:rounded-none p-4 md:p-5 lg:p-0">
                 <TextStaggerReveal
                   className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify`}
                   text={`Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the world’s most famous annual music and arts festivals, held in Indio, California. It features performances from global artists across various genres—pop, rock, indie, hip-hop, and electronic—alongside large-scale art installations, fashion showcases, and immersive visual experiences. Coachella represents a vibrant blend of music, creativity, and culture, known for its bohemian aesthetic and youthful energy.`}

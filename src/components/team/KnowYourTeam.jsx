@@ -122,14 +122,14 @@ function TeamCard({ name, role, img, short, desc }) {
 
 export default function KnowYourTeam() {
   return (
-    <section className="w-full text-white pt-14 md:pt-20 pb-16 md:pb-20 relative z-[60] isolate mt-0 overflow-hidden min-h-[100svh] md:min-h-screen">
+    <section className="w-full text-white pt-24 md:pt-32 pb-16 md:pb-20 relative z-0 isolate mt-0 overflow-hidden min-h-[100svh] md:min-h-screen">
       <div className="absolute inset-0 -z-10">
-        <Image src="/mountainbg.jpg" alt="Background" fill className="object-cover" />
+        <Image src="/bgimage.jpg" alt="Background" fill className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(18,0,40,0.6)] via-[rgba(10,10,20,0.7)] to-[rgba(10,10,10,0.95)]" />
       </div>
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <div className="mb-10">
-          <h2 className={`${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase bg-gradient-to-r from-[#ec4899] to-[#a78bfa] bg-clip-text text-transparent`}>Know Your Team</h2>
+          <h2 className={`kyt-title ${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase`}>Know Your Team</h2>
           <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>Faces behind the vibe.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
