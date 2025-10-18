@@ -2,36 +2,53 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+
+
+// Animated Label Component
+const AnimatedEventLabel = ({ date, venue, isMobile = false }) => {
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const labels = [
+        { id: 'date', text: `Date : ${date}` },
+        { id: 'venue', text: `Venue : ${venue}` }
+    ];
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentIndex((prev) => (prev + 1) % labels.length);
+        }, 4000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div className={`absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg overflow-hidden ${isMobile ? 'px-4 py-2' : 'px-6 py-3'}`}>
+            <div className="relative">
+                {labels.map((label, index) => (
+                    <p
+                        key={label.id}
+                        className={`${isMobile ? 'text-base sm:text-lg' : 'text-2xl md:text-3xl'} font-bold whitespace-nowrap transition-all duration-700 ease-in-out ${
+                            currentIndex === index
+                                ? 'opacity-100 scale-100 rotate-0'
+                                : 'opacity-0 absolute top-0 left-0 scale-95 -rotate-2'
+                        }`}
+                        style={{
+                            color: "#ffffff",
+                            WebkitTextFillColor: "#ffffff",
+                            textShadow: "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                        }}
+                    >
+                        {label.text}
+                    </p>
+                ))}
+            </div>
+        </div>
+    );
+};
 
 function EventSection() {
     const sectionRef = useRef(null);
     const [scrollProgress, setScrollProgress] = useState(0);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (sectionRef.current) {
-                const rect = sectionRef.current.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
-
-                // Calculate scroll progress (0 to 1)
-                // When section enters viewport (bottom) to when it leaves (top)
-                const start = windowHeight;
-                const end = -rect.height;
-                const current = rect.top;
-
-                const progress = Math.max(
-                    0,
-                    Math.min(1, (start - current) / (start - end))
-                );
-                setScrollProgress(progress);
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        handleScroll(); // Initial calculation
-
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
 
     return (
         <div
@@ -70,6 +87,7 @@ function EventSection() {
                     {/* Desktop Grid Layout */}
                     <div className="hidden lg:flex h-[105vh] p-4 gap-1 overflow-hidden">
                         {/* Event Card 1 - 40% width */}
+                      
                         <div
                             className="relative w-[40%] group cursor-pointer transition-all duration-500 ease-out"
                             style={{
@@ -79,21 +97,9 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Date Label */}
-                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
-                                <p
-                                    className="text-white text-2xl md:text-3xl font-bold"
-                                    style={{
-                                        color: "#ffffff",
-                                        WebkitTextFillColor: "#ffffff",
-                                        textShadow:
-                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
-                                    }}
-                                >
-                                    8th-Oct-2025
-                                </p>
-                            </div>
-
+                            {/* Animated Date/Venue Label */}
+                            <AnimatedEventLabel date="8th-Oct-2025" venue="SAC Ground" />
+              
                             {/* SVG Outline */}
                             <svg
                                 viewBox="0 0 700 400"
@@ -143,6 +149,7 @@ function EventSection() {
                                 </div>
                             </div>
                         </div>
+                       
 
                         {/* Event Card 2 - 40% width */}
                         <div
@@ -154,20 +161,8 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Date Label */}
-                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
-                                <p
-                                    className="text-white text-2xl md:text-3xl font-bold"
-                                    style={{
-                                        color: "#ffffff",
-                                        WebkitTextFillColor: "#ffffff",
-                                        textShadow:
-                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
-                                    }}
-                                >
-                                    9th-Oct-2025
-                                </p>
-                            </div>
+                            {/* Animated Date/Venue Label */}
+                            <AnimatedEventLabel date="9th-Oct-2025" venue="SAC Ground" />
 
                             {/* SVG Outline */}
                             <svg
@@ -213,13 +208,16 @@ function EventSection() {
                                         }}
                                     >
                                         <div>Dancing</div>
-                                        <div>Nights</div>
+                                        <div>Night</div>
                                     </h3>
                                 </div>
                             </div>
                         </div>
+                        
                         {/* Checkout More Card - Remaining width */}
-                        <div
+                        
+                        
+                        <Link href="/events"
                             className="relative w-[18%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
                             style={{
                                 background:
@@ -264,7 +262,9 @@ function EventSection() {
                                     &gt;
                                 </span>
                             </div>
-                        </div>
+                        </Link>
+                        
+                    
                     </div>
 
                     {/* Mobile Layout */}
@@ -279,20 +279,8 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Date Label */}
-                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
-                                <p
-                                    className="text-white text-lg md:text-xl font-semibold"
-                                    style={{
-                                        color: "#ffffff",
-                                        WebkitTextFillColor: "#ffffff",
-                                        textShadow:
-                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
-                                    }}
-                                >
-                                    8th-Oct-2025
-                                </p>
-                            </div>
+                            {/* Animated Date/Venue Label - Mobile */}
+                            <AnimatedEventLabel date="8th-Oct-2025" venue="SAC Ground" isMobile={true} />
 
                             {/* SVG Outline */}
                             <svg
@@ -353,20 +341,8 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Date Label */}
-                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
-                                <p
-                                    className="text-white text-lg md:text-xl font-semibold"
-                                    style={{
-                                        color: "#ffffff",
-                                        WebkitTextFillColor: "#ffffff",
-                                        textShadow:
-                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
-                                    }}
-                                >
-                                    9th-Oct-2025
-                                </p>
-                            </div>
+                            {/* Animated Date/Venue Label - Mobile */}
+                            <AnimatedEventLabel date="9th-Oct-2025" venue="SAC Ground" isMobile={true} />
 
                             {/* SVG Outline */}
                             <svg
@@ -429,14 +405,14 @@ function EventSection() {
                             }}
                         >
                             {/* Text Content - Horizontal */}
-                            <div>
+                            <Link href="/events">
                                 <p
                                     className="text-white text-4xl font-bold whitespace-nowrap"
                                     style={{ fontFamily: "var(--font-myfont)" }}
                                 >
                                     CHECKOUT MORE
                                 </p>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                 </div>
