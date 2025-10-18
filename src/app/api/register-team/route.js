@@ -6,12 +6,17 @@ import {
   doc,
   getDoc,
   setDoc,
+  updateDoc,
+  increment,
+  query,
+  where,
+  getDocs,
   serverTimestamp,
 } from "firebase/firestore";
 
 export async function POST(req) {
   try {
-    // 🔒 Step 1: Verify user authentication
+    // Verify user authentication
     const authHeader = req.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return new Response(
@@ -33,26 +38,23 @@ export async function POST(req) {
 
     const userEmail = decodedToken.email;
 
-    // 🔹 Parse body
+    // Parse body
     const body = await req.json();
     const { teamName, eventId, leader, members } = body;
 
     if (!teamName || !eventId || !leader || !leader.rollNumber || !members) {
       return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Missing required fields.",
-        }),
+        JSON.stringify({ success: false, message: "Missing required fields." }),
         { status: 400 }
       );
     }
 
     const teamsRef = collection(db, "teams");
     const participantsRef = collection(db, "participants");
-    const eventsRef = doc(db, "events", eventId);
+    const eventRef = doc(db, "events", eventId);
 
-    // 🔹 Step 2: Fetch event to validate max members
-    const eventSnap = await getDoc(eventsRef);
+    // Fetch event to validate max members
+    const eventSnap = await getDoc(eventRef);
     if (!eventSnap.exists()) {
       return new Response(
         JSON.stringify({
@@ -75,11 +77,30 @@ export async function POST(req) {
       );
     }
 
-    // 🔹 Step 3: Check duplicate registration
-    const allRollNumbers = [
-      leader.rollNumber,
-      ...members.map((m) => m.rollNumber),
-    ];
+    // Ensure team name is unique (case + whitespace insensitive)
+    const normalizedTeamName = teamName.trim().toLowerCase();
+
+    const q = query(
+      teamsRef,
+      where("EventId", "==", eventId)
+    );
+    const teamDocs = await getDocs(q);
+    const duplicate = teamDocs.docs.some(
+      (doc) => doc.data().teamName.trim().toLowerCase() === normalizedTeamName
+    );
+
+    if (duplicate) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: `Team name '${teamName}' is already taken for this event.`,
+        }),
+        { status: 409 }
+      );
+    }
+
+    // 🔹 Step 4: Check duplicate registration by roll number
+    const allRollNumbers = [leader.rollNumber, ...members.map((m) => m.rollNumber)];
 
     for (const roll of allRollNumbers) {
       const participantDoc = doc(participantsRef, roll);
@@ -94,7 +115,7 @@ export async function POST(req) {
           return new Response(
             JSON.stringify({
               success: false,
-              message: `Registration failed. Admission Number ${roll} is already registered.`,
+              message: `Registration failed. Admission Number ${roll} is already registered in this event.`,
             }),
             { status: 409 }
           );
@@ -102,9 +123,9 @@ export async function POST(req) {
       }
     }
 
-    // 🔹 Step 4: Create team
+    // creating new team
     const newTeam = {
-      teamName,
+      teamName: teamName.trim(),
       EventId: eventId,
       leaderName: leader.name,
       leaderPhone: leader.contact,
@@ -114,13 +135,12 @@ export async function POST(req) {
         rollNumber: m.rollNumber,
       })),
       createdAt: serverTimestamp(),
-      createdBy: userEmail, // 🧑‍💻 store who submitted
+      createdBy: userEmail,
     };
 
     const teamDocRef = await addDoc(teamsRef, newTeam);
     const teamId = teamDocRef.id;
 
-    // 🔹 Step 5: Update participants collection
     for (const roll of allRollNumbers) {
       const isLeader = roll === leader.rollNumber;
       const participantDoc = doc(participantsRef, roll);
@@ -149,6 +169,12 @@ export async function POST(req) {
       }
     }
 
+    const totalMembers = allRollNumbers.length;
+    await updateDoc(eventRef, {
+      totalTeams: increment(1),
+      totalParticipants: increment(totalMembers),
+    });
+
     return new Response(
       JSON.stringify({
         success: true,
@@ -163,6 +189,7 @@ export async function POST(req) {
       JSON.stringify({
         success: false,
         message: "Internal server error.",
+        error: error.message,
       }),
       { status: 500 }
     );
