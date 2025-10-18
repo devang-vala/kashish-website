@@ -59,7 +59,7 @@ export default function Footer() {
     {
       name: "Email",
       icon: Mail,
-      href: "mailto:kashish@svnit.ac.in",
+      href: "https://mail.google.com/mail/?view=cm&to=gs@svnit.ac.in",
       color: CYBER_PINK
     },
     {
@@ -131,27 +131,27 @@ export default function Footer() {
               />
               <div>
                 <h3 
-                  className="text-3xl font-bold animate-neonPulse"
+                  className="text-4xl md:text-3xl font-medium md:font-bold animate-neonPulse"
                   style={{ color: CYBER_PINK }}
                 >
                   KASHISH
                 </h3>
                 <MixedFontText 
                   text="2K25" 
-                  className="text-sm font-bold" 
+                  className="text-lg md:text-base font-medium md:font-bold" 
                   style={{ color: CYBER_PURPLE}} 
                 />
               </div>
             </div>
             <MixedFontText 
               text="Experience the ultimate fresher's party with Coachella vibes meets cyberpunk energy. Where music, lights, and memories collide."
-              className="text-gray-400 text-sm leading-relaxed"
+              className="text-gray-400 text-lg md:text-base leading-relaxed font-medium md:font-normal"
             />
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-2 text-lg md:text-base">
               <Music className="w-4 h-4" style={{ color: CYBER_PINK }} />
               <MixedFontText 
                 text="Coachella Theme Festival"
-                className="text-gray-400"
+                className="text-gray-400 font-medium md:font-normal"
               />
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function Footer() {
           <div className="animate-slideUp" style={{ animationDelay: '0.2s' }}>
             {/* Desktop heading */}
             <h4 
-              className="hidden md:block text-lg font-bold mb-6 uppercase tracking-wider animate-neonPulse"
+              className="hidden md:block text-xl font-bold mb-6 uppercase tracking-wider animate-neonPulse"
               style={{ color: CYBER_PINK }}
             >
               Quick Links
@@ -168,7 +168,7 @@ export default function Footer() {
 
             {/* Mobile accordion header */}
             <button
-              className="w-full md:hidden flex items-center justify-between mb-4 text-lg font-bold uppercase tracking-wider"
+              className="w-full md:hidden flex items-center justify-between mb-4 text-2xl md:text-xl font-medium md:font-bold uppercase tracking-wider"
               onClick={() => setOpenSection(openSection === 'quick' ? null : 'quick')}
               aria-expanded={openSection === 'quick'}
               aria-controls="footer-quick-links"
@@ -182,7 +182,7 @@ export default function Footer() {
                 <li key={idx}>
                   <a
                     href={link.href}
-                    className="flex items-center gap-2 text-gray-400 hover:text-white group transition-all duration-300 hover:translate-x-2"
+                    className="flex items-center gap-2 text-gray-400 hover:text-white group transition-all duration-300 hover:translate-x-2 text-lg md:text-base font-medium md:font-normal"
                     onMouseEnter={() => setHoveredLink(link.label)}
                     onMouseLeave={() => setHoveredLink(null)}
                   >
@@ -200,14 +200,14 @@ export default function Footer() {
           {/* Event Info */}
           <div className="animate-slideUp" style={{ animationDelay: '0.3s' }}>
             <h4 
-              className="hidden md:block text-lg font-bold mb-6 uppercase tracking-wider animate-neonPulse"
+              className="hidden md:block text-xl font-bold mb-6 uppercase tracking-wider animate-neonPulse"
               style={{ color: CYBER_PURPLE }}
             >
               Event Info
             </h4>
 
             <button
-              className="w-full md:hidden flex items-center justify-between mb-4 text-lg font-bold uppercase tracking-wider"
+              className="w-full md:hidden flex items-center justify-between mb-4 text-2xl md:text-xl font-medium md:font-bold uppercase tracking-wider"
               onClick={() => setOpenSection(openSection === 'event' ? null : 'event')}
               aria-expanded={openSection === 'event'}
               aria-controls="footer-event-info"
@@ -219,8 +219,8 @@ export default function Footer() {
             <ul id="footer-event-info" className={`space-y-4 ${openSection === 'event' ? 'block' : 'hidden'} md:block`}>
               {eventInfo.map((info, idx) => (
                 <li key={idx} className="space-y-1">
-                  <MixedFontText text={info.label} className="text-xs text-gray-500 uppercase tracking-wide block" />
-                  <MixedFontText text={info.value} className="text-white font-semibold block" />
+                  <MixedFontText text={info.label} className="text-base md:text-sm text-gray-500 uppercase tracking-wide block font-medium md:font-normal" />
+                  <MixedFontText text={info.value} className="text-lg md:text-white font-medium md:font-semibold block" />
                 </li>
               ))}
             </ul>
@@ -228,12 +228,12 @@ export default function Footer() {
 
           {/* Connect Section */}
           <div className="animate-slideUp" style={{ animationDelay: '0.4s' }}>
-            <h4 className="hidden md:block text-lg font-bold mb-6 uppercase tracking-wider animate-neonPulse" style={{ color: CYBER_PINK }}>
+            <h4 className="hidden md:block text-xl font-bold mb-6 uppercase tracking-wider animate-neonPulse" style={{ color: CYBER_PINK }}>
               Connect
             </h4>
 
             <button
-              className="w-full md:hidden flex items-center justify-between mb-4 text-lg font-bold uppercase tracking-wider"
+              className="w-full md:hidden flex items-center justify-between mb-4 text-2xl md:text-xl font-medium md:font-bold uppercase tracking-wider"
               onClick={() => setOpenSection(openSection === 'connect' ? null : 'connect')}
               aria-expanded={openSection === 'connect'}
               aria-controls="footer-connect"
@@ -251,7 +251,7 @@ export default function Footer() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : '_self'}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : ''}
-                    className="flex items-center gap-3 text-gray-400 hover:text-white transition-all duration-300 group"
+                    className="flex items-center gap-3 text-gray-400 hover:text-white transition-all duration-300 group text-lg md:text-base font-medium md:font-normal"
                   >
                     <div 
                       className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
@@ -279,11 +279,11 @@ export default function Footer() {
           }}
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
+            <div className="flex items-center gap-2 text-gray-500 text-lg md:text-base font-medium md:font-normal">
               <Calendar className="w-4 h-4" style={{ color: CYBER_PINK }} />
               <span style={{ fontFamily: '"Inter", system-ui, sans-serif' }}>© 2025 Kashish SVNIT. All Rights Reserved.</span>
             </div>
-            <div className="flex items-center gap-6 text-sm">
+            <div className="flex items-center gap-6 text-lg md:text-base font-medium md:font-normal">
               <a 
                 href="#privacy" 
                 className="text-gray-500 hover:text-white transition-colors hover:animate-glitch"
