@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react'
+import Image from 'next/image';
 
 function EventSection() {
   const sectionRef = useRef(null);
@@ -29,27 +30,21 @@ function EventSection() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Calculate parallax transforms for cards
-  const card1Parallax = scrollProgress * 30; // Card 1 moves slower
-  const card2Parallax = scrollProgress * 50; // Card 2 moves faster
-  const checkoutParallax = scrollProgress * 20; // Checkout card moves slowest
-  const headingParallax = scrollProgress * 15; // Heading subtle movement
-
   return (
     <div 
       ref={sectionRef}
-      className="relative w-full min-h-screen"
+      className="relative w-full min-h-screen overflow-hidden"
     >
       {/* Content Layer - NO BACKGROUND HERE */}
       <div 
-        className="relative z-10 flex flex-row max-lg:flex-col w-full min-h-screen"
+        className="relative z-10 flex flex-row max-lg:flex-col w-full min-h-screen overflow-hidden"
       >
         
         {/* Event Heading */}
         <div 
-          className="flex-none w-[14%] max-lg:w-full flex items-center justify-center py-8 lg:py-0"
+          className="flex-none w-[14%] max-lg:w-full flex items-center justify-center py-8 lg:py-0 overflow-hidden"
           style={{
-            transform: `translateY(${-headingParallax}px)`,
+            // transform: `translateY(${-headingParallax}px)`,
             transition: 'transform 0.05s ease-out',
             willChange: 'transform'
           }}
@@ -59,7 +54,7 @@ function EventSection() {
             style={{ 
               transformOrigin: 'center', 
               fontFamily: 'var(--font-myfont)',
-              fontSize: 'clamp(6rem, 12vw, 24rem)',
+              fontSize: 'clamp(6rem, 10vw, 20rem)',
               color: '#ffffff !important',
               WebkitTextFillColor: '#ffffff',
               textFillColor: '#ffffff',
@@ -71,16 +66,17 @@ function EventSection() {
         </div>
 
         {/* Events Cards Layout */}
-        <div className="flex-grow w-[86%] max-lg:w-full">
+        <div className="flex-grow w-[86%] max-lg:w-full overflow-hidden">
           {/* Desktop Grid Layout */}
-          <div className="hidden lg:flex h-[105vh] p-4 gap-1.5">
-            {/* Event Card 1 - 45% width */}
+          <div className="hidden lg:flex h-[105vh] p-4 gap-1 overflow-hidden">
+            {/* Event Card 1 - 40% width */}
             <div 
-              className="relative w-[45%] h-full group cursor-pointer transition-all duration-500 ease-out"
+              className="relative w-[40%] group cursor-pointer transition-all duration-500 ease-out"
               style={{
-                transform: `translateY(${-card1Parallax}px)`,
+                // transform: `translateY(${-card1Parallax}px)`,
                 transition: 'transform 0.05s ease-out',
-                willChange: 'transform'
+                willChange: 'transform',
+                aspectRatio: '2/3' // Standard poster ratio (portrait)
               }}
             >
               {/* SVG Outline */}
@@ -107,17 +103,39 @@ function EventSection() {
                 />
               </svg>
 
-              {/* Inner empty box */}
-              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300"></div>
+              {/* Inner poster container with aspect ratio */}
+              <div className="absolute top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
+                <Image 
+                  src="/home/mr_miss_kashish4.png" 
+                  alt="Event poster" 
+                  fill
+                  className="object-cover"
+                />
+                {/* Event Title */}
+                <div className="absolute bottom-0 left-0 right-0 py-4 px-4">
+                  <h3 
+                    className="text-4xl md:text-6xl font-bold text-center"
+                    style={{ 
+                      color: '#ffffff',
+                      WebkitTextFillColor: '#ffffff',
+                      textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)'
+                    }}
+                  >
+                    <div>Mr & Miss</div>
+                    <div>Kashish</div>
+                  </h3>
+                </div>
+              </div>
             </div>
 
             {/* Event Card 2 - 40% width */}
             <div 
-              className="relative w-[40%] h-full group cursor-pointer transition-all duration-500 ease-out"
+              className="relative w-[40%] group cursor-pointer transition-all duration-500 ease-out"
               style={{
-                transform: `translateY(${-card2Parallax}px)`,
+                // transform: `translateY(${-card2Parallax}px)`,
                 transition: 'transform 0.05s ease-out',
-                willChange: 'transform'
+                willChange: 'transform',
+                aspectRatio: '2/3' // Standard poster ratio (portrait)
               }}
             >
               {/* SVG Outline */}
@@ -144,16 +162,37 @@ function EventSection() {
                 />
               </svg>
 
-              {/* Inner empty box */}
-              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300"></div>
+              {/* Inner poster container with aspect ratio */}
+              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
+                <Image 
+                  src="/home/dancing_nights.png" 
+                  alt="Event poster" 
+                  fill
+                  className="object-cover"
+                />
+                {/* Event Title */}
+                <div className="absolute bottom-0 left-0 right-0 py-4 px-4">
+                  <h3 
+                    className="text-4xl md:text-5xl font-bold text-center transition-all duration-300 hover:scale-110 hover:tracking-wider"
+                    style={{ 
+                      color: '#ffffff',
+                      WebkitTextFillColor: '#ffffff',
+                      textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)'
+                    }}
+                  >
+                    <div>Dancing</div>
+                    <div>Night</div>
+                  </h3>
+                </div>
+              </div>
             </div>
 
             {/* Checkout More Card - Remaining width */}
             <div 
-              className="relative w-[20%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
+              className="relative w-[18%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
               style={{
                 background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
-                transform: `translateY(${-checkoutParallax}px)`,
+                // transform: `translateY(${-checkoutParallax}px)`,
                 transition: 'transform 0.05s ease-out',
                 willChange: 'transform'
               }}
@@ -185,14 +224,15 @@ function EventSection() {
           </div>
 
           {/* Mobile Layout */}
-          <div className="lg:hidden flex flex-col gap-1.5 p-4">
+          <div className="lg:hidden flex flex-col gap-1.5 p-4 overflow-hidden">
             {/* Event Card 1 - Mobile */}
             <div 
-              className="relative w-full h-[35rem] group cursor-pointer transition-all duration-500 ease-out"
+              className="relative w-full group cursor-pointer transition-all duration-500 ease-out"
               style={{
-                transform: `translateY(${-card1Parallax}px)`,
+                // transform: `translateY(${-card1Parallax}px)`,
                 transition: 'transform 0.05s ease-out',
-                willChange: 'transform'
+                willChange: 'transform',
+                aspectRatio: '2/3' // Standard poster ratio (portrait)
               }}
             >
               {/* SVG Outline */}
@@ -218,17 +258,39 @@ function EventSection() {
                   className="transition-all duration-300 group-hover:stroke-[#b8a6ff]"
                 />
               </svg>
-              {/* Inner empty box */}
-              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300"></div>
+              {/* Inner poster container with aspect ratio */}
+              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm">
+                <Image 
+                  src="/home/mr_miss_kashish4.png" 
+                  alt="Event poster" 
+                  fill
+                  className="object-cover"
+                />
+                {/* Event Title */}
+                <div className="absolute bottom-0 left-0 right-0 py-4 px-4">
+                  <h3 
+                    className="text-4xl md:text-5xl font-bold text-center transition-all duration-300 hover:scale-110 hover:tracking-wider"
+                    style={{ 
+                      color: '#ffffff',
+                      WebkitTextFillColor: '#ffffff',
+                      textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)'
+                    }}
+                  >
+                    <div>Mr & Miss</div>
+                    <div>Kashish</div>
+                  </h3>
+                </div>
+              </div>
             </div>
 
             {/* Event Card 2 - Mobile */}
             <div 
-              className="relative w-full h-[35rem] group cursor-pointer transition-all duration-500 ease-out"
+              className="relative w-full group cursor-pointer transition-all duration-500 ease-out"
               style={{
-                transform: `translateY(${-card2Parallax}px)`,
+                // transform: `translateY(${-card2Parallax}px)`,
                 transition: 'transform 0.05s ease-out',
-                willChange: 'transform'
+                willChange: 'transform',
+                aspectRatio: '2/3' // Standard poster ratio (portrait)
               }}
             >
               {/* SVG Outline */}
@@ -254,8 +316,29 @@ function EventSection() {
                   className="transition-all duration-300 group-hover:stroke-[#b8a6ff]"
                 />
               </svg>
-              {/* Inner empty box */}
-              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300"></div>
+              {/* Inner poster container with aspect ratio */}
+              <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
+                <Image 
+                  src="/home/dancing_nights.png" 
+                  alt="Event poster" 
+                  fill
+                  className="object-cover"
+                />
+                {/* Event Title */}
+                <div className="absolute bottom-0 left-0 right-0 py-4 px-4">
+                  <h3 
+                    className="text-4xl md:text-5xl font-bold text-center transition-all duration-300 hover:scale-110 hover:tracking-wider"
+                    style={{ 
+                      color: '#ffffff',
+                      WebkitTextFillColor: '#ffffff',
+                      textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)'
+                    }}
+                  >
+                    <div>Dancing</div>
+                    <div>Night</div>
+                  </h3>
+                </div>
+              </div>
             </div>
 
             {/* Checkout More Card - Mobile Horizontal */}
@@ -263,7 +346,7 @@ function EventSection() {
               className="relative w-full h-32 flex items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm"
               style={{
                 background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
-                transform: `translateY(${-checkoutParallax}px)`,
+                // transform: `translateY(${-checkoutParallax}px)`,
                 transition: 'transform 0.05s ease-out',
                 willChange: 'transform'
               }}
