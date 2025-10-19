@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+// no hooks needed in this simplified card
+import { Lato } from "next/font/google";
+import localFont from "next/font/local";
+
+const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"] });
+const headingFont = localFont({ src: "../../app/fonts/Boldonse-Regular.ttf" });
+
+// MixedFontText: matches Footer's implementation to avoid watermark/number issues
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  const segments = [];
+  let currentSegment = { text: "", isLetters: /[a-zA-Z]/.test(text[0] || "") };
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters
+              ? 'var(--font-myfont), monospace'
+              : '"Inter", system-ui, sans-serif',
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+// Grouped sections with 3 cards each
+const groups = [
+  {
+    title: "Student General secretary",
+    members: [
+      { id: 1, name: "Ridhayu Gosai", img: "/coachella1.png", short: "U23CS001" },
+    ],
+  },
+  {
+    title: "Convener",
+    members: [
+      { id: 2, name: "Archit Savaliya", img: "/coachella1.png", short: "U23AI001" },
+    ],
+  },
+  {
+    title: "Developers",
+    members: [
+      { id: 3, name: "Manthan", img: "/coachella1.png", short: "U22CE019" },
+      { id: 4, name: "Devang", img: "/coachella5.png", short: "U22CH011" },
+      { id: 5, name: "Vasu", img: "/coachella3.png", short: "U22IT066" },
+      { id: 6, name: "Nirmeet", img: "/coachella3.png", short: "U22IT066" },
+    ],
+  },
+];
+
+function SectionHeading({ text }) {
+  return (
+    <div className="w-full flex items-center justify-center gap-3 mb-8 select-none">
+      <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
+      <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide uppercase text-white relative">
+        <MixedFontText text={text} className="px-2 white-text" />
+        <span className="block h-1 bg-white mt-1 rounded-full"></span>
+      </h3>
+      <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
+    </div>
+  );
+}
+
+function TeamCard({ name, img, short, extra }) {
+  return (
+    <div className="w-full sm:w-72 rounded-xl overflow-hidden border border-fuchsia-500/20 bg-gradient-to-br from-[#1b0f2a] via-[#120c20] to-[#0a0a14] shadow-[0_10px_30px_rgba(255,105,180,0.15)] hover:shadow-[0_20px_50px_rgba(255,105,180,0.25)] transition-all duration-300 hover:-translate-y-1 group">
+      {/* Top image section with dark gradient background */}
+      <div className="relative h-72 w-full bg-gradient-to-br from-[#24123e] via-[#1a1230] to-[#0b0a14] overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative w-60 h-60 sm:w-60 sm:h-60 rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_0_25px_rgba(0,231,255,0.35),0_0_35px_rgba(255,105,180,0.25)] group-hover:scale-[1.03] transition-transform duration-300">
+            <Image src={img} alt={name} fill className="object-cover" />
+          </div>
+        </div>
+        {/* Subtle top glow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+      </div>
+
+      {/* Info section */}
+      <div className="p-5 text-center">
+        <h3 className="text-lg font-extrabold mb-1 uppercase text-[#ff6bd6]" style={{textShadow:"0 0 12px rgba(255,107,214,0.6)"}}>
+          <MixedFontText text={name} />
+        </h3>
+        <div className="text-sm font-semibold text-[#00e7ff] mb-2">
+          <MixedFontText text={short} />
+        </div>
+        {extra && (
+          <div className="text-xs text-slate-300/90 mb-2 leading-snug">
+            <MixedFontText text={extra} />
+          </div>
+        )}
+        <div className="mt-4 w-16 h-1 mx-auto bg-gradient-to-r from-[#00e7ff] to-[#ff6bd6] rounded-full group-hover:w-24 transition-all duration-300" />
+      </div>
+    </div>
+  );
+}
+
+export default function KnowYourTeam() {
+  return (
+    <section className="w-full text-white pt-24 md:pt-32 pb-16 md:pb-20 relative z-0 isolate mt-0 overflow-hidden min-h-[100svh] md:min-h-screen">
+      <div className="absolute inset-0 -z-10">
+        <Image src="/bgimage.jpg" alt="Background" fill className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(18,0,40,0.6)] via-[rgba(10,10,20,0.7)] to-[rgba(10,10,10,0.95)]" />
+      </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="mb-10">
+          <div className="relative inline-block">
+            <div className="absolute -inset-x-10 -inset-y-2 -z-10 pointer-events-none">
+              <div className="w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,105,180,0.35),transparent_60%)] blur-2xl" />
+            </div>
+            <h2 className={`kyt-title ${headingFont.className} text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-normal`}>
+              <MixedFontText text="Know The Team Behind Kashish" />
+            </h2>
+          </div>
+          <p className={`${lato.className} mt-4 text-violet-100/90 max-w-3xl text-lg sm:text-xl md:text-2xl lg:text-3xl`}>
+            <MixedFontText text="The faces behind the vibe." />
+          </p>
+        </div>
+        {groups.map((group) => (
+          <div key={group.title} className="mb-16">
+            <SectionHeading text={group.title} />
+            <div className={`${group.members.length < 3 ? 'flex flex-wrap justify-center gap-8' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8'}`}>
+              {group.members.map((m) => (
+                <TeamCard key={m.id} name={m.name} img={m.img} short={m.short} extra={m.extra} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

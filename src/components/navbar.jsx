@@ -8,6 +8,7 @@ const DEFAULT_LINKS = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
   { label: "About Us", href: "/about" },
+  { label: "Team", href: "/team" },
   { label: "Login", href: "/login", isButton: true },
 ]
 
