@@ -133,9 +133,21 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label */}
-                            <AnimatedEventLabel date="8th-Nov-2025" venue="SAC Ground" />
-              
+                            {/* Date Label */}
+                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
+                                <p
+                                    className="text-white text-2xl md:text-3xl font-bold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    8th-Nov-2025
+                                </p>
+                            </div>
+
                             {/* SVG Outline */}
                             <svg
                                 viewBox="0 0 700 400"
@@ -197,8 +209,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label */}
-                            <AnimatedEventLabel date="9th-Nov-2025" venue="SAC Ground" />
+                            {/* Date Label */}
+                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
+                                <p
+                                    className="text-white text-2xl md:text-3xl font-bold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    9th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg
@@ -315,8 +339,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label - Mobile */}
-                            <AnimatedEventLabel date="8th-Nov-2025" venue="SAC Ground" isMobile={true} />
+                            {/* Date Label */}
+                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
+                                <p
+                                    className="text-white text-lg md:text-xl font-semibold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    8th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg
@@ -377,8 +413,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label - Mobile */}
-                            <AnimatedEventLabel date="9th-Nov-2025" venue="SAC Ground" isMobile={true} />
+                            {/* Date Label */}
+                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
+                                <p
+                                    className="text-white text-lg md:text-xl font-semibold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    9th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg

@@ -10,11 +10,10 @@ export default function Landing() {
       if (imgRef.current) {
         const { clientX, clientY } = e;
         const { innerWidth, innerHeight } = window;
-        
-        // Calculate movement (max 20px in any direction)
+
         const moveX = ((clientX / innerWidth) - 0.5) * 40;
         const moveY = ((clientY / innerHeight) - 0.5) * 40;
-        
+
         imgRef.current.style.transform = `translate(${moveX}px, ${moveY}px)`;
       }
     };
@@ -36,12 +35,10 @@ export default function Landing() {
         ref={imgRef}
         src="/home/kashish-2k25.png" 
         alt="Kashish 2K25" 
-        className="max-w-none"
+        className="max-w-none landing-logo"
         style={{
           width: 'auto',
           height: 'auto',
-          maxWidth: '55vw',
-          maxHeight: '55vh',
           objectFit: 'contain',
           animation: 'fadeIn 0.8s ease-in-out forwards',
           opacity: 0,
@@ -58,6 +55,28 @@ export default function Landing() {
           100% {
             opacity: 1;
             transform: scale(1);
+          }
+        }
+
+        /* ✅ Default (mobile) - zoomed in */
+        .landing-logo {
+          max-width: 110vw;
+          max-height: 110vh;
+        }
+
+        /* ✅ Tablets and small laptops */
+        @media (min-width: 640px) {
+          .landing-logo {
+            max-width: 90vw;
+            max-height: 90vh;
+          }
+        }
+
+        /* ✅ Large screens */
+        @media (min-width: 1024px) {
+          .landing-logo {
+            max-width: 85vw;
+            max-height: 85vh;
           }
         }
       `}</style>
