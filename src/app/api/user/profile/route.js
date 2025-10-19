@@ -1,7 +1,25 @@
-// src/app/api/user/profile/route.js
 import { NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
 import { doc, getDoc, collection, getDocs } from "firebase/firestore";
+
+
+async function getTeamName(teamId) {
+  if (!teamId) return "";
+
+  try {
+    const teamRef = adminDb.collection("teams").doc(teamId);
+    const teamSnap = await teamRef.get();
+    if (teamSnap.exists) {
+      return teamSnap.data().teamName || "";
+    } else {
+      return "";
+    }
+  } catch (err) {
+    console.error("Error fetching team name:", err.message);
+    return "";
+  }
+}
+
 
 export async function GET(req) {
   try {
@@ -68,7 +86,7 @@ export async function GET(req) {
         eventName: event.eventName,
         eventThumbnail: event.eventThumbnail,
         eventId: e.eventId,
-        teamName,
+        teamName: await getTeamName(e.teamId),
         isLeader: e.isLeader,
       });
     }
