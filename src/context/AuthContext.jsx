@@ -8,6 +8,8 @@ import {
   signOut,
   isSignInWithEmailLink,
   signInWithPopup,
+  createUserWithEmailAndPassword,
+  updateProfile,
 } from "firebase/auth";
 import { auth, provider } from "@/lib/firebaseClient";
 
@@ -104,6 +106,24 @@ export function AuthProvider({ children }) {
   }
 
   /**
+   * Register a new user with email and password (alternative method).
+   * This is a direct registration without OTP - kept for flexibility.
+   */
+  async function register(email, password, displayName) {
+    await checkEmail(email);
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    
+    // Update the user's display name
+    if (displayName && result.user) {
+      await updateProfile(result.user, {
+        displayName: displayName
+      });
+    }
+    
+    return result.user;
+  }
+
+  /**
    * Logs out the currently authenticated user.
    */
   async function logout() {
@@ -117,6 +137,7 @@ export function AuthProvider({ children }) {
         loading,
         sendOtp,
         login,
+        register,
         verifyOtpLink,
         googleLogin,
         logout,
