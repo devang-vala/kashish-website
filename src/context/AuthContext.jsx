@@ -8,8 +8,11 @@ import {
   signOut,
   isSignInWithEmailLink,
   signInWithPopup,
+  createUserWithEmailAndPassword,
+  updateProfile,
 } from "firebase/auth";
-import { auth, provider } from "@/lib/firebaseClient";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { auth, provider, db } from "@/lib/firebaseClient";
 
 const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
@@ -17,14 +20,32 @@ export const useAuth = () => useContext(AuthContext);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showUserDetailsDialog, setShowUserDetailsDialog] = useState(false);
 
   /**
    * Subscribe to Firebase authentication state.
    * Updates the user whenever authentication status changes.
    */
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+      
+      if (currentUser) {
+        // Check if user profile is complete
+        const userRef = doc(db, "users", currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        
+        if (userSnap.exists()) {
+          const userData = userSnap.data();
+          // Show dialog if profile is not completed
+          if (!userData.profileCompleted) {
+            setShowUserDetailsDialog(true);
+          }
+        }
+      } else {
+        setShowUserDetailsDialog(false);
+      }
+      
       setLoading(false);
     });
     return unsubscribe;
@@ -90,11 +111,40 @@ export function AuthProvider({ children }) {
   async function googleLogin() {
     try {
       const result = await signInWithPopup(auth, provider);
-      const email = result.user.email;
+      const user = result.user;
+      const email = user.email;
+
+      // Enforce whitelist/domain rules
       await checkEmail(email);
-      return result.user;
+
+      // Ensure user document exists/updated in Firestore
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+      if (!snap.exists()) {
+        await setDoc(userRef, {
+          email: email,
+          displayName: user.displayName || "",
+          createdAt: Date.now(),
+          registrationMethod: "google_oauth",
+          emailVerified: true,
+        });
+      } else {
+        // Keep fields fresh without overwriting createdAt
+        await setDoc(
+          userRef,
+          {
+            email: email,
+            displayName: user.displayName || "",
+            registrationMethod: "google_oauth",
+            emailVerified: true,
+          },
+          { merge: true }
+        );
+      }
+
+      return user;
     } catch (err) {
-      if (err.message.includes("Failed to fetch")) {
+      if (err.message?.includes("Failed to fetch")) {
         console.warn("Ignoring transient fetch error after successful login.");
         return;
       }
@@ -104,10 +154,35 @@ export function AuthProvider({ children }) {
   }
 
   /**
+   * Register a new user with email and password (alternative method).
+   * This is a direct registration without OTP - kept for flexibility.
+   */
+  async function register(email, password, displayName) {
+    await checkEmail(email);
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    
+    // Update the user's display name
+    if (displayName && result.user) {
+      await updateProfile(result.user, {
+        displayName: displayName
+      });
+    }
+    
+    return result.user;
+  }
+
+  /**
    * Logs out the currently authenticated user.
    */
   async function logout() {
     await signOut(auth);
+  }
+
+  /**
+   * Handle completion of user details dialog
+   */
+  function handleUserDetailsComplete() {
+    setShowUserDetailsDialog(false);
   }
 
   return (
@@ -115,8 +190,11 @@ export function AuthProvider({ children }) {
       value={{
         user,
         loading,
+        showUserDetailsDialog,
+        handleUserDetailsComplete,
         sendOtp,
         login,
+        register,
         verifyOtpLink,
         googleLogin,
         logout,
