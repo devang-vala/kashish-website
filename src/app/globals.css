@@ -20,7 +20,9 @@ body {
 .text-silvery-white {
   color: #f8f8ff; /* Silvery white color */
 }
-
+.white-bg{
+  background-color: #fff;
+}
 /* Parallax Overlay Styles */
 .parallax-overlay {
   position: fixed;

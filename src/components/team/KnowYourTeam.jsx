@@ -1,120 +1,73 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+// no hooks needed in this simplified card
 import { Lato } from "next/font/google";
 import localFont from "next/font/local";
 
 const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"] });
 const headingFont = localFont({ src: "../../app/fonts/Boldonse-Regular.ttf" });
 
-const members = [
+// Grouped sections with 3 cards each
+const groups = [
   {
-    id: 1,
-    name: "Name",
-    role: "Developer",
-    img: "/coachella1.png",
-    short: "Frontend",
-    desc:
-      "Crafts bold visuals and layouts. Obsessed with grids, textures, and brutal edges.",
+    title: "Student General secretary",
+    members: [
+      { id: 1, name: "Ridhayu Gosai", img: "/coachella1.png", short: "U23CS001" },
+    ],
   },
   {
-    id: 2,
-    name: "Name",
-    role: "Developer",
-    img: "/coachella5.png",
-    short: "Backend",
-    desc:
-      "Shapes the story. Ensures every line hits hard and stays on-theme.",
+    title: "Convener",
+    members: [
+      { id: 2, name: "Archit Savaliya", img: "/coachella1.png", short: "U23AI001" },
+    ],
   },
   {
-    id: 3,
-    name: "Name",
-    role: "Developer",
-    img: "/coachella3.png",
-    short: "Backend",
-    desc:
-      "Builds slick interactions with solid performance. Flips, snaps, and scales.",
+    title: "Developers",
+    members: [
+      { id: 3, name: "Manthan", img: "/coachella1.png", short: "U22CE019" },
+      { id: 4, name: "Devang", img: "/coachella5.png", short: "U22CH011" },
+      { id: 5, name: "Vasu", img: "/coachella3.png", short: "U22IT066" },
+      { id: 6, name: "Nirmeet", img: "/coachella3.png", short: "U22IT066" },
+    ],
   },
 ];
 
-function TeamCard({ name, role, img, short, desc }) {
-  const [flipped, setFlipped] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
-  const [lastTap, setLastTap] = useState(0);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const touch = matchMedia && matchMedia("(hover: none)").matches;
-      setIsTouch(touch || "ontouchstart" in window);
-    }
-  }, []);
-
-  const handleDoubleClick = () => {
-    setFlipped((v) => !v);
-  };
-  const handleTouchEnd = () => {
-    if (!isTouch) return;
-    const now = Date.now();
-    const delta = now - lastTap;
-    if (delta > 0 && delta < 350) {
-      setFlipped((v) => !v);
-      setLastTap(0);
-    } else {
-      setLastTap(now);
-    }
-  };
+function SectionHeading({ text }) {
   return (
-    <div
-      className="[perspective:1200px] cursor-pointer select-none"
-      onDoubleClick={handleDoubleClick}
-      onTouchEnd={handleTouchEnd}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") setFlipped((v) => !v);
-      }}
-      style={{ touchAction: "manipulation" }}
-    >
-      <div
-        className="relative h-[300px] sm:h-[340px] md:h-[380px] w-full [transform-style:preserve-3d] transition-transform duration-500 transform-gpu will-change-transform"
-        style={{
-          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-          WebkitTransformStyle: "preserve-3d",
-        }}
-      >
-        {/* Front */}
-        <div className="absolute inset-0 text-white rounded-2xl border-2 border-[#3b1a6e] shadow-[0_0_0_3px_#000_inset,0_10px_40px_rgba(124,58,237,0.35)] p-4 flex flex-col [backface-visibility:hidden] bg-gradient-to-b from-[#160d2a] via-[#0f0b1f] to-[#0b0a14]"
-             style={{ WebkitBackfaceVisibility: "hidden" }}>
-          <div className="relative w-full h-36 sm:h-40 md:h-44 rounded-xl overflow-hidden border-2 border-[#4c1d95] bg-[#120e1f] shadow-[0_10px_30px_rgba(124,58,237,0.25)]">
+    <div className="w-full flex items-center justify-center gap-3 mb-8 select-none">
+      <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
+      <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide uppercase text-white relative">
+        <span className="px-2 white-text">{text}</span>
+        <span className="block h-1 bg-white mt-1 rounded-full"></span>
+      </h3>
+      <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
+    </div>
+  );
+}
+
+function TeamCard({ name, img, short, extra }) {
+  return (
+    <div className="w-full sm:w-72 rounded-xl overflow-hidden border border-fuchsia-500/20 bg-gradient-to-br from-[#1b0f2a] via-[#120c20] to-[#0a0a14] shadow-[0_10px_30px_rgba(255,105,180,0.15)] hover:shadow-[0_20px_50px_rgba(255,105,180,0.25)] transition-all duration-300 hover:-translate-y-1 group">
+      {/* Top image section with dark gradient background */}
+      <div className="relative h-72 w-full bg-gradient-to-br from-[#24123e] via-[#1a1230] to-[#0b0a14] overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative w-60 h-60 sm:w-60 sm:h-60 rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_0_25px_rgba(0,231,255,0.35),0_0_35px_rgba(255,105,180,0.25)] group-hover:scale-[1.03] transition-transform duration-300">
             <Image src={img} alt={name} fill className="object-cover" />
           </div>
-          <div className="mt-4">
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] text-black shadow-[0_4px_20px_rgba(124,58,237,0.45)] border border-[#4c1d95]">{role}</span>
-            <h3 className="white-text text-2xl font-extrabold tracking-tight mt-2 text-white drop-shadow-[0_0_10px_rgba(0,0,0,0.25)]">{name}</h3>
-            <p className="mt-2 text-sm text-violet-100/90">{short}</p>
+        </div>
+        {/* Subtle top glow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+      </div>
 
-            <button
-              type="button"
-              className="mt-4 w-full inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#ec4899] to-[#a78bfa] text-white font-semibold text-sm py-3 border border-[#a855f7] shadow-[0_8px_24px_rgba(167,139,250,0.35)]"
-              onClick={() => setFlipped((v) => !v)}
-            >
-              View Profile
-            </button>
-          </div>
-        </div>
-        {/* Back */}
-        <div className="absolute inset-0 text-white rounded-2xl border-2 border-[#3b1a6e] shadow-[0_0_0_3px_#000_inset,0_10px_40px_rgba(124,58,237,0.35)] p-4 [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col justify-between bg-gradient-to-b from-[#160d2a] via-[#0f0b1f] to-[#0b0a14]"
-             style={{ WebkitBackfaceVisibility: "hidden" }}>
-          <div>
-            <h4 className="text-xl font-black bg-gradient-to-r from-[#a78bfa] to-white bg-clip-text text-transparent">About</h4>
-            <p className="mt-2 text-sm leading-relaxed text-violet-100/90">{desc}</p>
-          </div>
-          <div className="flex items-center gap-3 pt-3">
-            <span className="inline-block px-3 py-1 rounded-lg bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] text-black border border-[#4c1d95] shadow-[0_6px_24px_rgba(34,211,238,0.35)] text-xs font-black">Portfolio</span>
-            <span className="inline-block px-3 py-1 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#22d3ee] text-black border border-[#4c1d95] shadow-[0_6px_24px_rgba(124,58,237,0.35)] text-xs font-black">LinkedIn</span>
-          </div>
-        </div>
+      {/* Info section */}
+      <div className="p-5 text-center">
+        <h3 className="text-lg font-extrabold mb-1 uppercase text-[#ff6bd6]" style={{textShadow:"0 0 12px rgba(255,107,214,0.6)"}}>{name}</h3>
+        <div className="text-sm font-semibold text-[#00e7ff] mb-2">{short}</div>
+        {extra && (
+          <div className="text-xs text-slate-300/90 mb-2 leading-snug">{extra}</div>
+        )}
+        <div className="mt-4 w-16 h-1 mx-auto bg-gradient-to-r from-[#00e7ff] to-[#ff6bd6] rounded-full group-hover:w-24 transition-all duration-300" />
       </div>
     </div>
   );
@@ -129,14 +82,19 @@ export default function KnowYourTeam() {
       </div>
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <div className="mb-10">
-          <h2 className={`kyt-title ${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase`}>Know Your Team</h2>
-          <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>Faces behind the vibe.</p>
+          <h2 className={`kyt-title ${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase leading-normal`}>Know The Team Behind Kashish</h2>
+          <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>The faces behind the vibe.</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {members.map((m) => (
-            <TeamCard key={m.id} {...m} />
-          ))}
-        </div>
+        {groups.map((group) => (
+          <div key={group.title} className="mb-16">
+            <SectionHeading text={group.title} />
+            <div className={`${group.members.length < 3 ? 'flex flex-wrap justify-center gap-8' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8'}`}>
+              {group.members.map((m) => (
+                <TeamCard key={m.id} name={m.name} img={m.img} short={m.short} extra={m.extra} />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
