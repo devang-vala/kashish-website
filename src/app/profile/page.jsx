@@ -2,7 +2,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import MixedFontText from "@/components/ui/MixedFontText";
 
 const CYBER_PINK = "#FF66CC";
 const CYBER_YELLOW = "#fcc700";
@@ -122,9 +122,14 @@ export default function ProfilePage() {
           {/* Profile Picture & Info */}
           <div className="mb-8 flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0">
-              <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-lg shadow-cyan-400/30">
-                <Image src={displayPhoto} alt={name || "User"} width={128} height={128} className="w-full h-full object-cover" />
-              </div>
+             <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-lg shadow-cyan-400/30">
+  <img
+    src={displayPhoto}
+    alt={name || "User"}
+    className="w-full h-full object-cover"
+  />
+</div>
+
               <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full flex items-center justify-center border-2 border-yellow-400 bg-black/80">
                 <svg className="w-5 h-5" fill={CYBER_YELLOW} viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -134,10 +139,10 @@ export default function ProfilePage() {
 
             <div className="flex-1 flex flex-col sm:flex-row sm:justify-between items-center text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold text-cyan-400 uppercase tracking-wider" style={{ fontFamily: 'var(--font-myfont)' }}>
-                {name || "User"}
+               <MixedFontText text={name || "User"} /> 
               </h2>
               <div className="mt-2 sm:mt-0">
-                <p className="text-cyan-300">{email}</p>
+                <p className="text-cyan-300" >{email}</p>
                 {contact && <p className="text-gray-300">📞 {contact}</p>}
                 <p className="text-gray-400">Gender: {gender}</p>
               </div>
