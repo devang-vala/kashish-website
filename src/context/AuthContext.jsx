@@ -20,14 +20,32 @@ export const useAuth = () => useContext(AuthContext);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showUserDetailsDialog, setShowUserDetailsDialog] = useState(false);
 
   /**
    * Subscribe to Firebase authentication state.
    * Updates the user whenever authentication status changes.
    */
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+      
+      if (currentUser) {
+        // Check if user profile is complete
+        const userRef = doc(db, "users", currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        
+        if (userSnap.exists()) {
+          const userData = userSnap.data();
+          // Show dialog if profile is not completed
+          if (!userData.profileCompleted) {
+            setShowUserDetailsDialog(true);
+          }
+        }
+      } else {
+        setShowUserDetailsDialog(false);
+      }
+      
       setLoading(false);
     });
     return unsubscribe;
@@ -160,11 +178,20 @@ export function AuthProvider({ children }) {
     await signOut(auth);
   }
 
+  /**
+   * Handle completion of user details dialog
+   */
+  function handleUserDetailsComplete() {
+    setShowUserDetailsDialog(false);
+  }
+
   return (
     <AuthContext.Provider
       value={{
         user,
         loading,
+        showUserDetailsDialog,
+        handleUserDetailsComplete,
         sendOtp,
         login,
         register,
