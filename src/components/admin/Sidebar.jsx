@@ -7,7 +7,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
-  Crown
+  Crown,
+  Home
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PartyPopper } from "lucide-react";
@@ -36,6 +37,14 @@ export const Sidebar = ({ open, setOpen }) => {
 
       {/* Nav Links */}
       <nav className="flex-1 mt-4 space-y-1">
+        <Link
+          href="/admin"
+          className="flex items-center gap-3 px-6 py-3 hover:bg-[#4738b3]"
+        >
+          <Home size={20} />
+          {open && <span>Home</span>}
+        </Link>
+        
         <Link
           href="/admin/events"
           className="flex items-center gap-3 px-6 py-3 hover:bg-[#4738b3]"

@@ -101,7 +101,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
               onChange={handleInputChange('contact')}
               disabled={loading}
               className="w-full p-3 bg-white/5 border border-white/20 rounded text-white placeholder:text-white/60 focus:outline-none focus:border-blue-500"
-              maxLength={15}
+              maxLength={12}
             />
           </div>
           
@@ -133,9 +133,9 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
           </div>
         </form>
 
-        <div className="mt-4 p-3 bg-yellow-500/20 border border-yellow-500/50 rounded">
-          <p className="text-yellow-300 text-xs text-center">
-            ⚠️ These details are mandatory and must be filled to proceed
+        <div className="mt-4 p-3 bg-green-500/20 border border-green-500/50 rounded">
+          <p className="text-green-300 text-xs text-center">
+            We will contact you for events or prize (if applicable) using this number.
           </p>
         </div>
       </div>

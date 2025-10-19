@@ -298,7 +298,7 @@ export default function RegisterPage() {
               type="text"
               placeholder="Full Name"
               value={formData.displayName}
-              maxlength="36"
+              maxLength={36}
               onChange={handleInputChange('displayName')}
               disabled={loading}
               className="w-full p-3 bg-white/5 border border-white/20 rounded text-white placeholder:text-white/60 focus:outline-none focus:border-blue-500"
@@ -310,7 +310,7 @@ export default function RegisterPage() {
               type="password"
               placeholder="Create password"
               value={formData.password}
-              maxlength="255"
+              maxLength={255}
               onChange={handleInputChange('password')}
               disabled={loading}
               className="w-full p-3 bg-white/5 border border-white/20 rounded text-white placeholder:text-white/60 focus:outline-none focus:border-blue-500"
@@ -324,7 +324,7 @@ export default function RegisterPage() {
               value={formData.confirmPassword}
               onChange={handleInputChange('confirmPassword')}
               disabled={loading}
-              maxlength="255"
+              maxLength={255}
               className="w-full p-3 bg-white/5 border border-white/20 rounded text-white placeholder:text-white/60 focus:outline-none focus:border-blue-500"
             />
           </div>

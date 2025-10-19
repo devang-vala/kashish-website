@@ -148,7 +148,7 @@ export function AuthProvider({ children }) {
         console.warn("Ignoring transient fetch error after successful login.");
         return;
       }
-      alert(err.message);
+      console.error(err.message);
       await signOut(auth);
     }
   }

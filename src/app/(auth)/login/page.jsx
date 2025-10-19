@@ -31,7 +31,8 @@ export default function LoginPage() {
       await login(email, password);
       router.push('/');
     } catch (err) {
-      setError(err.message || 'Login failed');
+      console.log(err.msg)
+      setError('Please make sure your email and password are correct');
     } finally {
       setLoading(false);
     }
@@ -45,7 +46,8 @@ export default function LoginPage() {
       await googleLogin();
       router.push('/');
     } catch (err) {
-      setError(err.message || 'Google login failed');
+      console.log(err.message);
+      setError('Google login failed. Please try again later or log in using your email.');
     } finally {
       setLoading(false);
     }
