@@ -126,9 +126,10 @@ export default function Footer() {
                 alt="Kashish Logo"
                 className="rounded-full w-[60px] h-[60px] object-cover"
                 style={{
-                  filter: 'drop-shadow(0 0 15px rgba(255, 216, 0, 0.6))',
+                  filter: 'drop-shadow(0 0 18px rgba(255, 102, 204, 0.9)) drop-shadow(0 0 30px rgba(255, 102, 204, 0.6))',
                 }}
               />
+
               <div>
                 <h3 
                   className="text-4xl md:text-3xl font-medium md:font-bold animate-neonPulse"

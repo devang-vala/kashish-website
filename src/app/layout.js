@@ -40,19 +40,16 @@ export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
   description:
     "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us on 8–9 November 2025 for two unforgettable nights of music, arts, and student celebration.",
-  verification: {
-    google: "ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k",
-  },
   keywords:
     "Kashish 2025, SVNIT, NIT-Surat, Freshers Party, College Festival, Music, Arts, Student Event, Cultural Night, Dance, Celebration",
   authors: [{ name: "SVNIT Student Council" }],
   creator: "SVNIT",
-  metadataBase: new URL("https://kashish-svnit.vercel.app/"), // replace with your actual domain
+  metadataBase: new URL("https://kashish-svnit.com/"), 
   openGraph: {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
       "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 8–9 November 2025. Celebrate music, dance, and togetherness!",
-    url: "https://kashish-svnit.vercel.app/",
+    url: "https://kashish-svnit.com/",
     siteName: "Kashish 2025",
     type: "website",
     images: [
@@ -88,11 +85,12 @@ export default function RootLayout({ children }) {
         addressCountry: "IN",
       },
     },
-    image: ["https://kashish-svnit.vercel.app/kashish-og.jpg"],
+    image: ["https://kashish-svnit.com/kashish-og.jpg"],
     organizer: {
       "@type": "CollegeOrUniversity",
       name: "Sardar Vallabhbhai National Institute of Technology (SVNIT)",
       url: "https://svnit.ac.in",
+      sameAs: ["https://www.instagram.com/kashish.svnit"]
     },
     performer: {
       "@type": "Organization",
@@ -103,7 +101,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export default function RotateBetween({ words, className }) {
+export default function RotateBetween({ words, className, style = {} }) {
+
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -24,9 +25,11 @@ export default function RotateBetween({ words, className }) {
           exit={{ opacity: 0, y: 30 }}
           transition={{ duration: 0.6 }}
           className={`inline-block ${className}`}
+          style={style}
         >
           {words[index]}
         </motion.span>
+
       </AnimatePresence>
     </div>
   );
