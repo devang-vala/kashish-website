@@ -282,11 +282,11 @@ function EventsPage() {
                                    <EventCard event={eventCard2} onRegisterClick={() => handleOpenModal(eventCard2)} />
                                 </div>
                             )}
-                            <div className="relative w-[20%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm" style={{ background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)', transform: `translateY(${-checkoutParallax}px)`, transition: 'transform 0.05s ease-out' }}>
+                            {/* <div className="relative w-[20%] h-[96%] flex flex-col items-center justify-center border-2 border-white/20 rounded-lg group cursor-pointer backdrop-blur-sm" style={{ background: 'linear-gradient(135deg, rgba(26, 10, 46, 0.8) 0%, rgba(15, 5, 21, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)', transform: `translateY(${-checkoutParallax}px)`, transition: 'transform 0.05s ease-out' }}>
                                 <div className="rotate-[-90deg]">
                                     <p className="text-white text-6xl font-bold whitespace-nowrap" style={{ fontFamily: 'var(--font-myfont)' }}>MORE EVENTS</p>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Mobile View */}
