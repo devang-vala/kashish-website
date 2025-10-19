@@ -30,6 +30,14 @@ export async function POST(req) {
       );
     }
 
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(displayName)) {
+      return Response.json(
+        { ok: false, message: 'Name can only contain letters and spaces' },
+        { status: 400 }
+      );
+    }
+
     // Email validation pattern: u2[34]xxxDDD@svnit.ac.in (case insensitive)
     const allowedPattern = /^[ui]2[34][a-z]{2}[0-9]{3}@(?:[a-z]+\.)?svnit\.ac\.in$/i;
 

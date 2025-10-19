@@ -67,7 +67,7 @@ export default function ProfilePage() {
       ? "/profile/female.png"
       : "/profile/male.png";
 
-  const displayPhoto = user.photoURL || fallbackPhoto;
+  const displayPhoto = user?.photoURL || fallbackPhoto;
 
   const handleLogout = async () => {
     try {
@@ -123,7 +123,7 @@ export default function ProfilePage() {
           <div className="mb-8 flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0">
               <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-lg shadow-cyan-400/30">
-                <Image src={displayPhoto} alt={name || "User"} width={128} height={128} className="w-full h-full object-cover" />
+                <img src={displayPhoto} alt={name || "User"} width={128} height={128} className="w-full h-full object-cover" />
               </div>
               <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full flex items-center justify-center border-2 border-yellow-400 bg-black/80">
                 <svg className="w-5 h-5" fill={CYBER_YELLOW} viewBox="0 0 20 20">
