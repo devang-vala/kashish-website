@@ -174,6 +174,12 @@ export function AuthProvider({ children }) {
         console.warn("Ignoring transient fetch error after successful login.");
         return;
       }
+      if (err.message == "Email not allowed.") {
+        alert("Please use institute mail to log in")
+      }
+      else if (err.message == "Firebase: Error (auth/popup-closed-by-user).") {
+        alert("Popup was closed. Login failed.")
+      }
       console.error(err.message);
       await signOut(auth);
     }

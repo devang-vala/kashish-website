@@ -217,7 +217,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
 
           {/* Warning Note */}
           <p className="mt-6 text-center text-gray-400 text-sm" style={{ fontFamily: 'var(--font-myfont)' }}>
-            ⚠️ These details are mandatory to proceed
+            We will contact you for events or prize (if applicable) using this number
           </p>
         </div>
       </div>
