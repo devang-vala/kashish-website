@@ -8,6 +8,40 @@ import localFont from "next/font/local";
 const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"] });
 const headingFont = localFont({ src: "../../app/fonts/Boldonse-Regular.ttf" });
 
+// MixedFontText: matches Footer's implementation to avoid watermark/number issues
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  const segments = [];
+  let currentSegment = { text: "", isLetters: /[a-zA-Z]/.test(text[0] || "") };
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters
+              ? 'var(--font-myfont), monospace'
+              : '"Inter", system-ui, sans-serif',
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 // Grouped sections with 3 cards each
 const groups = [
   {
@@ -38,7 +72,7 @@ function SectionHeading({ text }) {
     <div className="w-full flex items-center justify-center gap-3 mb-8 select-none">
       <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
       <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide uppercase text-white relative">
-        <span className="px-2 white-text">{text}</span>
+        <MixedFontText text={text} className="px-2 white-text" />
         <span className="block h-1 bg-white mt-1 rounded-full"></span>
       </h3>
       <span className="w-2 h-2 rotate-45 bg-[#1e3a8a] white-bg" />
@@ -62,10 +96,16 @@ function TeamCard({ name, img, short, extra }) {
 
       {/* Info section */}
       <div className="p-5 text-center">
-        <h3 className="text-lg font-extrabold mb-1 uppercase text-[#ff6bd6]" style={{textShadow:"0 0 12px rgba(255,107,214,0.6)"}}>{name}</h3>
-        <div className="text-sm font-semibold text-[#00e7ff] mb-2">{short}</div>
+        <h3 className="text-lg font-extrabold mb-1 uppercase text-[#ff6bd6]" style={{textShadow:"0 0 12px rgba(255,107,214,0.6)"}}>
+          <MixedFontText text={name} />
+        </h3>
+        <div className="text-sm font-semibold text-[#00e7ff] mb-2">
+          <MixedFontText text={short} />
+        </div>
         {extra && (
-          <div className="text-xs text-slate-300/90 mb-2 leading-snug">{extra}</div>
+          <div className="text-xs text-slate-300/90 mb-2 leading-snug">
+            <MixedFontText text={extra} />
+          </div>
         )}
         <div className="mt-4 w-16 h-1 mx-auto bg-gradient-to-r from-[#00e7ff] to-[#ff6bd6] rounded-full group-hover:w-24 transition-all duration-300" />
       </div>
@@ -82,8 +122,17 @@ export default function KnowYourTeam() {
       </div>
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <div className="mb-10">
-          <h2 className={`kyt-title ${headingFont.className} text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase leading-normal`}>Know The Team Behind Kashish</h2>
-          <p className={`${lato.className} mt-3 text-violet-100/90 max-w-2xl`}>The faces behind the vibe.</p>
+          <div className="relative inline-block">
+            <div className="absolute -inset-x-10 -inset-y-2 -z-10 pointer-events-none">
+              <div className="w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,105,180,0.35),transparent_60%)] blur-2xl" />
+            </div>
+            <h2 className={`kyt-title ${headingFont.className} text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-normal`}>
+              <MixedFontText text="Know The Team Behind Kashish" />
+            </h2>
+          </div>
+          <p className={`${lato.className} mt-4 text-violet-100/90 max-w-3xl text-lg sm:text-xl md:text-2xl lg:text-3xl`}>
+            <MixedFontText text="The faces behind the vibe." />
+          </p>
         </div>
         {groups.map((group) => (
           <div key={group.title} className="mb-16">

@@ -9,6 +9,40 @@ import { useState, useEffect } from 'react';
 import RotateBetween from '../../components/edil-ozi/textrotatebetween'; // import your rotating component
 import Image from 'next/image';
 
+// MixedFontText: same behavior as Footer to avoid watermark/number issues
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  const segments = [];
+  let currentSegment = { text: '', isLetters: /[a-zA-Z]/.test(text[0] || '') };
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters
+              ? 'var(--font-myfont), monospace'
+              : '"Inter", system-ui, sans-serif'
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 // Local font for headings
 const headingFont = localFont({
   src: '../fonts/Boldonse-Regular.ttf',
@@ -50,8 +84,17 @@ export default function AboutPage() {
           <div className="flex-1 px-2 sm:px-4 md:px-0 text-center md:text-left mt-6 md:mt-0">
             {/* Rotating Title */}
             <div
-  className={`pb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold ${headingFont.className} leading-tight sm:leading-snug md:leading-normal text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.25)]`}
+  className={`relative inline-block pb-4 text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-semibold leading-tight sm:leading-snug md:leading-normal drop-shadow-[0_0_10px_rgba(255,255,255,0.25)]`}
+  style={{
+    fontFamily: 'var(--font-myfont), monospace',
+    color: '#ffffff',
+    WebkitTextFillColor: '#ffffff',
+    textFillColor: '#ffffff',
+  }}
 >
+  <div className="absolute -inset-x-10 -inset-y-4 -z-10 pointer-events-none">
+    <div className="w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,105,180,0.35),transparent_60%)] blur-2xl" />
+  </div>
   <RotateBetween
     words={["About Kashish ", "Fresher's Party ", "Let's Celebrate "]}
     className="inline-block"
@@ -61,11 +104,9 @@ export default function AboutPage() {
 
             {/* Paragraph */}
             <div className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl lg:text-2xl text-violet-100/90 leading-relaxed max-w-prose mx-auto md:mx-0">
-              Kashish is the official Freshers' Party of SVNIT — a two-day campus
-              celebration that welcomes the newest batch with music, dance, and
-              unforgettable energy. From high‑octane performances and DJ nights
-              to creative showcases and community moments, Kashish brings the
-              institute together to kickstart the year with vibes you won’t forget.
+              <MixedFontText 
+                text={"Kashish is the official Freshers' Party of SVNIT — a two-day campus celebration that welcomes the newest batch with music, dance, and unforgettable energy. From high‑octane performances and DJ nights to creative showcases and community moments, Kashish brings the institute together to kickstart the year with vibes you won’t forget."}
+              />
             </div>
           </div>
         </section>

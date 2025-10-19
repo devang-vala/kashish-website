@@ -18,6 +18,40 @@ const headingFont = localFont({
   src: '../../app/fonts/Boldonse-Regular.ttf',
 });
 
+// MixedFontText: matches Footer/Home behavior (letters use display font, numbers use Inter)
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  const segments = [];
+  let current = { text: '', isLetters: /[a-zA-Z]/.test(text[0] || '') };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const isLetter = /[a-zA-Z]/.test(ch);
+    if (isLetter === current.isLetters) {
+      current.text += ch;
+    } else {
+      segments.push(current);
+      current = { text: ch, isLetters: isLetter };
+    }
+  }
+  segments.push(current);
+  return (
+    <span className={className} style={style}>
+      {segments.map((seg, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: seg.isLetters
+              ? 'var(--font-myfont), monospace'
+              : '"Inter", system-ui, sans-serif',
+          }}
+        >
+          {seg.text}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 export default function ZoomParallax({ classes }) {
   const container = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -88,20 +122,29 @@ export default function ZoomParallax({ classes }) {
               transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1.0] }}
               className="w-full lg:w-2/3 text-center lg:text-left coachella-section"
             >
-              <div className="mt-2 sm:mt-4 md:mt-6 mb-6 sm:mb-8 md:mb-10">
+              <div className="relative inline-block mt-2 sm:mt-4 md:mt-6 mb-6 sm:mb-8 md:mb-10">
+                <div className="absolute -inset-x-12 -inset-y-4 -z-10 pointer-events-none">
+                  <div className="w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,105,180,0.35),transparent_60%)] blur-2xl" />
+                </div>
                 <TextRotateBetween
                   words={[
-                    "THEME COACHELLA",
-                    "MUSIC FESTIVAL",
-                    "ART\nFESTIVAL",
+                    "Theme Coachella",
+                    "Music festival",
+                    "Art Festival",
                   ]}
-                  className={`${headingFont.className} whitespace-pre-line text-[32px] xs:text-[38px] sm:text-[52px] md:text-[70px] lg:text-[85px] xl:text-[100px] 2xl:text-[110px] font-extrabold uppercase leading-tight sm:leading-normal text-white drop-shadow-xl`}
+                  className={`whitespace-pre-line text-[40px] xs:text-[48px] sm:text-[64px] md:text-[84px] lg:text-[104px] xl:text-[120px] 2xl:text-[132px] font-extrabold uppercase leading-tight sm:leading-normal text-white drop-shadow-xl`}
+                  style={{ 
+                    fontFamily: 'var(--font-myfont), monospace',
+                    color: '#ffffff',
+                    WebkitTextFillColor: '#ffffff',
+                    textFillColor: '#ffffff',
+                  }}
                 />
               </div>
 
               <div className="mx-auto lg:mx-0 mt-2 bg-black/55 lg:bg-transparent backdrop-blur-[1px] lg:backdrop-blur-0 rounded-lg lg:rounded-none p-4 md:p-5 lg:p-0">
-                <TextStaggerReveal
-                  className={`${lato.className} drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify`}
+                <MixedFontText
+                  className={`drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] text-base sm:text-lg md:text-xl leading-relaxed text-justify`}
                   text={`Coachella (officially called the Coachella Valley Music and Arts Festival) is one of the world’s most famous annual music and arts festivals, held in Indio, California. It features performances from global artists across various genres—pop, rock, indie, hip-hop, and electronic—alongside large-scale art installations, fashion showcases, and immersive visual experiences. Coachella represents a vibrant blend of music, creativity, and culture, known for its bohemian aesthetic and youthful energy.`}
                 />
               </div>
