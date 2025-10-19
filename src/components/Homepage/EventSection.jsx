@@ -90,7 +90,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    8th-Oct-2025
+                                    8th-Nov-2025
                                 </p>
                             </div>
 
@@ -165,7 +165,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    9th-Oct-2025
+                                    9th-Nov-2025
                                 </p>
                             </div>
 
@@ -290,7 +290,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    8th-Oct-2025
+                                    8th-Nov-2025
                                 </p>
                             </div>
 
@@ -364,7 +364,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    9th-Oct-2025
+                                    9th-Nov-2025
                                 </p>
                             </div>
 
