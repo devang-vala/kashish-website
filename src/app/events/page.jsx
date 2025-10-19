@@ -44,14 +44,14 @@ const MixedFontText = ({ text, className = "", style = {} }) => {
 
 // Sample events data - replace with your actual data
 const EVENTS_DATA = [
-  // {
-  //   id: 1,
-  //   title: 'Mr & Miss Kashish',
-  //   image: '/home/mr_miss_kashish4.png',
-  //   category: 'competition',
-  //   description: 'Showcase your talent and personality',
-  //   date: 'Coming Soon'
-  // },
+  {
+    id: 1,
+    title: 'Mr & Miss Kashish',
+    image: '/home/mr_miss_kashish4.png',
+    category: 'competition',
+    description: 'Showcase your talent and personality',
+    date: 'Coming Soon'
+  },
   // {
   //   id: 2,
   //   title: 'Dancing Night',
