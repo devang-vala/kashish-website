@@ -289,7 +289,7 @@ export default function RegisterPage() {
           <div>
             <input
               type="text"
-              placeholder="Display Name"
+              placeholder="Full Name"
               value={formData.displayName}
               onChange={handleInputChange('displayName')}
               disabled={loading}

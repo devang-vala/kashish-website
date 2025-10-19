@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useMemo, useRef, useState } from "react"
 
-const CYBER_YELLOW = "#FFD800"
+const CYBER_PINK = "#FF66CC" //pink-magenta color
 
 const DEFAULT_LINKS = [
   { label: "Home", href: "/" },
@@ -20,9 +20,19 @@ export default function Navbar({
   const [hasAnimated, setHasAnimated] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeId, setActiveId] = useState("")
+  const [isMobile, setIsMobile] = useState(false) // ✅ new state for mobile detection
 
   const observerRef = useRef(null)
 
+  // ✅ Detect mobile screen width
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
+
+  // Scroll visibility for desktop only
   useEffect(() => {
     const onScroll = () => {
       const y = typeof window !== "undefined" ? window.scrollY : 0
@@ -40,7 +50,10 @@ export default function Navbar({
   }, [isVisible])
 
   const sectionIds = useMemo(
-    () => links.map((l) => (l.href?.startsWith("#") ? l.href.replace("#", "") : null)).filter(Boolean),
+    () =>
+      links
+        .map((l) => (l.href?.startsWith("#") ? l.href.replace("#", "") : null))
+        .filter(Boolean),
     [links],
   )
 
@@ -50,7 +63,9 @@ export default function Navbar({
     if (!sections.length) return
 
     const handleIntersect = (entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
       if (visible[0]) {
         setActiveId(visible[0].target.id)
       }
@@ -112,10 +127,10 @@ export default function Navbar({
         
         @keyframes glowPulse {
           0%, 100% {
-            filter: drop-shadow(0 0 5px rgba(255, 216, 0, 0.2));
+            filter: drop-shadow(0 0 5px rgba(255, 102, 204, 0.2));
           }
           50% {
-            filter: drop-shadow(0 0 10px rgba(255, 216, 0, 0.4));
+            filter: drop-shadow(0 0 10px rgba(255, 102, 204, 0.4));
           }
         }
         
@@ -126,11 +141,11 @@ export default function Navbar({
         .navbar-bg {
           background: linear-gradient(
             135deg,
-            rgba(0, 0, 0, 0.92) 0%,
-            rgba(20, 20, 20, 0.90) 25%,
-            rgba(30, 30, 0, 0.88) 50%,
-            rgba(20, 20, 20, 0.90) 75%,
-            rgba(0, 0, 0, 0.92) 100%
+            rgba(10, 4, 20, 0.95) 0%,
+            rgba(25, 10, 30, 0.92) 25%,
+            rgba(40, 8, 60, 0.90) 50%,
+            rgba(25, 10, 30, 0.92) 75%,
+            rgba(10, 4, 20, 0.95) 100%
           );
           background-size: 200% 200%;
           animation: shimmer 3s ease-in-out infinite;
@@ -163,39 +178,41 @@ export default function Navbar({
         className={[
           "fixed inset-x-0 top-0 z-50",
           "transition-all duration-300",
-          isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0",
+          (!scrolled || isMobile || isVisible)
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0",
           hasAnimated && isVisible ? "navbar-enter navbar-glow" : "",
         ].join(" ")}
         style={{
           fontFamily: "var(--font-myfont)",
-          "--cp-yellow": CYBER_YELLOW,
+          "--cp-pink": CYBER_PINK,
           "--cp-white": "#ffffff",
         }}
         aria-label="Site header"
       >
-        
         <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
           <div className="flex h-20 sm:h-24 md:h-28 lg:h-32 xl:h-36 items-center justify-between">
-            {/* Logo */}
-            <button
-              onClick={onLogoClick}
-              aria-label="Go to home"
-              className="flex items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md shrink-0 transition-transform hover:scale-105 duration-300"
-            >
-              <div className="relative flex items-center justify-center" style={{ width: '80px', height: '80px' }}>
-                <img 
-                  src="/Kashish-Logo.png" 
-                  alt="Kashish 2k25 Logo"
-                  className="rounded-full"
-                  style={{
-                    width: '80px',
-                    height: '80px',
-                    objectFit: 'cover',
-                    filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.6))',
-                  }}
-                />
-              </div>
-            </button>
+            {/* Logo (visible only at the top) */}
+            {!scrolled ? (
+              <button
+                onClick={onLogoClick}
+                aria-label="Go to home"
+                className="flex items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md shrink-0 transition-transform hover:scale-105 duration-300"
+              >
+                <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20">
+                  <img 
+                    src="/Kashish-Logo.png" 
+                    alt="Kashish 2k25 Logo"
+                    className="rounded-full w-16 h-16 sm:w-20 sm:h-20 object-cover"
+                    style={{
+                      filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 102, 204, 0.6))',
+                    }}
+                  />
+                </div>
+              </button>
+            ) : (
+              <div className="w-16 h-16 sm:w-20 sm:h-20" aria-hidden="true" />
+            )}
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center justify-end">
@@ -203,17 +220,16 @@ export default function Navbar({
                 className="relative flex items-stretch pl-0 pr-0 py-0 overflow-hidden"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(95,96,38,0.88) 0%, rgba(48,39,24,0.88) 50%, rgba(86,78,34,0.88) 100%)",
-                  borderTop: "1px solid rgba(255,216,0,0.9)",
-                  borderBottom: "1px solid rgba(255,216,0,0.9)",
+                    "linear-gradient(90deg, rgba(40,16,56,0.88) 0%, rgba(48,24,72,0.88) 50%, rgba(64,20,88,0.88) 100%)",
+                  borderTop: "1px solid rgba(255,102,204,0.95)",
+                  borderBottom: "1px solid rgba(255,102,204,0.95)",
                   clipPath: "polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%, 0 15px)",
                 }}
               >
-                {/* Animated shine effect */}
                 <div 
                   className="absolute inset-0 pointer-events-none"
                   style={{
-                    background: 'linear-gradient(90deg, transparent, rgba(255, 216, 0, 0.1), transparent)',
+                    background: 'linear-gradient(90deg, transparent, rgba(255, 102, 204, 0.14), transparent)',
                     backgroundSize: '200% 100%',
                     animation: 'shimmer 3s ease-in-out infinite',
                   }}
@@ -225,11 +241,7 @@ export default function Navbar({
                   if (item.isButton) {
                     return (
                       <div key={item.label} className={`relative flex items-stretch ${hasAnimated && isVisible ? 'nav-item-stagger' : ''}`}>
-                        {/* Separator line before button */}
-                        <div
-                          className="w-[1px] bg-black self-stretch"
-                          style={{ height: '100%' }}
-                        />
+                        <div className="w-[1px] bg-black self-stretch" style={{ height: '100%' }} />
                         <button
                           onClick={(e) => handleNavClick(e, item.href)}
                           className={[
@@ -240,9 +252,9 @@ export default function Navbar({
                             "hover:brightness-110 hover:scale-105",
                           ].join(" ")}
                           style={{
-                            backgroundColor: "var(--cp-yellow)",
+                            backgroundColor: "var(--cp-pink)",
                             clipPath: "polygon(0 0, 100% 0, calc(100% + 15px) 100%, 0 100%)",
-                            boxShadow: '0 0 15px rgba(255, 216, 0, 0.4)',
+                            boxShadow: '0 0 20px rgba(255, 102, 204, 0.45)',
                           }}
                         >
                           {item.label}
@@ -258,24 +270,21 @@ export default function Navbar({
                       onClick={(e) => handleNavClick(e, item.href)}
                       className={[
                         "relative inline-flex items-center px-4 sm:px-6 md:px-8 py-3 md:py-4 text-sm md:text-base tracking-wide uppercase whitespace-nowrap",
-                        "text-[color:var(--cp-white)] hover:bg-[color:var(--cp-yellow)] hover:text-black",
+                        "text-[color:var(--cp-white)] hover:bg-[color:var(--cp-pink)] hover:text-black",
                         "border-r border-white/20",
                         "transition-all duration-300 ease-out",
                         "hover:scale-105",
                         hasAnimated && isVisible ? 'nav-item-stagger' : '',
                       ].join(" ")}
                       style={{
-                        "--cp-yellow": CYBER_YELLOW,
+                        "--cp-pink": CYBER_PINK,
                         "--cp-white": "#ffffff",
                       }}
                     >
                       <span>{item.label}</span>
-                      {/* Hover underline effect */}
                       <span 
-                        className="absolute bottom-0 left-0 w-0 h-0.5 bg-[color:var(--cp-yellow)] transition-all duration-300 group-hover:w-full"
-                        style={{
-                          background: 'var(--cp-yellow)',
-                        }}
+                        className="absolute bottom-0 left-0 w-0 h-0.5 bg-[color:var(--cp-pink)] transition-all duration-300 group-hover:w-full"
+                        style={{ background: 'var(--cp-pink)' }}
                       />
                     </a>
                   )
@@ -334,14 +343,13 @@ export default function Navbar({
             <div 
               className="rounded-md p-2 border border-white/10 relative overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(30, 30, 0, 0.6) 50%, rgba(0, 0, 0, 0.7) 100%)',
+                background: 'linear-gradient(135deg, rgba(10,4,20,0.75) 0%, rgba(40,12,48,0.6) 50%, rgba(10,4,20,0.75) 100%)',
               }}
             >
-              {/* Animated background gradient */}
               <div 
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                  background: 'linear-gradient(45deg, transparent, rgba(255, 216, 0, 0.05), transparent)',
+                  background: 'linear-gradient(45deg, transparent, rgba(255, 102, 204, 0.06), transparent)',
                   backgroundSize: '200% 200%',
                   animation: 'shimmer 3s ease-in-out infinite',
                 }}
@@ -365,9 +373,9 @@ export default function Navbar({
                       ].join(" ")}
                       style={{
                         color: "black",
-                        backgroundColor: "var(--cp-yellow)",
+                        backgroundColor: "var(--cp-pink)",
                         clipPath: "polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)",
-                        boxShadow: '0 0 10px rgba(255, 216, 0, 0.3)',
+                        boxShadow: '0 0 14px rgba(255, 102, 204, 0.32)',
                         animationDelay: `${(idx + 1) * 0.1}s`,
                       }}
                     >
@@ -383,15 +391,15 @@ export default function Navbar({
                     className={[
                       common,
                       "text-[color:var(--cp-white)]",
-                      "hover:bg-[color:var(--cp-yellow)] hover:text-black",
+                      "hover:bg-[color:var(--cp-pink)] hover:text-black",
                       isActive ? "border-l-2" : "border-l-2 border-transparent",
                       "transition-all duration-300 ease-out",
                       "hover:scale-105 hover:translate-x-1",
                     ].join(" ")}
                     style={{
-                      "--cp-yellow": CYBER_YELLOW,
+                      "--cp-pink": CYBER_PINK,
                       "--cp-white": "#ffffff",
-                      borderColor: isActive ? "var(--cp-yellow)" : "transparent",
+                      borderColor: isActive ? "var(--cp-pink)" : "transparent",
                       animationDelay: `${(idx + 1) * 0.1}s`,
                     }}
                   >
