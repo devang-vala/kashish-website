@@ -178,6 +178,7 @@ function EventSection() {
                                     src="/home/mr_miss_kashish4.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -254,6 +255,7 @@ function EventSection() {
                                     src="/home/dancing_nights.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -383,6 +385,7 @@ function EventSection() {
                                     src="/home/mr_miss_kashish4.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -457,6 +460,7 @@ function EventSection() {
                                     src="/home/dancing_nights.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}

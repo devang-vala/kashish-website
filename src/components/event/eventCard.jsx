@@ -86,6 +86,7 @@ function EventCard({ event, onViewDetails, onRegister }) {
           src={event.image} 
           alt={event.title} 
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover"
         />
         
