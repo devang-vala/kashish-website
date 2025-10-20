@@ -63,8 +63,18 @@ export default function AboutPage() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Add class to body to allow overflow on about page
+  useEffect(() => {
+    document.body.classList.add('about-page');
+    document.documentElement.classList.add('about-page-html');
+    return () => {
+      document.body.classList.remove('about-page');
+      document.documentElement.classList.remove('about-page-html');
+    };
+  }, []);
+
   return (
-    <>
+    <div className="w-full">
     <div className="aboutwrapper">
        <div
         className={`relative flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-12 text-white overflow-hidden ${bodyFont.className}`}
@@ -116,6 +126,6 @@ export default function AboutPage() {
       {/* Spacer to prevent any visual overlap with the footer */}
       <div className="h-52 sm:h-64 md:h-80 lg:h-[0]" />
       </div>
-    </>
+    </div>
   );
 }

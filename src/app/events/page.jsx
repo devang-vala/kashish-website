@@ -86,7 +86,7 @@ function EventsPage() {
     <div className="min-h-screen relative w-full overflow-x-hidden">
       {/* Background Image with Overlay */}
       <div 
-        className="fixed inset-0 w-screen h-screen bg-cover bg-center bg-no-repeat"
+        className="fixed inset-0 w-full h-screen bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: "url('/event-bg.jpg')",
           zIndex: -1
