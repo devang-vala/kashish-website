@@ -45,24 +45,30 @@ const MixedFontText = ({ text, className = "", style = {} }) => {
 // Grouped sections with 3 cards each
 const groups = [
   {
+    title: "Advisor",
+    members: [
+      { id: 1, name: "Neem Sheth", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926001/Neem_Sheth_sfdapc.jpg", short: "U22CS059" },
+    ],
+  },
+  {
     title: "Student General secretary",
     members: [
-      { id: 1, name: "Ridhayu Gosai", img: "/coachella1.png", short: "U23CS001" },
+      { id: 2, name: "Ridhayu Gosai", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926287/Ridhayu_Gosai_rsrpnv.jpg", short: "U22EE008" },
     ],
   },
   {
     title: "Convener",
     members: [
-      { id: 2, name: "Archit Savaliya", img: "/coachella1.png", short: "U23AI001" },
+      { id: 3, name: "Archit Savaliya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926003/Archit_Savaliya_zlfmzp.png", short: "U23AI038" },
     ],
   },
   {
     title: "Developers",
     members: [
-      { id: 3, name: "Manthan", img: "/coachella1.png", short: "U22CE019" },
-      { id: 4, name: "Devang", img: "/coachella5.png", short: "U22CH011" },
-      { id: 5, name: "Vasu", img: "/coachella3.png", short: "U22IT066" },
-      { id: 6, name: "Nirmeet", img: "/coachella3.png", short: "U22IT066" },
+      { id: 4, name: "Jeet Tandel", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925989/Jeet_Tandel_abkrq9.jpg", short: "U23AI045" },
+      { id: 5, name: "Devang Vala", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925986/Devang_Vala_zxw7ss.png", short: "U23AI044" },
+      { id: 6, name: "Vasu Sadariya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg", short: "U22IT066" },
+      { id: 7, name: "Nirmeet Parmar", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926005/Nirmeet_parmar_glgh5n.jpg", short: "U23CS047" },
     ],
   },
 ];
@@ -96,10 +102,10 @@ function TeamCard({ name, img, short, extra }) {
 
       {/* Info section */}
       <div className="p-5 text-center">
-        <h3 className="text-lg font-extrabold mb-1 uppercase text-[#ff6bd6]" style={{textShadow:"0 0 12px rgba(255,107,214,0.6)"}}>
+        <h3 className="text-xl sm:text-2xl font-extrabold mb-1 uppercase text-white">
           <MixedFontText text={name} />
         </h3>
-        <div className="text-sm font-semibold text-[#00e7ff] mb-2">
+        <div className="text-base sm:text-lg font-semibold text-slate-200 mb-2">
           <MixedFontText text={short} />
         </div>
         {extra && (
