@@ -6,9 +6,8 @@ const CountdownAndStats = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    // 📌 Set target date to 23 days from now
-    const now = new Date();
-    const targetDate = new Date(now.getTime() + (23 * 24 * 60 * 60 * 1000));
+  // 📌 Set target date to 8th November 2025 (local time, midnight)
+  const targetDate = new Date('2025-11-08T00:00:00');
 
     const calculateTimeLeft = () => {
       const nowTime = new Date();

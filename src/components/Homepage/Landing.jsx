@@ -14,7 +14,10 @@ export default function Landing() {
         const moveX = ((clientX / innerWidth) - 0.5) * 40;
         const moveY = ((clientY / innerHeight) - 0.5) * 40;
 
-        imgRef.current.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        // Slight left offset for desktop
+        const desktopOffsetX = innerWidth >= 1024 ? -50 : 0;
+
+        imgRef.current.style.transform = `translate(calc(-50% + ${moveX + desktopOffsetX}px), calc(-50% + ${moveY}px))`;
       }
     };
 
@@ -23,48 +26,36 @@ export default function Landing() {
   }, []);
 
   return (
-    <div 
-      className="w-screen h-screen flex items-center justify-center"
-      style={{
-        margin: 0,
-        padding: 0,
-        overflow: 'hidden'
-      }}
-    >
-      <img 
+    <div className="w-full h-screen relative overflow-hidden">
+      <img
         ref={imgRef}
-        src="/home/kashish-2k25.png" 
-        alt="Kashish 2K25" 
-        className="max-w-none landing-logo"
-        style={{
-          width: 'auto',
-          height: 'auto',
-          objectFit: 'contain',
-          animation: 'fadeIn 0.8s ease-in-out forwards',
-          opacity: 0,
-          transition: 'transform 0.2s ease-out'
-        }}
+        src="/home/kashish-2k25.png"
+        alt="Kashish 2K25"
+        className="absolute top-1/2 left-1/2 landing-logo"
       />
 
       <style jsx>{`
         @keyframes fadeIn {
           0% {
             opacity: 0;
-            transform: scale(0.8);
+            transform: scale(0.8) translate(-50%, -50%);
           }
           100% {
             opacity: 1;
-            transform: scale(1);
+            transform: scale(1) translate(-50%, -50%);
           }
         }
 
-        /* ✅ Default (mobile) - zoomed in */
         .landing-logo {
-          max-width: 110vw;
-          max-height: 110vh;
+          transform: translate(-50%, -50%);
+          max-width: 100vw;   /* Prevent horizontal overflow */
+          max-height: 100vh;
+          object-fit: contain;
+          opacity: 0;
+          animation: fadeIn 0.8s ease-in-out forwards;
+          transition: transform 0.2s ease-out;
         }
 
-        /* ✅ Tablets and small laptops */
         @media (min-width: 640px) {
           .landing-logo {
             max-width: 90vw;
@@ -72,11 +63,10 @@ export default function Landing() {
           }
         }
 
-        /* ✅ Large screens */
         @media (min-width: 1024px) {
           .landing-logo {
-            max-width: 85vw;
-            max-height: 85vh;
+            max-width: 75vw;
+            max-height: 75vh;
           }
         }
       `}</style>
