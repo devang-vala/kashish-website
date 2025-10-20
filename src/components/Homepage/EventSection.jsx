@@ -175,7 +175,7 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/mr_miss_kashish4.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971015/mr_miss_kashish4_d2nhtn.png"
                                     alt="Event poster"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -252,7 +252,7 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/dancing_nights.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971012/dancing_nights_odcbmz.png"
                                     alt="Event poster"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -382,7 +382,7 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm">
                                 <Image
-                                    src="/home/mr_miss_kashish4.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971015/mr_miss_kashish4_d2nhtn.png"
                                     alt="Event poster"
                                     fill
                                     sizes="100vw"
@@ -457,7 +457,7 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/dancing_nights.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971012/dancing_nights_odcbmz.png"
                                     alt="Event poster"
                                     fill
                                     sizes="100vw"

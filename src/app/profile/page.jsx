@@ -64,8 +64,8 @@ export default function ProfilePage() {
   const { name, email, gender, contact, events } = profile.user;
   const fallbackPhoto =
     gender?.toLowerCase() === "female"
-      ? "/profile/female.png"
-      : "/profile/male.png";
+      ? "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/female_ihy16k.png"
+      : "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png";
 
   const displayPhoto = user?.photoURL || fallbackPhoto;
 
@@ -81,7 +81,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen relative flex items-center justify-center overflow-hidden py-20 px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-white">
       {/* Background */}
-      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/login-background.jpg')" }}>
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760972094/login-background_wnl8vp.jpg')" }}>
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>

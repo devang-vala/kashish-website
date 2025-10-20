@@ -364,7 +364,7 @@ h4, h5, .section-heading {
 }
 
 .aboutwrapper{
-  background-image: url('/bgimage.jpg');
+  background-image: url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760971018/home-landing_u2o1qt.jpg');
   background-size: cover;
   background-repeat: no-repeat;
   width: 100%;

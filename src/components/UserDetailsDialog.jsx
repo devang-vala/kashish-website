@@ -80,7 +80,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center p-4 z-50 overflow-hidden bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30]">
       {/* Background */}
-      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/login-background.jpg')" }}>
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760972094/login-background_wnl8vp.jpg')" }}>
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
@@ -216,7 +216,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
           </form>
 
           {/* Warning Note */}
-          <p className="mt-6 text-center text-gray-400 text-sm" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <p className="mt-6 text-center text-gray-400 text-m" style={{ fontFamily: 'var(--font-myfont)' }}>
             We will contact you for events or prize (if applicable) using this number
           </p>
         </div>
