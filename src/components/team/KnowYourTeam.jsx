@@ -45,15 +45,15 @@ const MixedFontText = ({ text, className = "", style = {} }) => {
 // Grouped sections with 3 cards each
 const groups = [
   {
-    title: "Advisor",
-    members: [
-      { id: 1, name: "Neem Sheth", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926001/Neem_Sheth_sfdapc.jpg", short: "U22CS059" },
-    ],
-  },
-  {
     title: "Student General secretary",
     members: [
       { id: 2, name: "Ridhayu Gosai", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926287/Ridhayu_Gosai_rsrpnv.jpg", short: "U22EE008" },
+    ],
+  },
+  {
+    title: "Advisor",
+    members: [
+      { id: 1, name: "Neem Sheth", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926001/Neem_Sheth_sfdapc.jpg", short: "U22CS059" },
     ],
   },
   {
