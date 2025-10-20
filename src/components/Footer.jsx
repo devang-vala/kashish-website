@@ -312,20 +312,6 @@ export default function Footer() {
               <Calendar className="w-4 h-4" style={{ color: CYBER_PINK }} />
               <span style={{ fontFamily: '"Inter", system-ui, sans-serif' }}>© 2025 Kashish SVNIT. All Rights Reserved.</span>
             </div>
-            <div className="flex items-center gap-6 text-lg md:text-base font-medium md:font-normal">
-              <a 
-                href="#privacy" 
-                className="text-gray-500 hover:text-white transition-colors hover:animate-glitch"
-              >
-                Privacy Policy
-              </a>
-              <a 
-                href="#terms" 
-                className="text-gray-500 hover:text-white transition-colors hover:animate-glitch"
-              >
-                Terms of Service
-              </a>
-            </div>
           </div>
         </div>
 
