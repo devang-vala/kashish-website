@@ -67,7 +67,7 @@ const groups = [
     members: [
       { id: 4, name: "Jeet Tandel", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925989/Jeet_Tandel_abkrq9.jpg", short: "U23AI045" },
       { id: 5, name: "Devang Vala", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925986/Devang_Vala_zxw7ss.png", short: "U23AI044" },
-      { id: 6, name: "Vasu Sadariya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg", short: "U22IT066" },
+      { id: 6, name: "Vasu Sadariya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg", short: "U23EC041" },
       { id: 7, name: "Nirmeet Parmar", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926005/Nirmeet_parmar_glgh5n.jpg", short: "U23CS047" },
     ],
   },
