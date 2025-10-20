@@ -116,6 +116,7 @@ function ThemeRevealSection() {
                   src="/coachella1.png"
                   alt="Coachella Festival"
                   fill
+                  sizes="(max-width: 640px) 280px, (max-width: 768px) 340px, (max-width: 1024px) 400px, (max-width: 1280px) 450px, 500px"
                   style={{ objectFit: 'cover' }}
                   className="transition-transform duration-500 ease-in-out group-hover:scale-110"
                 />

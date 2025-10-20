@@ -66,13 +66,13 @@ export default function ZoomParallax({ classes }) {
   const scale5 = useTransform(scrollYProgress, [0, 1], [1, 9]);
 
   const pictures = [
-    { src: "/coachella7.png", scale: scale1, classes: "relative w-[25%] h-[25%]" },
-    { src: "/coachella2.png", scale: scale2, classes: "relative top-[-30%] left-[5%] w-[35%] h-[30%]" },
-    { src: "/coachella3.png", scale: scale3, classes: "relative top-[-29%] left-[-25%] w-[20%] h-[28%]" },
-    { src: "/coachella1.png", scale: scale2, classes: "relative left-[27.5%] w-[25%] h-[25%]" },
-    { src: "/coachella5.png", scale: scale3, classes: "relative left-[-27.5%] w-[25%] h-[25%]" },
-    { src: "/coachella6.webp", scale: scale4, classes: "relative top-[27.5%] left-[5%] w-[20%] h-[25%]" },
-    { src: "/coachella4.png", scale: scale5, classes: "relative top-[22.5%] left-[25%] w-[15%] h-[15%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760967099/coachella7_sp6rvi.png", scale: scale1, classes: "relative w-[25%] h-[25%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760967067/coachella2_gbf2p9.png", scale: scale2, classes: "relative top-[-30%] left-[5%] w-[35%] h-[30%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760967061/coachella3_b2c6um.png", scale: scale3, classes: "relative top-[-29%] left-[-25%] w-[20%] h-[28%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966706/coachella1_mdvxyo.png", scale: scale2, classes: "relative left-[27.5%] w-[25%] h-[25%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966996/coachella5_wntaop.png", scale: scale3, classes: "relative left-[-27.5%] w-[25%] h-[25%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760967004/coachella6_jnhq6e.webp", scale: scale4, classes: "relative top-[27.5%] left-[5%] w-[20%] h-[25%]" },
+    { src: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966997/coachella4_ubrhcs.png", scale: scale5, classes: "relative top-[22.5%] left-[25%] w-[15%] h-[15%]" },
   ];
 
   return (
@@ -90,12 +90,13 @@ export default function ZoomParallax({ classes }) {
               <Image
                 src={src}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 alt={`Coachella scene ${index + 1}`}
                 className="object-cover h-full w-full"
               />
 
               {/* 🖤 Dark overlay + slight blur for coachella7 */}
-              {src === "/coachella7.png" && (
+              {src === "https://res.cloudinary.com/dsh447lvk/image/upload/v1760967099/coachella7_sp6rvi.png" && (
                 <div
                   className="absolute inset-0 z-20 pointer-events-none"
                   style={{

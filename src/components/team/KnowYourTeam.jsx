@@ -47,7 +47,8 @@ const groups = [
   {
     title: "Student General secretary",
     members: [
-      { id: 2, name: "Ridhayu Gosai", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926287/Ridhayu_Gosai_rsrpnv.jpg", short: "U22EE008" },
+      { id: 2, name: "Mahi Bhai", img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1755083581/q3m9uw5fqliljbrsnk5u.jpg", short: "U22EE008" },
+      // set this photo in the end "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966046/Ridhayu2_tdd7to.jpg" 
     ],
   },
   {
@@ -59,7 +60,7 @@ const groups = [
   {
     title: "Convener",
     members: [
-      { id: 3, name: "Archit Savaliya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926003/Archit_Savaliya_zlfmzp.png", short: "U23AI038" },
+      { id: 3, name: "Archit Savaliya", img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760969097/Screenshot_2025-10-20_193129_gpv2uc.png", short: "U23AI038" }, //https://res.cloudinary.com/dkblandw2/image/upload/v1760926003/Archit_Savaliya_zlfmzp.png
     ],
   },
   {
@@ -67,7 +68,7 @@ const groups = [
     members: [
       { id: 4, name: "Jeet Tandel", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925989/Jeet_Tandel_abkrq9.jpg", short: "U23AI045" },
       { id: 5, name: "Devang Vala", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925986/Devang_Vala_zxw7ss.png", short: "U23AI044" },
-      { id: 6, name: "Vasu Sadariya", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg", short: "U23EC041" },
+      { id: 6, name: "Vasu Sadariya", img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760968526/Screenshot_2025-10-20_192425_fvj9em.png", short: "U23EC041" }, //https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg 
       { id: 7, name: "Nirmeet Parmar", img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926005/Nirmeet_parmar_glgh5n.jpg", short: "U23CS047" },
     ],
   },
@@ -93,7 +94,7 @@ function TeamCard({ name, img, short, extra }) {
       <div className="relative h-72 w-full bg-gradient-to-br from-[#24123e] via-[#1a1230] to-[#0b0a14] overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative w-60 h-60 sm:w-60 sm:h-60 rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_0_25px_rgba(0,231,255,0.35),0_0_35px_rgba(255,105,180,0.25)] group-hover:scale-[1.03] transition-transform duration-300">
-            <Image src={img} alt={name} fill className="object-cover" />
+            <Image src={img} alt={name} fill sizes="(max-width: 640px) 240px, 240px" className="object-cover" />
           </div>
         </div>
         {/* Subtle top glow */}
@@ -123,7 +124,7 @@ export default function KnowYourTeam() {
   return (
     <section className="w-full text-white pt-24 md:pt-32 pb-16 md:pb-20 relative z-0 isolate mt-0 overflow-hidden min-h-[100svh] md:min-h-screen">
       <div className="absolute inset-0 -z-10">
-        <Image src="/bgimage.jpg" alt="Background" fill className="object-cover" />
+        <Image src="/bgimage.jpg" alt="Background" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(18,0,40,0.6)] via-[rgba(10,10,20,0.7)] to-[rgba(10,10,10,0.95)]" />
       </div>
       <div className="max-w-6xl mx-auto px-6 md:px-10">
