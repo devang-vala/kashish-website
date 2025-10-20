@@ -349,7 +349,7 @@ export default function Navbar({
                     aria-expanded={profileOpen}
                   >
                     <img 
-                      src={user.photoURL || "/default-avatar.png"} 
+                      src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
                       alt={user.displayName || "User"}
                       className="w-full h-full object-cover"
                     />
@@ -402,7 +402,7 @@ export default function Navbar({
                   aria-label="User menu"
                 >
                   <img 
-                    src={user.photoURL || "/default-avatar.png"} 
+                    src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
                     alt={user.displayName || "User"}
                     className="w-full h-full object-cover"
                   />
@@ -475,7 +475,7 @@ export default function Navbar({
                 <div className="px-3 sm:px-4 py-3 mb-2 border-b border-white/10 relative z-10">
                   <div className="flex items-center gap-3">
                     <img 
-                      src={user.photoURL || "/default-avatar.png"} 
+                      src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
                       alt={user.displayName || "User"}
                       className="w-10 h-10 rounded-full object-cover border-2 border-[color:var(--cp-pink)]"
                       style={{

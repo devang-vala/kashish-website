@@ -4,7 +4,7 @@ export default function AuthBackground({ children }) {
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/login-background.jpg')" }}
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760972094/login-background_wnl8vp.jpg')" }}
       >
         <div className="absolute inset-0 bg-black/40"></div>
       </div>

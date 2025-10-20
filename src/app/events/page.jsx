@@ -47,7 +47,7 @@ const EVENTS_DATA = [
   {
     id: 1,
     title: 'Mr & Miss Kashish',
-    image: '/home/mr_miss_kashish4.png',
+    image: 'https://res.cloudinary.com/dsh447lvk/image/upload/v1760971015/mr_miss_kashish4_d2nhtn.png',
     category: 'competition',
     description: 'Showcase your talent and personality',
     date: 'Coming Soon'
@@ -55,7 +55,7 @@ const EVENTS_DATA = [
   // {
   //   id: 2,
   //   title: 'Dancing Night',
-  //   image: '/home/dancing_nights.png',
+  //   image: 'https://res.cloudinary.com/dsh447lvk/image/upload/v1760971012/dancing_nights_odcbmz.png',
   //   category: 'cultural',
   //   description: 'Dance the night away with amazing performances',
   //   date: 'Coming Soon'
@@ -88,7 +88,7 @@ function EventsPage() {
       <div 
         className="fixed inset-0 w-full h-screen bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/event-bg.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760972067/event-bg_z4g5iu.jpg')",
           zIndex: -1
         }}
       >

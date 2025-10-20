@@ -46,7 +46,7 @@ function ThemeRevealSection() {
     <div 
       className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden py-8 md:py-12 lg:py-16 px-4"
       style={{
-        backgroundImage: "url('/home/coachella-theme-reveal.jpg')",
+        backgroundImage: "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760971567/coachella-theme-reveal_acroan.jpg')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -113,7 +113,7 @@ function ThemeRevealSection() {
                 }}
               >
                 <Image
-                  src="/coachella1.png"
+                  src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760966706/coachella1_mdvxyo.png"
                   alt="Coachella Festival"
                   fill
                   sizes="(max-width: 640px) 280px, (max-width: 768px) 340px, (max-width: 1024px) 400px, (max-width: 1280px) 450px, 500px"
