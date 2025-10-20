@@ -67,7 +67,7 @@ export default function ProfilePage() {
       ? "/profile/female.png"
       : "/profile/male.png";
 
-  const displayPhoto = user.photoURL || fallbackPhoto;
+  const displayPhoto = user?.photoURL || fallbackPhoto;
 
   const handleLogout = async () => {
     try {

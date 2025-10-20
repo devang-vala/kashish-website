@@ -56,6 +56,7 @@ export default function RegistrationForm({
           <input
             type="text"
             placeholder="Enter your full name"
+            maxLength={36}
             value={formData.displayName}
             onChange={onInputChange('displayName')}
             disabled={loading}
@@ -72,6 +73,7 @@ export default function RegistrationForm({
             type="password"
             placeholder="Create a password"
             value={formData.password}
+            maxLength={255}
             onChange={onInputChange('password')}
             disabled={loading}
             className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
@@ -87,6 +89,7 @@ export default function RegistrationForm({
             type="password"
             placeholder="Confirm your password"
             value={formData.confirmPassword}
+            maxLength={255}
             onChange={onInputChange('confirmPassword')}
             disabled={loading}
             className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"

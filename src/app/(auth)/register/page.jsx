@@ -52,6 +52,13 @@ export default function RegisterPage() {
       return;
     }
 
+    const nameRegex = /^[A-Za-z\s]+$/;
+
+    if (!nameRegex.test(displayName)) {
+      setError('Name can only contain letters and spaces');
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
@@ -84,7 +91,7 @@ export default function RegisterPage() {
 
       setStep(REGISTRATION_STEPS.OTP_VERIFICATION);
     } catch (err) {
-      setError(err.message || 'Failed to send OTP');
+      setError('Failed to send OTP');
     } finally {
       setLoading(false);
     }
@@ -124,7 +131,7 @@ export default function RegisterPage() {
       }, 2000);
       
     } catch (err) {
-      setError(err.message || 'Invalid OTP');
+      setError('Invalid OTP');
     } finally {
       setLoading(false);
     }
@@ -138,7 +145,7 @@ export default function RegisterPage() {
       await googleLogin();
       router.push('/');
     } catch (err) {
-      setError(err.message || 'Google registration failed');
+      setError('Google registration failed');
     } finally {
       setLoading(false);
     }

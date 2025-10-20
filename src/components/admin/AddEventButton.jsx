@@ -15,6 +15,8 @@ export const AddEventButton = () => {
     eventDesc: "",
     eventThumbnail: "",
     maxMembers: "",
+    eventDate: "",
+    deadline: "",
   });
 
   const handleChange = (e) => {
@@ -24,6 +26,7 @@ export const AddEventButton = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       const newEvent = {
         eventId: uuidv4(),
@@ -31,18 +34,30 @@ export const AddEventButton = () => {
         eventDesc: form.eventDesc,
         eventThumbnail: form.eventThumbnail,
         maxMembers: Number(form.maxMembers),
+        eventDate: form.eventDate,
+        deadline: form.deadline,
         totalTeams: 0,
         totalParticipants: 0,
       };
 
       await addDoc(collection(db, "events"), newEvent);
       alert("Event added successfully!");
-      setForm({ eventName: "", eventDesc: "", eventThumbnail: "", maxMembers: "" });
+
+      setForm({
+        eventName: "",
+        eventDesc: "",
+        eventThumbnail: "",
+        maxMembers: "",
+        eventDate: "",
+        deadline: "",
+      });
+
       setOpen(false);
     } catch (err) {
       console.error(err);
       alert("Failed to add event.");
     }
+
     setLoading(false);
   };
 
@@ -103,6 +118,26 @@ export const AddEventButton = () => {
               name="maxMembers"
               placeholder="Max Members"
               value={form.maxMembers}
+              onChange={handleChange}
+              required
+              min={0}
+              className="p-2 border-4 border-black rounded-lg shadow-inner text-black font-bold bg-[#F5F5F5] focus:outline-none"
+            />
+
+            {/* New Date Fields */}
+            <input
+              type="date"
+              name="eventDate"
+              value={form.eventDate}
+              onChange={handleChange}
+              required
+              className="p-2 border-4 border-black rounded-lg shadow-inner text-black font-bold bg-[#F5F5F5] focus:outline-none"
+            />
+
+            <input
+              type="date"
+              name="deadline"
+              value={form.deadline}
               onChange={handleChange}
               required
               className="p-2 border-4 border-black rounded-lg shadow-inner text-black font-bold bg-[#F5F5F5] focus:outline-none"

@@ -140,7 +140,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
                   onChange={handleInputChange('contact')}
                   disabled={loading}
                   className="w-full px-4 py-3 bg-slate-900/50 border border-cyan-500/20 hover:border-cyan-400 rounded-xl text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                  maxLength={15}
+                  maxLength={12}
                 />
               </div>
               <p className="mt-1 text-xs text-gray-400">📞 Enter a valid 10+ digit number</p>
@@ -217,7 +217,7 @@ export default function UserDetailsDialog({ user, isOpen, onComplete }) {
 
           {/* Warning Note */}
           <p className="mt-6 text-center text-gray-400 text-sm" style={{ fontFamily: 'var(--font-myfont)' }}>
-            ⚠️ These details are mandatory to proceed
+            We will contact you for events or prize (if applicable) using this number
           </p>
         </div>
       </div>
