@@ -51,11 +51,13 @@ export async function POST(req) {
 
     const teamsRef = collection(db, "teams");
     const participantsRef = collection(db, "participants");
-    const eventRef = doc(db, "events", eventId);
+    const eventsRef = collection(db, "events");
 
-    // Fetch event to validate max members
-    const eventSnap = await getDoc(eventRef);
-    if (!eventSnap.exists()) {
+    // Find event by eventId field instead of document ID
+    const eventQuery = query(eventsRef, where("eventId", "==", eventId));
+    const eventSnapshot = await getDocs(eventQuery);
+
+    if (eventSnapshot.empty) {
       return new Response(
         JSON.stringify({
           success: false,
@@ -65,13 +67,18 @@ export async function POST(req) {
       );
     }
 
-    const eventData = eventSnap.data();
+    // Get the first matching event document
+    const eventDoc = eventSnapshot.docs[0];
+    const eventData = eventDoc.data();
+    const eventDocId = eventDoc.id; // This is the actual Firestore document ID
+    const eventRef = doc(db, "events", eventDocId);
+
     const maxMembers = eventData.maxMembers || 1;
     if (members.length > maxMembers - 1) {
       return new Response(
         JSON.stringify({
           success: false,
-          message: `Maximum ${maxMembers} members allowed for event '${eventId}'.`,
+          message: `Maximum ${maxMembers} members allowed for this event.`,
         }),
         { status: 400 }
       );
@@ -99,7 +106,7 @@ export async function POST(req) {
       );
     }
 
-    // 🔹 Step 4: Check duplicate registration by roll number
+    // Check duplicate registration by roll number
     const allRollNumbers = [leader.rollNumber, ...members.map((m) => m.rollNumber)];
 
     for (const roll of allRollNumbers) {
@@ -123,7 +130,7 @@ export async function POST(req) {
       }
     }
 
-    // creating new team
+    // Creating new team
     const newTeam = {
       teamName: teamName.trim(),
       EventId: eventId,
@@ -141,6 +148,7 @@ export async function POST(req) {
     const teamDocRef = await addDoc(teamsRef, newTeam);
     const teamId = teamDocRef.id;
 
+    // Register participants
     for (const roll of allRollNumbers) {
       const isLeader = roll === leader.rollNumber;
       const participantDoc = doc(participantsRef, roll);
@@ -169,6 +177,7 @@ export async function POST(req) {
       }
     }
 
+    // Update event statistics
     const totalMembers = allRollNumbers.length;
     await updateDoc(eventRef, {
       totalTeams: increment(1),
