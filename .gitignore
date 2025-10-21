@@ -4,6 +4,8 @@
 .env.local
 test/
 
+.env 
+
 # dependencies
 /node_modules
 /.pnp

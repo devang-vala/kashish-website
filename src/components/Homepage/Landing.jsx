@@ -33,7 +33,7 @@ export default function Landing() {
     >
       <img 
         ref={imgRef}
-        src="/home/kashish-2k25.png" 
+        src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760970975/kashish-2k25_kukt9k.png" 
         alt="Kashish 2K25" 
         className="max-w-none landing-logo"
         style={{

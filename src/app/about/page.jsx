@@ -63,9 +63,19 @@ export default function AboutPage() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Add class to body to allow overflow on about page
+  useEffect(() => {
+    document.body.classList.add('about-page');
+    document.documentElement.classList.add('about-page-html');
+    return () => {
+      document.body.classList.remove('about-page');
+      document.documentElement.classList.remove('about-page-html');
+    };
+  }, []);
+
   return (
-    <>
-    <div className="aboutwrapper">
+     <>
+    <div className="aboutwrapper pb-24 sm:pb-32 md:pb-40">
        <div
         className={`relative flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-12 text-white overflow-hidden ${bodyFont.className}`}
       >
@@ -73,7 +83,7 @@ export default function AboutPage() {
         
 
         {/* Main Content Section */}
-        <section className="flex flex-col md:flex-row items-center gap-8 sm:gap-12 md:gap-16 lg:gap-24 w-full relative z-10">
+        <section className="flex flex-col md:flex-row items-center gap-8 sm:gap-12 md:gap-16 lg:gap-24 w-full relative z-10 mt-12">
           
           {/* Left Column (Rotating Disc) */}
           <div className="flex-shrink-0 px-2 sm:px-4 md:px-0 mb-6 md:mb-0 w-[200px] xs:w-[220px] sm:w-[260px] md:w-[300px] lg:w-auto mx-auto md:mx-0">
