@@ -11,7 +11,7 @@ export async function GET() {
       ...doc.data()
     }));
 
-    return Response.json(events); // <- built-in Response helper in Next.js App Router
+    return Response.json(events); 
   } catch (error) {
     console.error('Error fetching events:', error);
     return new Response(JSON.stringify({ error: 'Failed to fetch events' }), {

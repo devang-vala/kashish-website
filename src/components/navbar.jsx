@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useAuth } from "@/context/AuthContext" // Import useAuth
 
 const CYBER_PINK = "#FF66CC" //pink-magenta color
 
@@ -7,6 +8,7 @@ const DEFAULT_LINKS = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
   { label: "About Us", href: "/about" },
+  { label: "Team", href: "/team" },
   { label: "Login", href: "/login", isButton: true },
 ]
 
@@ -15,21 +17,35 @@ export default function Navbar({
   logoSrc,
   onLogoClick,
 }) {
+  const { user, logout } = useAuth() // Get user and logout from context
   const [scrolled, setScrolled] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [hasAnimated, setHasAnimated] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
   const [activeId, setActiveId] = useState("")
-  const [isMobile, setIsMobile] = useState(false) // ✅ new state for mobile detection
+  const [isMobile, setIsMobile] = useState(false)
 
   const observerRef = useRef(null)
+  const dropdownRef = useRef(null)
 
-  // ✅ Detect mobile screen width
+  // Detect mobile screen width
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768)
     checkMobile()
     window.addEventListener("resize", checkMobile)
     return () => window.removeEventListener("resize", checkMobile)
+  }, [])
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setProfileOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
   // Scroll visibility for desktop only
@@ -99,6 +115,20 @@ export default function Navbar({
     }
   }
 
+  const handleLogout = async () => {
+    try {
+      await logout()
+      setProfileOpen(false)
+      setMobileOpen(false)
+      location.href = "/"
+    } catch (error) {
+      console.error("Logout failed:", error)
+    }
+  }
+
+  // Filter out login button if user is logged in
+  const filteredLinks = links.filter(link => !link.isButton || !user)
+
   return (
     <>
       <style jsx>{`
@@ -131,6 +161,17 @@ export default function Navbar({
           }
           50% {
             filter: drop-shadow(0 0 10px rgba(255, 102, 204, 0.4));
+          }
+        }
+        
+        @keyframes dropdownSlide {
+          0% {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
           }
         }
         
@@ -172,6 +213,10 @@ export default function Navbar({
         .nav-item-stagger:nth-child(2) { animation-delay: 0.2s; }
         .nav-item-stagger:nth-child(3) { animation-delay: 0.3s; }
         .nav-item-stagger:nth-child(4) { animation-delay: 0.4s; }
+        
+        .dropdown-enter {
+          animation: dropdownSlide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
       `}</style>
       
       <header
@@ -215,7 +260,7 @@ export default function Navbar({
             )}
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center justify-end">
+            <nav className="hidden md:flex items-center justify-end gap-4">
               <div
                 className="relative flex items-stretch pl-0 pr-0 py-0 overflow-hidden"
                 style={{
@@ -235,7 +280,7 @@ export default function Navbar({
                   }}
                 />
                 
-                {links.map((item, idx) => {
+                {filteredLinks.map((item, idx) => {
                   const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
                   
                   if (item.isButton) {
@@ -290,10 +335,80 @@ export default function Navbar({
                   )
                 })}
               </div>
+
+              {/* User Profile Icon (Desktop) */}
+              {user && (
+                <div className="relative" ref={dropdownRef}>
+                  <button
+                    onClick={() => setProfileOpen(!profileOpen)}
+                    className="relative flex items-center justify-center w-12 h-12 rounded-full overflow-hidden border-2 border-transparent hover:border-[color:var(--cp-pink)] transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]"
+                    style={{
+                      filter: 'drop-shadow(0 0 8px rgba(255, 102, 204, 0.4))',
+                    }}
+                    aria-label="User menu"
+                    aria-expanded={profileOpen}
+                  >
+                    <img 
+                      src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
+                      alt={user.displayName || "User"}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+
+                  {/* Dropdown Menu */}
+                  {profileOpen && (
+                    <div 
+                      className="dropdown-enter absolute right-0 mt-3 w-56 rounded-md overflow-hidden border border-[color:var(--cp-pink)] shadow-lg"
+                      style={{
+                        background: 'linear-gradient(135deg, rgba(10,4,20,0.98) 0%, rgba(40,12,48,0.98) 50%, rgba(10,4,20,0.98) 100%)',
+                        boxShadow: '0 0 20px rgba(255, 102, 204, 0.3)',
+                      }}
+                    >
+                      <div className="px-4 py-3 border-b border-white/10">
+                        <p className="text-sm font-medium text-white truncate">{user.displayName}</p>
+                      </div>
+                      
+                      <div className="py-1">
+                        <a
+                          href="/profile"
+                          className="block px-4 py-2.5 text-sm text-white hover:bg-[color:var(--cp-pink)] hover:text-black transition-all duration-200 uppercase tracking-wide"
+                          onClick={() => setProfileOpen(false)}
+                        >
+                          Profile
+                        </a>
+                        <button
+                          onClick={handleLogout}
+                          className="w-full text-left px-4 py-2.5 text-sm text-white hover:bg-[color:var(--cp-pink)] hover:text-black transition-all duration-200 uppercase tracking-wide"
+                        >
+                          Logout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </nav>
 
             {/* Mobile Hamburger */}
-            <div className="md:hidden">
+            <div className="md:hidden flex items-center gap-3">
+              {/* User Profile Icon (Mobile) */}
+              {user && (
+                <button
+                  onClick={() => setProfileOpen(!profileOpen)}
+                  className="relative flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border-2 border-transparent hover:border-[color:var(--cp-pink)] transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))]"
+                  style={{
+                    filter: 'drop-shadow(0 0 8px rgba(255, 102, 204, 0.4))',
+                  }}
+                  aria-label="User menu"
+                >
+                  <img 
+                    src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
+                    alt={user.displayName || "User"}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              )}
+
               <button
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-expanded={mobileOpen}
@@ -336,7 +451,7 @@ export default function Navbar({
           className={[
             "md:hidden",
             "transition-all duration-500 ease-out overflow-hidden",
-            mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+            mobileOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0",
           ].join(" ")}
         >
           <div className="px-3 sm:px-4 pb-4">
@@ -355,7 +470,26 @@ export default function Navbar({
                 }}
               />
               
-              {links.map((item, idx) => {
+              {/* User Info (Mobile) */}
+              {user && (
+                <div className="px-3 sm:px-4 py-3 mb-2 border-b border-white/10 relative z-10">
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src={user.photoURL || "https://res.cloudinary.com/dsh447lvk/image/upload/v1760970828/male_luwoqd.png"} 
+                      alt={user.displayName || "User"}
+                      className="w-10 h-10 rounded-full object-cover border-2 border-[color:var(--cp-pink)]"
+                      style={{
+                        filter: 'drop-shadow(0 0 6px rgba(255, 102, 204, 0.4))',
+                      }}
+                    />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-white truncate">{user.displayName}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {filteredLinks.map((item, idx) => {
                 const isActive = item.href?.startsWith("#") && activeId && activeId === item.href.slice(1)
                 const common =
                   "flex w-full items-center justify-between rounded-sm px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base uppercase tracking-wide relative z-10"
@@ -407,6 +541,48 @@ export default function Navbar({
                   </a>
                 )
               })}
+
+              {/* Profile & Logout Links (Mobile) */}
+              {user && (
+                <>
+                  <a
+                    href="/profile"
+                    onClick={() => setMobileOpen(false)}
+                    className={[
+                      "flex w-full items-center justify-between rounded-sm px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base uppercase tracking-wide relative z-10",
+                      "text-[color:var(--cp-white)]",
+                      "hover:bg-[color:var(--cp-pink)] hover:text-black",
+                      "border-l-2 border-transparent",
+                      "transition-all duration-300 ease-out",
+                      "hover:scale-105 hover:translate-x-1",
+                      "mt-2",
+                    ].join(" ")}
+                    style={{
+                      "--cp-pink": CYBER_PINK,
+                      "--cp-white": "#ffffff",
+                    }}
+                  >
+                    <span>Profile</span>
+                  </a>
+                  <button
+                    onClick={handleLogout}
+                    className={[
+                      "flex w-full items-center justify-between rounded-sm px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base uppercase tracking-wide relative z-10",
+                      "text-[color:var(--cp-white)]",
+                      "hover:bg-[color:var(--cp-pink)] hover:text-black",
+                      "border-l-2 border-transparent",
+                      "transition-all duration-300 ease-out",
+                      "hover:scale-105 hover:translate-x-1",
+                    ].join(" ")}
+                    style={{
+                      "--cp-pink": CYBER_PINK,
+                      "--cp-white": "#ffffff",
+                    }}
+                  >
+                    <span>Logout</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

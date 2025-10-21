@@ -17,10 +17,53 @@ body {
   padding: 0;
 }
 
+/* Hide horizontal scrollbar on all pages EXCEPT about page */
+body:not(.about-page) {
+  overflow-x: hidden;
+}
+
+html:not(.about-page-html) {
+  overflow-x: hidden;
+}
+
+/* Custom Purple Scrollbar Styling */
+/* For Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6 0%, #a855f7 50%, #9333ea 100%);
+  border-radius: 10px;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7 0%, #c084fc 50%, #a855f7 100%);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #7c3aed 0%, #8b5cf6 50%, #7c3aed 100%);
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5cf6 #1a1a1a;
+}
+
 .text-silvery-white {
   color: #f8f8ff; /* Silvery white color */
 }
-
+.white-bg{
+  background-color: #fff;
+}
 /* Parallax Overlay Styles */
 .parallax-overlay {
   position: fixed;
@@ -320,3 +363,28 @@ h4, h5, .section-heading {
   animation: glow 2s ease-in-out infinite;
 }
 
+.aboutwrapper{
+  background-image: url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760971018/home-landing_u2o1qt.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100%;
+  position: relative;
+}
+
+.aboutwrapper::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 0, 40, 0.6),
+    rgba(10, 10, 20, 0.7),
+    rgba(10, 10, 10, 0.95)
+  );
+}
+
+/* Team page title override */
+.kyt-title{
+  color: #fff !important;
+}

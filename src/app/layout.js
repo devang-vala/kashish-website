@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
+import UserDetailsDialogWrapper from "@/components/UserDetailsDialogWrapper";
+import ProfileCompletionGuard from "@/components/ProfileCompletionGuard";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -112,8 +114,11 @@ export default function RootLayout({ children }) {
       >
         <AuthProvider>
           <Navbar />
-          {children}
+          <ProfileCompletionGuard>
+            {children}
+          </ProfileCompletionGuard>
           <Footer />
+          <UserDetailsDialogWrapper />
         </AuthProvider>
       </body>
     </html>

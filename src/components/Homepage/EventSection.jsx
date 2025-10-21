@@ -4,6 +4,43 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+// Component to render text with mixed fonts
+const MixedFontText = ({ text, className = "", style = {} }) => {
+  if (!text) return null;
+  
+  const segments = [];
+  let currentSegment = { text: '', isLetters: /[a-zA-Z]/.test(text[0]) };
+  
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const isLetter = /[a-zA-Z]/.test(char);
+    
+    if (isLetter === currentSegment.isLetters) {
+      currentSegment.text += char;
+    } else {
+      segments.push(currentSegment);
+      currentSegment = { text: char, isLetters: isLetter };
+    }
+  }
+  segments.push(currentSegment);
+  
+  return (
+    <span className={className} style={style}>
+      {segments.map((segment, idx) => (
+        <span
+          key={idx}
+          style={{
+            fontFamily: segment.isLetters 
+              ? 'var(--font-myfont), monospace' 
+              : '"Inter", system-ui, sans-serif'
+          }}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+};
 
 // Animated Label Component
 const AnimatedEventLabel = ({ date, venue, isMobile = false }) => {
@@ -25,8 +62,9 @@ const AnimatedEventLabel = ({ date, venue, isMobile = false }) => {
         <div className={`absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg overflow-hidden ${isMobile ? 'px-4 py-2' : 'px-6 py-3'}`}>
             <div className="relative">
                 {labels.map((label, index) => (
-                    <p
+                    <MixedFontText
                         key={label.id}
+                        text={label.text}
                         className={`${isMobile ? 'text-base sm:text-lg' : 'text-2xl md:text-3xl'} font-bold whitespace-nowrap transition-all duration-700 ease-in-out ${
                             currentIndex === index
                                 ? 'opacity-100 scale-100 rotate-0'
@@ -37,9 +75,7 @@ const AnimatedEventLabel = ({ date, venue, isMobile = false }) => {
                             WebkitTextFillColor: "#ffffff",
                             textShadow: "1px 1px 2px rgba(0, 0, 0, 0.8)",
                         }}
-                    >
-                        {label.text}
-                    </p>
+                    />
                 ))}
             </div>
         </div>
@@ -97,9 +133,21 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label */}
-                            <AnimatedEventLabel date="8th-Oct-2025" venue="SAC Ground" />
-              
+                            {/* Date Label */}
+                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
+                                <p
+                                    className="text-white text-2xl md:text-3xl font-bold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    8th-Nov-2025
+                                </p>
+                            </div>
+
                             {/* SVG Outline */}
                             <svg
                                 viewBox="0 0 700 400"
@@ -127,9 +175,10 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/mr_miss_kashish4.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971015/mr_miss_kashish4_d2nhtn.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -143,8 +192,8 @@ function EventSection() {
                                                 "2px 2px 4px rgba(0, 0, 0, 0.8)",
                                         }}
                                     >
-                                        <div>Mr & Miss</div>
-                                        <div>Kashish</div>
+                                        <div><MixedFontText text="Mr & Miss" /></div>
+                                        <div><MixedFontText text="Kashish" /></div>
                                     </h3>
                                 </div>
                             </div>
@@ -161,8 +210,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label */}
-                            <AnimatedEventLabel date="9th-Oct-2025" venue="SAC Ground" />
+                            {/* Date Label */}
+                            <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-lg px-6 py-3">
+                                <p
+                                    className="text-white text-2xl md:text-3xl font-bold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    9th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg
@@ -191,9 +252,10 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/dancing_nights.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971012/dancing_nights_odcbmz.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -207,8 +269,8 @@ function EventSection() {
                                                 "2px 2px 4px rgba(0, 0, 0, 0.8)",
                                         }}
                                     >
-                                        <div>Dancing</div>
-                                        <div>Night</div>
+                                        <div><MixedFontText text="Dancing" /></div>
+                                        <div><MixedFontText text="Night" /></div>
                                     </h3>
                                 </div>
                             </div>
@@ -279,8 +341,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label - Mobile */}
-                            <AnimatedEventLabel date="8th-Oct-2025" venue="SAC Ground" isMobile={true} />
+                            {/* Date Label */}
+                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
+                                <p
+                                    className="text-white text-lg md:text-xl font-semibold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    8th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg
@@ -308,9 +382,10 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm">
                                 <Image
-                                    src="/home/mr_miss_kashish4.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971015/mr_miss_kashish4_d2nhtn.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -324,8 +399,8 @@ function EventSection() {
                                                 "2px 2px 4px rgba(0, 0, 0, 0.8)",
                                         }}
                                     >
-                                        <div>Mr & Miss</div>
-                                        <div>Kashish</div>
+                                        <div><MixedFontText text="Mr & Miss" /></div>
+                                        <div><MixedFontText text="Kashish" /></div>
                                     </h3>
                                 </div>
                             </div>
@@ -341,8 +416,20 @@ function EventSection() {
                                 aspectRatio: "2/3", // Standard poster ratio (portrait)
                             }}
                         >
-                            {/* Animated Date/Venue Label - Mobile */}
-                            <AnimatedEventLabel date="9th-Oct-2025" venue="SAC Ground" isMobile={true} />
+                            {/* Date Label */}
+                            <div className="absolute top-3 right-3 z-20 bg-white/10 backdrop-blur-md border border-white/30 rounded-md px-3 py-1.5">
+                                <p
+                                    className="text-white text-lg md:text-xl font-semibold"
+                                    style={{
+                                        color: "#ffffff",
+                                        WebkitTextFillColor: "#ffffff",
+                                        textShadow:
+                                            "1px 1px 2px rgba(0, 0, 0, 0.8)",
+                                    }}
+                                >
+                                    9th-Nov-2025
+                                </p>
+                            </div>
 
                             {/* SVG Outline */}
                             <svg
@@ -370,9 +457,10 @@ function EventSection() {
                             {/* Inner poster container with aspect ratio */}
                             <div className="absolute bg-white top-[12%] left-[3%] right-[3%] bottom-[5%] border border-white rounded-sm group-hover:bg-white/90 transition-all duration-300 overflow-hidden">
                                 <Image
-                                    src="/home/dancing_nights.png"
+                                    src="https://res.cloudinary.com/dsh447lvk/image/upload/v1760971012/dancing_nights_odcbmz.png"
                                     alt="Event poster"
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                                 {/* Event Title */}
@@ -386,8 +474,8 @@ function EventSection() {
                                                 "2px 2px 4px rgba(0, 0, 0, 0.8)",
                                         }}
                                     >
-                                        <div>Dancing</div>
-                                        <div>Night</div>
+                                        <div><MixedFontText text="Dancing" /></div>
+                                        <div><MixedFontText text="Night" /></div>
                                     </h3>
                                 </div>
                             </div>
