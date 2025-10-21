@@ -112,8 +112,9 @@ export default function ZoomParallax({ classes }) {
       </div>
 
       {/* Content Section */}
-      <div className="h-[300vh] leading-[0]">
-        <div className="relative w-full min-h-screen text-white overflow-hidden px-4 sm:px-6 md:px-8 pb-24 md:pb-28 lg:pb-32">
+       {/* Content Section */}
+      <div className="min-h-[120vh] sm:min-h-[100vh] md:min-h-screen leading-[0] pb-20 sm:pb-32 md:pb-40 lg:pb-48">
+        <div className="relative w-full text-white overflow-hidden px-4 sm:px-6 md:px-8 pt-12 md:pt-20 lg:pt-32">
           <div className="relative z-40 flex flex-col-reverse lg:flex-row items-center justify-between w-full px-2 sm:px-6 md:px-10 lg:px-24 py-12 md:py-20 lg:py-24 gap-12 lg:gap-0">
 
             {/* Left Text Section */}

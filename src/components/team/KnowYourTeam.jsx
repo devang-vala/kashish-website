@@ -93,7 +93,8 @@ const groups = [
             {
                 id: 5,
                 name: "Devang Vala",
-                img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760925986/Devang_Vala_zxw7ss.png",
+                //https://res.cloudinary.com/dkblandw2/image/upload/v1760925986/Devang_Vala_zxw7ss.png
+                img: "https://res.cloudinary.com/djzfppr3j/image/upload/v1761057874/20230707_121807_-_Copy_bv5bgs.jpg",    
                 short: "U23AI044",
             },
             {
