@@ -51,19 +51,19 @@ const groups = [
         title: "Student General secretary",
         members: [
             {
-                id: 2,
-                name: "Mahi Bhai",
-                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1755083581/q3m9uw5fqliljbrsnk5u.jpg",
+                id: 1,
+                name: "Ridhayu Gosai",
+                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966046/Ridhayu2_tdd7to.jpg",
                 short: "U22EE008",
             },
-            // set this photo in the end "https://res.cloudinary.com/dsh447lvk/image/upload/v1760966046/Ridhayu2_tdd7to.jpg"
+           
         ],
     },
     {
         title: "Advisor",
         members: [
             {
-                id: 1,
+                id: 2,
                 name: "Neem Sheth",
                 img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926001/Neem_Sheth_sfdapc.jpg",
                 short: "U22CS059",
@@ -76,9 +76,9 @@ const groups = [
             {
                 id: 3,
                 name: "Archit Savaliya",
-                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760969097/Screenshot_2025-10-20_193129_gpv2uc.png",
+                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1761038473/cr1_apu4af.jpg",
                 short: "U23AI038",
-            }, //https://res.cloudinary.com/dkblandw2/image/upload/v1760926003/Archit_Savaliya_zlfmzp.png
+            }, 
         ],
     },
     {
@@ -100,15 +100,84 @@ const groups = [
             {
                 id: 6,
                 name: "Vasu Sadariya",
-                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1760968526/Screenshot_2025-10-20_192425_fvj9em.png",
+                img: "https://res.cloudinary.com/dsh447lvk/image/upload/v1761036998/vasu1_mzqkec.jpg",
                 short: "U23EC041",
-            }, //https://res.cloudinary.com/dkblandw2/image/upload/v1760925983/Vasu_Sadariya_ga3ayh.jpg
+            }, 
             {
                 id: 7,
                 name: "Nirmeet Parmar",
                 img: "https://res.cloudinary.com/dkblandw2/image/upload/v1760926005/Nirmeet_parmar_glgh5n.jpg",
                 short: "U23CS047",
             },
+        ],
+    },
+    {
+        title: "Junior Developers",
+        members: [
+            {
+                id: 8,
+                name: "Aayush Prasad",
+                img: "https://res.cloudinary.com/db2f1elyx/image/upload/v1761061899/Aayush-droid-linkedin_pctt2b.jpg",
+                short: "U24AI091",
+            },
+            {
+                id: 9,
+                name: "Naina Jain",
+                img: "https://res.cloudinary.com/dc5xmjo3e/image/upload/v1761050074/WhatsApp_Image_2025-10-21_at_18.01.44_b1frfh.jpg",    
+                short: "U24AI021",
+            },
+            {
+                id: 10,
+                name: "Nidhi Arora",
+                img: "https://res.cloudinary.com/dkblandw2/image/upload/v1761061681/IMG-20240708-WA0013_2_yavhwv.jpg",
+                short: "U24CS073",
+            }, 
+            {
+                id: 11,
+                name: "Samanvitha Bolisetty",
+                img: "https://res.cloudinary.com/dc5xmjo3e/image/upload/v1761062538/WhatsApp_Image_2025-10-21_at_21.29.28_rqvwbl.jpg",
+                short: "U24AI024",
+            },
+
+            {
+                id: 12,
+                name: "Shreya Ashar",
+                img: "https://res.cloudinary.com/dqz1ffhyo/image/upload/v1761063022/WhatsApp_Image_2025-10-21_at_21.39.26_wsoq8n.jpg",
+                short: "U24AI003",
+            },
+
+            {
+                id: 13,
+                name: "Manthan Dhangar",
+                img: "https://res.cloudinary.com/dgjlnl7sh/image/upload/v1761068009/profile_manthan_mvly4n.jpg",
+                short: "I24AI022",
+            },
+
+            {
+                id: 14,
+                name: "Nisarg Vaghela",
+                img: "https://res.cloudinary.com/dic4befjx/image/upload/v1761061376/Profile_picture_wslnwv.jpg",
+                short: "U24AI075",
+            },
+            {
+                id: 16,
+                name: "Vaishali Dak",
+                img: "https://res.cloudinary.com/dcws4ghvb/image/upload/v1761063954/IMG_20250716_130340_ytshg3.jpg",
+                short: "U24CS061",
+            },
+
+        ],
+    },
+
+    {
+        title: "Designers",
+        members: [
+            {
+                id: 15,
+                name: "Pal Thakkar",
+                img: "https://res.cloudinary.com/dkblandw2/image/upload/v1761063634/IMG-20251021-WA0132_gxams2.jpg",
+                short: "U24CS072",
+            }, 
         ],
     },
 ];
@@ -126,13 +195,13 @@ function SectionHeading({ text }) {
     );
 }
 
-function TeamCard({ name, img, short, extra }) {
+function TeamCard({ name, img, short, extra, isJunior }) {
     return (
-        <div className="w-full sm:w-72 rounded-xl overflow-hidden border border-fuchsia-500/20 bg-gradient-to-br from-[#1b0f2a] via-[#120c20] to-[#0a0a14] shadow-[0_10px_30px_rgba(255,105,180,0.15)] hover:shadow-[0_20px_50px_rgba(255,105,180,0.25)] transition-all duration-300 hover:-translate-y-1 group">
+        <div className={`w-full ${isJunior ? 'sm:w-auto' : 'sm:w-72'} rounded-xl overflow-hidden border border-fuchsia-500/20 bg-gradient-to-br from-[#1b0f2a] via-[#120c20] to-[#0a0a14] shadow-[0_10px_30px_rgba(255,105,180,0.15)] hover:shadow-[0_20px_50px_rgba(255,105,180,0.25)] transition-all duration-300 hover:-translate-y-1 group`}>
             {/* Top image section with dark gradient background */}
-            <div className="relative h-72 w-full bg-gradient-to-br from-[#24123e] via-[#1a1230] to-[#0b0a14] overflow-hidden">
+            <div className={`relative ${isJunior ? 'h-56' : 'h-72'} w-full bg-gradient-to-br from-[#24123e] via-[#1a1230] to-[#0b0a14] overflow-hidden`}>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative w-60 h-60 sm:w-60 sm:h-60 rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_0_25px_rgba(0,231,255,0.35),0_0_35px_rgba(255,105,180,0.25)] group-hover:scale-[1.03] transition-transform duration-300">
+                    <div className={`relative ${isJunior ? 'w-48 h-48 sm:w-48 sm:h-48' : 'w-60 h-60 sm:w-60 sm:h-60'} rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_0_25px_rgba(0,231,255,0.35),0_0_35px_rgba(255,105,180,0.25)] group-hover:scale-[1.03] transition-transform duration-300`}>
                         <Image
                             src={img}
                             alt={name}
@@ -147,11 +216,11 @@ function TeamCard({ name, img, short, extra }) {
             </div>
 
             {/* Info section */}
-            <div className="p-5 text-center">
-                <h3 className="text-xl sm:text-2xl font-extrabold mb-1 uppercase text-white">
+            <div className={`${isJunior ? 'p-3' : 'p-5'} text-center`}>
+                <h3 className={`${isJunior ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'} font-extrabold mb-1 uppercase text-white`}>
                     <MixedFontText text={name} />
                 </h3>
-                <div className="text-base sm:text-lg font-semibold text-slate-200 mb-2">
+                <div className={`${isJunior ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} font-semibold text-slate-200 mb-2`}>
                     <MixedFontText text={short} />
                 </div>
                 {extra && (
@@ -201,7 +270,11 @@ export default function KnowYourTeam() {
                         <SectionHeading text={group.title} />
                         <div
                             className={`${
-                                group.members.length < 3
+                                group.title === "Junior Developers"
+                                    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5"
+                                    : group.title === "Developers"
+                                    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:[&>*:nth-child(4)]:col-start-2"
+                                    : group.members.length < 3
                                     ? "flex flex-wrap justify-center gap-8"
                                     : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
                             }`}
@@ -213,6 +286,7 @@ export default function KnowYourTeam() {
                                     img={m.img}
                                     short={m.short}
                                     extra={m.extra}
+                                    isJunior={group.title === "Junior Developers"}
                                 />
                             ))}
                         </div>
