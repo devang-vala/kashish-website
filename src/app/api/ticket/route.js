@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 import nodemailer from "nodemailer";
+import fetch from "node-fetch";
 
-// util to generate QR + PDF buffer
 async function generateTicketPDF(user) {
   const doc = new PDFDocument({ size: "A4", layout: "landscape" });
 
@@ -13,33 +13,34 @@ async function generateTicketPDF(user) {
   const qrImg = qrDataURL.replace(/^data:image\/png;base64,/, "");
   const qrBuffer = Buffer.from(qrImg, "base64");
 
+  const bgImageUrl =
+    "https://res.cloudinary.com/db2f1elyx/image/upload/v1761204354/Gemini_Generated_Image_34zsay34zsay34zs_pd91um.png";
+
+  // Fetch background image as buffer
+  const bgResponse = await fetch(bgImageUrl);
+  const bgBuffer = Buffer.from(await bgResponse.arrayBuffer());
+
   const chunks = [];
   doc.on("data", (chunk) => chunks.push(chunk));
 
-  // 🎨 Background: festive Coachella / neon vibe
-  const colors = ["#FF00FF", "#00FFFF", "#FCC700", "#FF69B4", "#00FF7F"];
-  const bgColor = colors[Math.floor(Math.random() * colors.length)];
-  doc.rect(0, 0, doc.page.width, doc.page.height).fill(bgColor);
+  // 🖼️ Draw background image (full page)
+  doc.image(bgBuffer, 0, 0, {
+    width: doc.page.width,
+    height: doc.page.height,
+  });
 
-  // Header
+  // Semi-transparent overlay for better readability
   doc
-    .fillColor("#000")
-    .fontSize(40)
-    .text("KASHISH 2025", 50, 50, { underline: true });
+    .rect(0, 0, doc.page.width, doc.page.height)
+    .fillOpacity(0.12)
+    .fill("#fff")
+    .fillOpacity(1);
 
-  // Subheader / Event info
-  doc
-    .fontSize(24)
-    .fillColor("#111")
-    .text("Freshers' Party - SVNIT", 50, 110)
-    .text("Theme: Coachella 🌸", 50, 150);
-
-  // User Info
   doc
     .fontSize(22)
-    .fillColor("#111")
-    .text(`Name: ${user.name}`, 50, 220)
-    .text(`Email: ${user.email}`, 50, 260);
+    .fillColor("#5e4460")
+    .text(`Name: ${user.name}`, 136, 350)
+    .text(`Email: ${user.email}`, 136, 390);
 
   // QR Code at bottom-right
   const qrSize = 180;
@@ -48,15 +49,11 @@ async function generateTicketPDF(user) {
     height: qrSize,
   });
 
-  // Footer
-  doc
-    .fontSize(16)
-    .fillColor("#000")
-    .text(
-      "Scan after 6PM by admin to mark attendance.",
-      50,
-      doc.page.height - 50
-    );
+  // doc
+  //   .font("Times-Roman")
+  //   .fontSize(16)
+  //   .fillColor("#000")
+  //   .text("Scan after 6pm (by us ,admin) to mark attendance.", 50, doc.page.height - 50);
 
   doc.end();
 
@@ -70,7 +67,6 @@ async function generateTicketPDF(user) {
   return pdfBuffer;
 }
 
-// ✅ util to send mail
 async function sendTicketEmail(user, pdfBuffer) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
@@ -97,18 +93,31 @@ async function sendTicketEmail(user, pdfBuffer) {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { name, email, uid } = body;
+    const { name, email, uid, mode } = body;
 
     if (!name || !email || !uid)
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
 
     const pdfBuffer = await generateTicketPDF({ name, email, uid });
 
+    if (mode === "download") {
+      return new NextResponse(pdfBuffer, {
+        headers: {
+          "Content-Type": "application/pdf",
+          "Content-Disposition": 'attachment; filename="ticket.pdf"',
+        },
+      });
+    }
+
+    // mail it otherwise
     await sendTicketEmail({ name, email, uid }, pdfBuffer);
 
     return NextResponse.json({ success: true, message: "Ticket sent via email" });
-  } catch (err) {
+  } 
+  catch (err) {
     console.error("Ticket error:", err);
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
+
+  
 }
