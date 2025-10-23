@@ -2,6 +2,8 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { doc, getDoc, updateDoc, setDoc } from "firebase/firestore";
+import { db } from "@/lib/firebaseClient";
 import MixedFontText from "@/components/ui/MixedFontText";
 
 const CYBER_PINK = "#FF66CC";
@@ -34,6 +36,56 @@ export default function ProfilePage() {
     };
     fetchProfile();
   }, [user]);
+
+  // Automatically send ticket email if not already done
+  useEffect(() => {
+    const sendTicketIfNeeded = async () => {
+      if (!user) return;
+
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      // If user doc doesn't exist, create it with ticketEmailed: false
+      if (!userSnap.exists()) {
+        await setDoc(userRef, { ticketEmailed: false }, { merge: true });
+        console.log("Created user doc with ticketEmailed: false");
+      }
+
+      const data = userSnap.data() || {};
+      const ticketEmailed = data.ticketEmailed ?? false;
+
+      if (!ticketEmailed) {
+        console.log("Ticket not emailed yet — sending now...");
+        try {
+          const res = await fetch("/api/ticket", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: user.displayName || "Anonymous User",
+              email: user.email,
+              uid: user.uid,
+              mode: "mail",
+            }),
+          });
+
+          const result = await res.json();
+          if (result.success) {
+            await updateDoc(userRef, { ticketEmailed: true });
+            console.log("Ticket emailed and Firestore updated!");
+          } else {
+            console.warn("Ticket mail failed:", result.error);
+          }
+        } catch (err) {
+          console.error("Error sending ticket:", err);
+        }
+      } else {
+        console.log("✅ Ticket already emailed — skipping.");
+      }
+    };
+
+    sendTicketIfNeeded();
+  }, [user]);
+
 
   
   const handleGenerate = async (type) => {
