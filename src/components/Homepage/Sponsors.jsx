@@ -20,22 +20,30 @@ function Sponsors() {
           </h2>
         </div>
 
-        {/* Blur Background Container for Sponsors */}
-        <div className="backdrop-blur-lg bg-white/5 border border-white/20 rounded-3xl p-8 md:p-12 max-w-6xl w-full shadow-2xl">
+        {/* Blur Background Container for Sponsor */}
+        <div className="backdrop-blur-lg bg-white/5 border border-white/20 rounded-3xl p-8 md:p-12 max-w-md w-full shadow-2xl">
           
-          {/* Sponsors Content */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center justify-items-center">
-            {/* Placeholder sponsor logos - Replace with actual sponsor images/logos */}
-            {[ " ", " ", " ", " ", " ", " ", " ", " "].map((sponsor, index) => (
-              <div 
-                key={index}
-                className="w-full h-32 bg-white/10 rounded-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-105"
-              >
-                <span className="text-white/50 text-lg font-semibold">
-                   {sponsor}
-                </span>
-              </div>
-            ))}
+          {/* Sponsor Content */}
+          <div className="flex flex-col items-center gap-6">
+            {/* Sponsor Card */}
+            <div className="w-72 h-72 bg-white/10 rounded-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-105 overflow-hidden">
+              <img 
+                src="https://res.cloudinary.com/dsh447lvk/image/upload/v1761576503/monster_yr24iy.jpg" 
+                alt="Beverage Partner Logo" 
+                className="w-full h-full object-contain p-4"
+              />
+            </div>
+            
+            {/* Beverage Partner Text */}
+            <h3 
+              className="text-2xl md:text-3xl font-semibold text-white"
+              style={{ 
+                fontFamily: 'var(--font-myfont)',
+                color: '#ffffff',
+              }}
+            >
+              Beverage Partner
+            </h3>
           </div>
 
         </div>
