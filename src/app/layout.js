@@ -54,7 +54,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/kashish-og.jpg",
+        url: "https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png",
         width: 1200,
         height: 630,
         alt: "Kashish 2025 - SVNIT Freshers Party",
@@ -85,7 +85,7 @@ export default function RootLayout({ children }) {
         addressCountry: "IN",
       },
     },
-    image: ["https://kashish-svnit.com/kashish-og.jpg"],
+    image: ["https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png"],
     organizer: {
       "@type": "CollegeOrUniversity",
       name: "Sardar Vallabhbhai National Institute of Technology (SVNIT)",
@@ -105,8 +105,8 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
-        <link rel="preload" as="video" href="/loader.mp4" type="video/mp4" />
-        <link rel="preload" as="video" href="/loader_mobile.mp4" type="video/mp4" />
+        <link rel="preload" as="fetch" href="/loader.json" type="application/json" crossOrigin="anonymous" />
+        <link rel="preload" as="fetch" href="/mobile-loader.json" type="application/json" crossOrigin="anonymous" />
       </head>
       <body
         className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
