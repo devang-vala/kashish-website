@@ -122,7 +122,7 @@ export default function Footer() {
           <div className="animate-slideUp space-y-6" style={{ animationDelay: '0.1s' }}>
             <div className="flex items-center gap-3">
               <img 
-                src="/Kashish-Logo.png" 
+                src="https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png" 
                 alt="Kashish Logo"
                 className="rounded-full w-[60px] h-[60px] object-cover"
                 style={{
