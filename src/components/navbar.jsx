@@ -246,7 +246,7 @@ export default function Navbar({
               >
                 <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20">
                   <img 
-                    src="/Kashish-Logo.png" 
+                    src="https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png" 
                     alt="Kashish 2k25 Logo"
                     className="rounded-full w-16 h-16 sm:w-20 sm:h-20 object-cover"
                     style={{

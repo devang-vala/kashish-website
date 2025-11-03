@@ -39,7 +39,7 @@ export async function POST(req) {
     }
 
     // Email validation pattern: u2[34]xxxDDD@svnit.ac.in (case insensitive)
-    const allowedPattern = /^[ui]2[34][a-z]{2}[0-9]{3}@(?:[a-z]+\.)?svnit\.ac\.in$/i;
+    const allowedPattern = /^[ui]2[5][a-z]{2}[0-9]{3}@(?:[a-z]+\.)?svnit\.ac\.in$/i;
 
     // Check admin list
     const adminRef = doc(db, "admins", "email");

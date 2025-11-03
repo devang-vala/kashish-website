@@ -7,7 +7,7 @@ export async function POST(req) {
 
     // Pattern: U25xxDDD or I25xxDDD
     // const allowedPattern = /^[UI]24[a-zA-Z]{2}[0-9]{3}.[a-zA-Z]{3,}.svnit.ac.in$/;
-    const allowedPattern = /^[ui]2[34][a-z]{2}[0-9]{3}@(?:[a-z]+\.)?svnit\.ac\.in$/i;
+    const allowedPattern = /^[ui]2[5][a-z]{2}[0-9]{3}@(?:[a-z]+\.)?svnit\.ac\.in$/i;
 
 
     // Check admin list
