@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { doc, getDoc, updateDoc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebaseClient";
 import MixedFontText from "@/components/ui/MixedFontText";
+import { Sparkles } from "lucide-react";
+import { Stars } from "lucide-react";
 
 const CYBER_PINK = "#FF66CC";
 const CYBER_YELLOW = "#fcc700";
@@ -85,6 +87,35 @@ export default function ProfilePage() {
 
     sendTicketIfNeeded();
   }, [user]);
+
+
+// load image of self and matched person
+  const [gameImageMatch, setGameImageMatch] = useState({
+  selfImage: null,
+  matchedImage: null,
+});
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchImages = async () => {
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          setGameImageMatch({
+            selfImage: data?.gameImageMatch?.selfImage || null,
+            matchedImage: data?.gameImageMatch?.matchedImage || null,
+          });
+        }
+      } catch (e) {
+        console.error("Error loading game images:", e);
+      }
+    };
+
+    fetchImages();
+  }, [user]);
+
 
   const [isPreRegisteredForGame, setIsPreRegisteredForGame] = useState(false);
 const [uploading, setUploading] = useState(false);
@@ -360,6 +391,65 @@ const handleUploadGamePhoto = async (file) => {
               ))}
             </div>
           )}
+
+{/* 💖 Match Preview Section */}
+    {isPreRegisteredForGame && gameImageMatch?.selfImage && (
+      <div className="flex flex-col items-center justify-center my-10">
+        <h2 className="text-2xl font-bold text-center mb-6">
+          Let's see who is your Match!
+        </h2>
+
+        <div className="flex items-center justify-center gap-8">
+          {/* Left: User’s own uploaded image */}
+          <div className="flex flex-col items-center">
+            <img
+              src={gameImageMatch.selfImage}
+              alt="Your Photo"
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
+                gender === "Female" ? "border-pink-400" : "border-cyan-400"
+              }`}
+            />
+            <p
+              className={`mt-2 font-semibold ${
+                gender === "Female" ? "text-pink-300" : "text-cyan-300"
+              }`}
+            >
+              You
+            </p>
+          </div>
+
+          {/* Heart or connector */}
+          <div className="text-5xl">✨</div>
+
+          {/* Right: Matched partner or placeholder */}
+          <div className="flex flex-col items-center">
+            <img
+              src={
+                gameImageMatch.matchedImage ||
+                (gender === "Female"
+                  ? "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196409/placeholder_boy_frhivr.png"
+                  : "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196430/placeholder_girl_tpjog4.png")
+              }
+              alt="Matched Partner"
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
+                gender === "Female" ? "border-cyan-400" : "border-pink-400"
+              }`}
+            />
+            <p
+              className={`mt-2 font-semibold ${
+                gender === "Female" ? "text-cyan-300" : "text-pink-300"
+              }`}
+            >
+              {gameImageMatch.matchedImage ? "Your Match 💘" : "Coming Soon..."}
+            </p>
+          </div>
+        </div>
+      </div>
+    )}
+
+
+
+
 
           {/* 🎮 Upload Game Photo Button (only for pre-registered users) */}
         <div className="mt-6 flex justify-center">
