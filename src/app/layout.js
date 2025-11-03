@@ -39,7 +39,7 @@ const biotrons = localFont({
 export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
   description:
-    "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us on 8–9 November 2025 for two unforgettable nights of music, arts, and student celebration.",
+    "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us on 14–16 November 2025 for two unforgettable nights of music, arts, and student celebration.",
   keywords:
     "Kashish 2025, SVNIT, NIT-Surat, Freshers Party, College Festival, Music, Arts, Student Event, Cultural Night, Dance, Celebration",
   authors: [{ name: "SVNIT Student Council" }],
@@ -48,7 +48,7 @@ export const metadata = {
   openGraph: {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
-      "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 8–9 November 2025. Celebrate music, dance, and togetherness!",
+      "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 14–16 November 2025. Celebrate music, dance, and togetherness!",
     url: "https://kashish-svnit.com/",
     siteName: "Kashish 2025",
     type: "website",
@@ -68,9 +68,9 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "Kashish 2025 - SVNIT Freshers Party",
-    description: "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
-    startDate: "2025-11-08T18:00",
-    endDate: "2025-11-09T23:59",
+    description: "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 14–16 November 2025 for music, dance, and celebration.",
+    startDate: "2025-11-14T18:00",
+    endDate: "2025-11-16T23:59",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
