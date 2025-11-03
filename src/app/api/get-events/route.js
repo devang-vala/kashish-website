@@ -1,4 +1,3 @@
-// src/app/api/get-events/route.js
 import { db } from '@/lib/firebaseClient';
 import { collection, getDocs } from 'firebase/firestore';
 

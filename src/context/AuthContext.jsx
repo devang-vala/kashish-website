@@ -48,39 +48,39 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [showUserDetailsDialog, setShowUserDetailsDialog] = useState(false);
 
-  /**
-   * Subscribe to Firebase authentication state.
-   * Updates the user whenever authentication status changes.
-   */
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
-      
+
       if (currentUser) {
-        // Check if user profile is complete
         const userRef = doc(db, "users", currentUser.uid);
         const userSnap = await getDoc(userRef);
-        
+
         if (userSnap.exists()) {
           const userData = userSnap.data();
-          // Show dialog if profile is not completed
           if (!userData.profileCompleted) {
             setShowUserDetailsDialog(true);
           }
+        } else {
+          // Create user if not found
+          await setDoc(userRef, {
+            email: currentUser.email,
+            displayName: currentUser.displayName || "",
+            createdAt: Date.now(),
+            profileCompleted: false,
+            attendance: { day1: false, day2: false },
+          });
         }
       } else {
         setShowUserDetailsDialog(false);
       }
-      
+
       setLoading(false);
     });
     return unsubscribe;
   }, []);
 
-  /**
-   * Validate email from server before login/register.
-   * Used for domain whitelisting or admin-only access control.
-   */
+  // Helper — verify email before login/register
   async function checkEmail(email) {
     const res = await fetch("/api/auth/login", {
       method: "POST",
@@ -91,20 +91,12 @@ export function AuthProvider({ children }) {
     if (!data.ok) throw new Error(data.message);
   }
 
-  /**
-   * Standard email-password login.
-   * Verifies if email is allowed before authenticating.
-   */
   async function login(email, password) {
     await checkEmail(email);
     const result = await signInWithEmailAndPassword(auth, email, password);
     return result.user;
   }
-  // i would have commented it but for now it works, i will recheck it once again but for now, just in case we want a login with password ya agar requiremnt chanage hui toh, we can quickly implement it. At final stage, the above code shall be removed -aayush
 
-  /**
-   * Sends an OTP link to user's email using Firebase email-link authentication.
-   */
   async function sendOtp(email) {
     await checkEmail(email);
     const actionCodeSettings = {
@@ -113,114 +105,111 @@ export function AuthProvider({ children }) {
     };
     await sendSignInLinkToEmail(auth, email, actionCodeSettings);
     window.localStorage.setItem("emailForSignIn", email);
-    alert("An OTP link has been sent to your email. Please check your inbox.");
+    alert("An OTP link has been sent to your email.");
   }
 
-  /**
-   * Verifies the email link when user clicks from inbox.
-   */
   async function verifyOtpLink() {
     if (!isSignInWithEmailLink(auth, window.location.href)) return false;
     let email = window.localStorage.getItem("emailForSignIn");
-    if (!email) {
-      email = window.prompt("Please confirm your email for verification");
-    }
+    if (!email) email = window.prompt("Please confirm your email");
     await signInWithEmailLink(auth, email, window.location.href);
     window.localStorage.removeItem("emailForSignIn");
     alert("Email verified successfully.");
     return true;
   }
 
-  /**
-   * Google OAuth login with whitelist enforcement.
-   */
   async function googleLogin() {
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
       const email = user.email;
-
-      // Enforce whitelist/domain rules
       await checkEmail(email);
 
-      // Ensure user document exists/updated in Firestore
       const userRef = doc(db, "users", user.uid);
       const snap = await getDoc(userRef);
       if (!snap.exists()) {
         await setDoc(userRef, {
-          email: email,
+          email,
           displayName: user.displayName || "",
           createdAt: Date.now(),
           registrationMethod: "google_oauth",
           emailVerified: true,
+          attendance: { day1: false, day2: false },
         });
       } else {
-        // Keep fields fresh without overwriting createdAt
-        await setDoc(
-          userRef,
-          {
-            email: email,
-            displayName: user.displayName || "",
-            registrationMethod: "google_oauth",
-            emailVerified: true,
-          },
-          { merge: true }
-        );
+        await setDoc(userRef, {
+          email,
+          displayName: user.displayName || "",
+          registrationMethod: "google_oauth",
+          emailVerified: true,
+        }, { merge: true });
       }
 
       return user;
     } catch (err) {
-      if (err.message?.includes("Failed to fetch")) {
-        console.warn("Ignoring transient fetch error after successful login.");
-        return;
-      }
-      if (err.message == "Email not allowed.") {
-        alert("Please use institute mail to log in")
-      }
-      else if (err.message == "Firebase: Error (auth/popup-closed-by-user).") {
-        alert("Popup was closed. Login failed.")
-      }
-      console.error(err.message);
+      console.error(err);
       await signOut(auth);
     }
   }
 
-  /**
-   * Register a new user with email and password (alternative method).
-   * This is a direct registration without OTP - kept for flexibility.
-   */
   async function register(email, password, displayName) {
     await checkEmail(email);
     const result = await createUserWithEmailAndPassword(auth, email, password);
-    
-    // Update the user's display name
     if (displayName && result.user) {
-      await updateProfile(result.user, {
-        displayName: displayName
-      });
+      await updateProfile(result.user, { displayName });
     }
-    
     return result.user;
   }
 
-  /**
-   * Logs out the currently authenticated user.
-   */
   async function logout() {
     await signOut(auth);
   }
 
-  /**
-   * Handle completion of user details dialog
-   */
   function handleUserDetailsComplete() {
     setShowUserDetailsDialog(false);
   }
 
-  // Show cyber loader while checking authentication
-  if (loading) {
-    return <CyberLoader />;
+  // Generate & Mail Ticket
+  async function generateAndMailTicket() {
+    if (!user) return alert("Please log in first.");
+    try {
+      const res = await fetch("/api/ticket", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: user.uid, email: user.email, sendMail: true }),
+      });
+      const data = await res.json();
+      alert(data.message || "Ticket sent to your email!");
+    } catch (err) {
+      console.error("Error generating ticket:", err);
+      alert("Failed to generate ticket.");
+    }
   }
+
+  // Download Ticket
+  async function downloadTicket() {
+    if (!user) return alert("Please log in first.");
+    try {
+      const res = await fetch("/api/ticket", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: user.uid, email: user.email, sendMail: false }),
+      });
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "EventTicket.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (err) {
+      console.error("Error downloading ticket:", err);
+      alert("Failed to download ticket.");
+    }
+  }
+
+  if (loading) return <CyberLoader />;
 
   return (
     <AuthContext.Provider
@@ -235,6 +224,8 @@ export function AuthProvider({ children }) {
         verifyOtpLink,
         googleLogin,
         logout,
+        generateAndMailTicket,
+        downloadTicket,
       }}
     >
       {children}

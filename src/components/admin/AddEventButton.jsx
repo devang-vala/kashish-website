@@ -1,10 +1,8 @@
-"use client";
-
 import { useState } from "react";
 import { db } from "@/lib/firebaseClient";
-import { collection, addDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
 import { PlusCircle } from "lucide-react";
-import { v4 as uuidv4 } from "uuid"; // to generate unique eventId
+import { v4 as uuidv4 } from "uuid";
 import { cn } from "@/lib/utils";
 
 export const AddEventButton = () => {
@@ -28,8 +26,9 @@ export const AddEventButton = () => {
     setLoading(true);
 
     try {
+      const eventId = uuidv4(); // Generate eventId
       const newEvent = {
-        eventId: uuidv4(),
+        eventId,
         eventName: form.eventName,
         eventDesc: form.eventDesc,
         eventThumbnail: form.eventThumbnail,
@@ -40,7 +39,10 @@ export const AddEventButton = () => {
         totalParticipants: 0,
       };
 
-      await addDoc(collection(db, "events"), newEvent);
+      // Use setDoc with the eventId as the document ID
+      const eventDocRef = doc(db, "events", eventId);
+      await setDoc(eventDocRef, newEvent);
+
       alert("Event added successfully!");
 
       setForm({

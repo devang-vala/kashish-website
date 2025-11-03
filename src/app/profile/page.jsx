@@ -2,6 +2,8 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { doc, getDoc, updateDoc, setDoc } from "firebase/firestore";
+import { db } from "@/lib/firebaseClient";
 import MixedFontText from "@/components/ui/MixedFontText";
 
 const CYBER_PINK = "#FF66CC";
@@ -12,6 +14,8 @@ export default function ProfilePage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState(null);
+  const [checkLoading, setCheckLoading] = useState(false);
+  const [message, setMessage] = useState("");
 
   // Redirect if not logged in
   useEffect(() => {
@@ -32,6 +36,116 @@ export default function ProfilePage() {
     };
     fetchProfile();
   }, [user]);
+
+  // Automatically send ticket email if not already done
+  useEffect(() => {
+    const sendTicketIfNeeded = async () => {
+      if (!user) return;
+
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      // If user doc doesn't exist, create it with ticketEmailed: false
+      if (!userSnap.exists()) {
+        await setDoc(userRef, { ticketEmailed: false }, { merge: true });
+        console.log("Created user doc with ticketEmailed: false");
+      }
+
+      const data = userSnap.data() || {};
+      const ticketEmailed = data.ticketEmailed ?? false;
+
+      if (!ticketEmailed) {
+        console.log("Ticket not emailed yet — sending now...");
+        try {
+          const res = await fetch("/api/ticket", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: user.displayName || "Anonymous User",
+              email: user.email,
+              uid: user.uid,
+              mode: "mail",
+            }),
+          });
+
+          const result = await res.json();
+          if (result.success) {
+            await updateDoc(userRef, { ticketEmailed: true });
+            console.log("Ticket emailed and Firestore updated!");
+          } else {
+            console.warn("Ticket mail failed:", result.error);
+          }
+        } catch (err) {
+          console.error("Error sending ticket:", err);
+        }
+      } else {
+        console.log("✅ Ticket already emailed — skipping.");
+      }
+    };
+
+    sendTicketIfNeeded();
+  }, [user]);
+
+
+  
+  const handleGenerate = async (type) => {
+    setCheckLoading(true);
+    setMessage("");
+    console.log("what");
+    
+
+    try {
+      const res = await fetch("/api/ticket", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: user.displayName || user.name || "Anonymous User",
+          email: user.email,
+          uid: user.uid,
+          mode: type, // "mail" or "download"
+        }),
+      });
+
+      console.log(1111);
+      
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Something went wrong");
+      }
+      console.log(2222);
+      
+      console.log(type);
+      
+      // Handle Download Mode
+      if (type === "download") {
+        console.log(99999999999);
+        
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ticket.pdf";
+        a.click();
+        window.URL.revokeObjectURL(url);
+        setMessage("Ticket downloaded!");
+      }
+
+      // Handle Mail Mode
+      else if (type === "mail") {
+        const data = await res.json();
+        if (data.success) setMessage("Ticket emailed successfully!");
+        else throw new Error(data.error || "Failed to send email");
+      }
+    } 
+    catch (err) {
+      console.error(err);
+      setMessage("X " + err.message);
+    } 
+    finally {
+      setCheckLoading(false);
+    }
+  };
 
   if (isLoading || loading || !profile) {
     return (
@@ -187,11 +301,43 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* Logout Button */}
+          {/* Download Ticket Button */}
           <div className="mt-10 flex justify-center">
             <button
-              onClick={handleLogout}
+              onClick={() => handleGenerate("download")}
               className="relative w-full bg-yellow-400 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/50 group overflow-hidden"
+              style={{
+                clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
+                fontFamily: 'var(--font-myfont)',
+              }}
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {/* Download Icon */}
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12v8m0 0l-4-4m4 4l4-4"
+                  />
+                </svg>
+                Download Ticket
+              </span>
+              <div className="absolute inset-0 bg-yellow-300 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+            </button>
+          </div>
+
+
+          {/* Logout Button */}
+          <div className="mt-1 flex justify-center">
+            <button
+              onClick={handleLogout}
+              className="relative w-full bg-red-500 text-white font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-red-400 hover:shadow-lg hover:shadow-yellow-400/50 group overflow-hidden"
               style={{
                 clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
                 fontFamily: 'var(--font-myfont)'
@@ -203,7 +349,7 @@ export default function ProfilePage() {
                 </svg>
                 Logout
               </span>
-              <div className="absolute inset-0 bg-yellow-300 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+              <div className="absolute inset-0 bg-red-400 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
             </button>
           </div>
 
