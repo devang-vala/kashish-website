@@ -86,6 +86,66 @@ export default function ProfilePage() {
     sendTicketIfNeeded();
   }, [user]);
 
+  const [isPreRegisteredForGame, setIsPreRegisteredForGame] = useState(false);
+const [uploading, setUploading] = useState(false);
+
+// Check registration status
+useEffect(() => {
+  if (!user) return;
+
+  const checkRegistration = async () => {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    if (userSnap.exists() && userSnap.data().preRegisteredForGame === true) {
+      setIsPreRegisteredForGame(true);
+    } else {
+      setIsPreRegisteredForGame(false);
+    }
+  };
+
+  checkRegistration();
+}, [user]);
+
+// Handle game photo upload
+const handleUploadGamePhoto = async (file) => {
+  try {
+    setUploading(true);
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("userName", user.displayName.replaceAll(" ", "_")+"_"+user.uid );
+
+    const res = await fetch("/api/upload-game-photo", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Upload failed");
+
+    const imageUrl = data.url;
+    const userRef = doc(db, "users", user.uid);
+
+    await setDoc(
+      userRef,
+      {
+        gameImageMatch: {
+          selfImage: imageUrl,
+          matchedImage: null,
+        },
+      },
+      { merge: true }
+    );
+
+    alert("Photo uploaded successfully!");
+  } catch (err) {
+    console.error(err);
+    alert("Upload failed: " + err.message);
+  } finally {
+    setUploading(false);
+  }
+};
+
 
   
   const handleGenerate = async (type) => {
@@ -300,6 +360,52 @@ export default function ProfilePage() {
               ))}
             </div>
           )}
+
+          {/* 🎮 Upload Game Photo Button (only for pre-registered users) */}
+        <div className="mt-6 flex justify-center">
+          {isPreRegisteredForGame ? (
+            <>
+              <input
+                id="game-photo"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  await handleUploadGamePhoto(file);
+                }}
+              />
+          <button
+            onClick={() => document.getElementById("game-photo").click()}
+            disabled={uploading}
+            className="relative w-full bg-cyan-500 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group overflow-hidden"
+            style={{
+              clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
+              fontFamily: 'var(--font-myfont)',
+            }}
+          >
+            <span className="relative z-10 flex items-center justify-center gap-2">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 4h16v16H4z M12 9v6m0 0l-3-3m3 3l3-3"
+                />
+              </svg>
+              {uploading ? "Uploading" : "Upload Your Photo on Kashish ground"}
+            </span>
+            <div className="absolute inset-0 bg-cyan-400 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+          </button>
+        </>
+      ) : (
+        <p className="text-gray-400 text-center text-sm">
+          You must pre-register for the game to upload your photo.
+        </p>
+      )}
+        </div>
+
 
           {/* Download Ticket Button */}
           <div className="mt-10 flex justify-center">
