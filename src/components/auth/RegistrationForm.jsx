@@ -11,9 +11,9 @@ export default function RegistrationForm({
   onSwitchToLogin 
 }) {
   return (
-    <div className="backdrop-blur-sm bg-black/60 border border-cyan-500/30 shadow-2xl shadow-cyan-500/20 p-8 mt-6">
+    <div className="backdrop-blur-sm bg-black/60 border border-pink-500/30 shadow-2xl shadow-pink-500/20 p-8 mt-6">
       <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-yellow-400"></div>
-      <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+      <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-pink-400"></div>
 
       <div className="mb-8">
         <h1 
@@ -36,7 +36,7 @@ export default function RegistrationForm({
 
       <form onSubmit={onSubmit} className="space-y-6">
         <div>
-          <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <label className="block text-pink-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
             Email Address
           </label>
           <input
@@ -45,12 +45,12 @@ export default function RegistrationForm({
             value={formData.email}
             onChange={onInputChange('email')}
             disabled={loading}
-            className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+            className="w-full px-4 py-3 bg-black/50 border border-pink-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-400 transition-all"
           />
         </div>
         
         <div>
-          <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <label className="block text-pink-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
             Full Name
           </label>
           <input
@@ -60,13 +60,13 @@ export default function RegistrationForm({
             value={formData.displayName}
             onChange={onInputChange('displayName')}
             disabled={loading}
-            className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+            className="w-full px-4 py-3 bg-black/50 border border-pink-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-400 transition-all"
             
           />
         </div>
         
         <div>
-          <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <label className="block text-pink-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
             Password
           </label>
           <input
@@ -76,13 +76,13 @@ export default function RegistrationForm({
             maxLength={255}
             onChange={onInputChange('password')}
             disabled={loading}
-            className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+            className="w-full px-4 py-3 bg-black/50 border border-pink-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-400 transition-all"
            
           />
         </div>
         
         <div>
-          <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <label className="block text-pink-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
             Confirm Password
           </label>
           <input
@@ -92,7 +92,7 @@ export default function RegistrationForm({
             maxLength={255}
             onChange={onInputChange('confirmPassword')}
             disabled={loading}
-            className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+            className="w-full px-4 py-3 bg-black/50 border border-pink-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-400 transition-all"
            
           />
         </div>
@@ -113,10 +113,10 @@ export default function RegistrationForm({
 
       <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-cyan-500/30"></div>
+          <div className="w-full border-t border-pink-500/30"></div>
         </div>
         <div className="relative flex justify-center">
-          <span className="px-4 bg-black/60 text-cyan-400 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <span className="px-4 bg-black/60 text-pink-400 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-myfont)' }}>
             Or
           </span>
         </div>
@@ -125,7 +125,7 @@ export default function RegistrationForm({
       <button
         onClick={onGoogleLogin}
         disabled={loading}
-        className="relative w-full bg-black/50 border-2 border-cyan-400/50 text-cyan-400 font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group disabled:opacity-50"
+        className="relative w-full bg-black/50 border-2 border-pink-400/50 text-pink-400 font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-pink-400 hover:text-black hover:border-pink-400 hover:shadow-lg hover:shadow-pink-400/50 group disabled:opacity-50"
         style={{
           clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
           fontFamily: 'var(--font-myfont)'
