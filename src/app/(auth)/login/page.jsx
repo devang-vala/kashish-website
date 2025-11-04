@@ -7,6 +7,7 @@ import CyberLoader from '@/components/auth/CyberLoader';
 import MixedFontText from '@/components/ui/MixedFontText';
 
 const CYBER_YELLOW = "#fcc700";
+const CYBER_PINK = "#FF66CC";
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -68,10 +69,10 @@ export default function LoginPage() {
 
   return (
     <AuthBackground>
-      <div className="backdrop-blur-sm bg-black/60 border border-cyan-500/30 shadow-2xl shadow-cyan-500/20 p-8">
+      <div className="backdrop-blur-sm bg-black/60 border shadow-2xl p-8" style={{ borderColor: 'rgba(255, 102, 204, 0.3)', boxShadow: '0 25px 50px -12px rgba(255, 102, 204, 0.2)' }}>
         {/* Decorative Corner Elements */}
         <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-yellow-400"></div>
-        <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+        <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2" style={{ borderColor: CYBER_PINK }}></div>
 
         {/* Header */}
         <div className="mb-8">
@@ -79,14 +80,14 @@ export default function LoginPage() {
             className="text-4xl font-bold mb-2 tracking-wider" 
             style={{ 
               fontFamily: 'var(--font-myfont)',
-              color: CYBER_YELLOW,
-              WebkitTextFillColor: CYBER_YELLOW,
-              textFillColor: CYBER_YELLOW
+              color: CYBER_PINK,
+              WebkitTextFillColor: CYBER_PINK,
+              textFillColor: CYBER_PINK
             }}
           > 
             Welcome Back
           </h1>
-          <div className="h-1 w-20 bg-yellow-400"></div>
+          <div className="h-1 w-20" style={{ backgroundColor: CYBER_PINK }}></div>
         </div>
 
         {/* Error Message */}
@@ -99,7 +100,7 @@ export default function LoginPage() {
         {/* Login Form */}
         <form onSubmit={handleEmailPasswordLogin} className="space-y-6">
           <div>
-            <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+            <label className="block text-base mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)', color: '#c084fc' }}>
               Email Address
             </label>
             <input
@@ -109,12 +110,15 @@ export default function LoginPage() {
               placeholder="u25XXXXX@XXX.svnit.ac.in"
               required
               disabled={loading}
-              className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+              className="w-full px-4 py-3 bg-black/50 border text-white placeholder-gray-500 focus:outline-none transition-all"
+              style={{ borderColor: 'rgba(255, 102, 204, 0.5)' }}
+              onFocus={(e) => { e.target.style.borderColor = CYBER_PINK; e.target.style.boxShadow = `0 0 0 1px ${CYBER_PINK}` }}
+              onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 102, 204, 0.5)'; e.target.style.boxShadow = 'none' }}
             />
           </div>
 
           <div>
-            <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+            <label className="block text-base mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)', color: '#c084fc' }}>
               Password
             </label>
             <input
@@ -124,8 +128,10 @@ export default function LoginPage() {
               placeholder="Enter your password"
               required
               disabled={loading}
-              className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
-              style={{ fontFamily: 'var(--font-myfont)' }}
+              className="w-full px-4 py-3 bg-black/50 border text-white placeholder-gray-500 focus:outline-none transition-all"
+              style={{ fontFamily: 'var(--font-myfont)', borderColor: 'rgba(255, 102, 204, 0.5)' }}
+              onFocus={(e) => { e.target.style.borderColor = CYBER_PINK; e.target.style.boxShadow = `0 0 0 1px ${CYBER_PINK}` }}
+              onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 102, 204, 0.5)'; e.target.style.boxShadow = 'none' }}
             />
           </div>
 
@@ -133,24 +139,26 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="relative w-full bg-yellow-400 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/50 group overflow-hidden disabled:opacity-50"
+            className="relative w-full text-white font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:brightness-110 group overflow-hidden disabled:opacity-50"
             style={{
               clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
-              fontFamily: 'var(--font-myfont)'
+              fontFamily: 'var(--font-myfont)',
+              backgroundColor: CYBER_PINK,
+              boxShadow: `0 10px 15px -3px rgba(255, 102, 204, 0.5)`
             }}
           >
             <span className="relative z-10"><MixedFontText text={loading ? 'Signing In...' : 'Sign In'}/></span>
-            <div className="absolute inset-0 bg-yellow-300 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" style={{ backgroundColor: 'rgba(255, 102, 204, 0.8)' }}></div>
           </button>
         </form>
 
         {/* Divider */}
         <div className="relative my-8">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-cyan-500/30"></div>
+            <div className="w-full border-t" style={{ borderColor: 'rgba(255, 102, 204, 0.3)' }}></div>
           </div>
           <div className="relative flex justify-center">
-            <span className="px-4 bg-black/60 text-cyan-400 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-myfont)' }}>
+            <span className="px-4 bg-black/60 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-myfont)', color: CYBER_PINK }}>
               Or
             </span>
           </div>
@@ -160,11 +168,15 @@ export default function LoginPage() {
         <button
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="relative w-full bg-black/50 border-2 border-cyan-400/50 text-cyan-400 font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group disabled:opacity-50"
+          className="relative w-full bg-black/50 border-2 font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 group disabled:opacity-50"
           style={{
             clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
-            fontFamily: 'var(--font-myfont)'
+            fontFamily: 'var(--font-myfont)',
+            color: '#c084fc',
+            borderColor: 'rgba(255, 102, 204, 0.5)'
           }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = CYBER_PINK; e.currentTarget.style.color = 'black'; e.currentTarget.style.borderColor = CYBER_PINK; e.currentTarget.style.boxShadow = `0 10px 15px -3px rgba(255, 102, 204, 0.5)` }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'; e.currentTarget.style.color = '#c084fc'; e.currentTarget.style.borderColor = 'rgba(255, 102, 204, 0.5)'; e.currentTarget.style.boxShadow = 'none' }}
         >
           <span className="relative z-10 flex items-center justify-center gap-2">
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -180,7 +192,7 @@ export default function LoginPage() {
         {/* Footer Link */}
         <p className="mt-6 text-center text-gray-400 text-sm" style={{ fontFamily: 'var(--font-myfont)' }}>
           <MixedFontText text="Don't have an account?" />{' '}
-          <a href="/register" className="text-yellow-400 hover:underline font-medium">
+          <a href="/register" className="hover:underline font-medium" style={{ color: '#c084fc' }}>
             Sign up
           </a>
         </p>
