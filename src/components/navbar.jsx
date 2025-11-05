@@ -237,27 +237,24 @@ export default function Navbar({
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
           <div className="flex h-20 sm:h-24 md:h-28 lg:h-32 xl:h-36 items-center justify-between">
-            {/* Logo (visible only at the top) */}
-            {!scrolled ? (
-              <button
-                onClick={onLogoClick}
-                aria-label="Go to home"
-                className="flex items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md shrink-0 transition-transform hover:scale-105 duration-300"
-              >
-                <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20">
-                  <img 
-                    src="https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png" 
-                    alt="Kashish 2k25 Logo"
-                    className="rounded-full w-16 h-16 sm:w-20 sm:h-20 object-cover"
-                    style={{
-                      filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 102, 204, 0.6))',
-                    }}
-                  />
-                </div>
-              </button>
-            ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20" aria-hidden="true" />
-            )}
+            
+            {/* Logo (Now always visible) */}
+            <button
+              onClick={onLogoClick}
+              aria-label="Go to home"
+              className="flex items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--color-ring))] rounded-md shrink-0 transition-transform hover:scale-105 duration-300"
+            >
+              <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20">
+                <img 
+                  src="https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png" 
+                  alt="Kashish 2k25 Logo"
+                  className="rounded-full w-16 h-16 sm:w-20 sm:h-20 object-cover"
+                  style={{
+                    filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 15px rgba(255, 102, 204, 0.6))',
+                  }}
+                />
+              </div>
+            </button>
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center justify-end gap-4">
@@ -589,4 +586,4 @@ export default function Navbar({
       </header>
     </>
   )
-}
+} 
