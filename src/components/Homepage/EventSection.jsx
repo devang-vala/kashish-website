@@ -352,7 +352,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    8th-Nov-2025
+                                    14th-Nov-2025
                                 </p>
                             </div>
 
@@ -427,7 +427,7 @@ function EventSection() {
                                             "1px 1px 2px rgba(0, 0, 0, 0.8)",
                                     }}
                                 >
-                                    9th-Nov-2025
+                                    15th-Nov-2025
                                 </p>
                             </div>
 
