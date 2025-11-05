@@ -156,7 +156,7 @@ const groups = [
             {
                 id: 14,
                 name: "Nisarg Vaghela",
-                img: "https://res.cloudinary.com/dic4befjx/image/upload/v1761061376/Profile_picture_wslnwv.jpg",
+                img: "https://res.cloudinary.com/dic4befjx/image/upload/v1762338082/N_V__PHOTO1_o2bxyq.jpg",
                 short: "U24AI075",
             },
             {
