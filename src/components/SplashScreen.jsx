@@ -1,49 +1,54 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import "@lottiefiles/lottie-player";
 
 export default function SplashScreen({ onComplete, onSoundToggle }) {
-  const videoRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(null);
 
   useEffect(() => {
-    // Detect if the device is mobile based on viewport width
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile(); // Run once on mount
-    window.addEventListener("resize", checkMobile);
+    // Detect mobile before rendering loader
+    const mobile = window.innerWidth < 468;
+    setIsMobile(mobile);
+  }, []);
 
-    const video = videoRef.current;
-    const handleEnd = () => {
+  useEffect(() => {
+    if (isMobile === null) return;
+
+    if (onSoundToggle) onSoundToggle(true);
+
+    const player = document.querySelector("#loader-player");
+
+    const handleComplete = () => {
       if (onComplete) onComplete();
     };
 
-    if (video) video.addEventListener("ended", handleEnd);
-    if (onSoundToggle) onSoundToggle(true);
+    // Lottie emits 'complete' when finished (if not looping)
+    player?.addEventListener("complete", handleComplete);
 
     return () => {
-      window.removeEventListener("resize", checkMobile);
-      if (video) video.removeEventListener("ended", handleEnd);
+      player?.removeEventListener("complete", handleComplete);
     };
-  }, [onComplete, onSoundToggle]);
+  }, [isMobile, onComplete, onSoundToggle]);
+
+  if (isMobile === null)
+    return <div className="fixed inset-0 z-[9999] bg-black"></div>;
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black overflow-hidden">
-      <video
-        ref={videoRef}
-        src={isMobile ? "/loader_mobile.mp4" : "/loader.mp4"}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        className="
-          w-auto
-          h-full
-          object-cover
-          md:w-full
-          md:h-auto
-          transition-all
-          duration-700
-        "
-      />
-    </div>
+  <lottie-player
+    id="loader-player"
+    key={isMobile ? "mobile" : "desktop"}
+    src={isMobile ? "/mobile-loader.json" : "/loader.json"}
+    background="transparent"
+    speed="1"
+    autoplay
+    style={{
+      width: "100vw",
+      height: "auto",
+      objectFit: "cover",
+    }}
+  ></lottie-player>
+</div>
+
   );
 }

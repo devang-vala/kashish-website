@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
+import UserDetailsDialogWrapper from "@/components/UserDetailsDialogWrapper";
+import ProfileCompletionGuard from "@/components/ProfileCompletionGuard";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -37,25 +39,22 @@ const biotrons = localFont({
 export const metadata = {
   title: "Kashish 2025 | SVNIT Freshers Party",
   description:
-    "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us on 8–9 November 2025 for two unforgettable nights of music, arts, and student celebration.",
-  verification: {
-    google: "ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k",
-  },
+    "Kashish 2025 is the annual freshers' party of Sardar Vallabhbhai National Institute of Technology (SVNIT). Join us on 14–16 November 2025 for two unforgettable nights of music, arts, and student celebration.",
   keywords:
     "Kashish 2025, SVNIT, NIT-Surat, Freshers Party, College Festival, Music, Arts, Student Event, Cultural Night, Dance, Celebration",
   authors: [{ name: "SVNIT Student Council" }],
   creator: "SVNIT",
-  metadataBase: new URL("https://kashish-svnit.vercel.app/"), // replace with your actual domain
+  metadataBase: new URL("https://kashish-svnit.com/"), 
   openGraph: {
     title: "Kashish 2025 | SVNIT Freshers Party",
     description:
-      "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 8–9 November 2025. Celebrate music, dance, and togetherness!",
-    url: "https://kashish-svnit.vercel.app/",
+      "Experience the energy of Kashish 2025 — SVNIT's annual freshers' party happening on 14–16 November 2025. Celebrate music, dance, and togetherness!",
+    url: "https://kashish-svnit.com/",
     siteName: "Kashish 2025",
     type: "website",
     images: [
       {
-        url: "/kashish-og.jpg",
+        url: "https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png",
         width: 1200,
         height: 630,
         alt: "Kashish 2025 - SVNIT Freshers Party",
@@ -69,9 +68,9 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "Kashish 2025 - SVNIT Freshers Party",
-    description: "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 8–9 November 2025 for music, dance, and celebration.",
-    startDate: "2025-11-08T18:00",
-    endDate: "2025-11-09T23:59",
+    description: "Kashish 2025 is the annual Freshers' Party of SVNIT Surat, organized by the Student Council. Join us on 14–16 November 2025 for music, dance, and celebration.",
+    startDate: "2025-11-14T18:00",
+    endDate: "2025-11-16T23:59",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -86,11 +85,12 @@ export default function RootLayout({ children }) {
         addressCountry: "IN",
       },
     },
-    image: ["https://kashish-svnit.vercel.app/kashish-og.jpg"],
+    image: ["https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png"],
     organizer: {
       "@type": "CollegeOrUniversity",
       name: "Sardar Vallabhbhai National Institute of Technology (SVNIT)",
       url: "https://svnit.ac.in",
+      sameAs: ["https://www.instagram.com/kashish.svnit"]
     },
     performer: {
       "@type": "Organization",
@@ -101,13 +101,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="ICqDJUuF_ho7F2zt6-zIxLm4XSmBptH9co5w4DhXq3k" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
-        <link rel="preload" as="video" href="/loader.mp4" type="video/mp4" />
-        <link rel="preload" as="video" href="/loader_mobile.mp4" type="video/mp4" />
+        <link rel="preload" as="fetch" href="/loader.json" type="application/json" crossOrigin="anonymous" />
+        <link rel="preload" as="fetch" href="/mobile-loader.json" type="application/json" crossOrigin="anonymous" />
       </head>
       <body
         className={`${lato.variable} ${baldonse.variable} ${myCustomFont.variable} ${biotrons.variable} antialiased`}
@@ -115,8 +114,11 @@ export default function RootLayout({ children }) {
       >
         <AuthProvider>
           <Navbar />
-          {children}
+          <ProfileCompletionGuard>
+            {children}
+          </ProfileCompletionGuard>
           <Footer />
+          <UserDetailsDialogWrapper />
         </AuthProvider>
       </body>
     </html>
