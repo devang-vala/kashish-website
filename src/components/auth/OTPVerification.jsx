@@ -12,9 +12,9 @@ export default function OTPVerification({
   onBack 
 }) {
   return (
-    <div className="backdrop-blur-sm bg-black/60 border border-cyan-500/30 shadow-2xl shadow-cyan-500/20 p-8">
+    <div className="backdrop-blur-sm bg-black/60 border border-pink-500/30 shadow-2xl shadow-pink-500/20 p-8">
       <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-yellow-400"></div>
-      <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+      <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-pink-400"></div>
 
       <div className="mb-8">
         <h1 
@@ -29,7 +29,7 @@ export default function OTPVerification({
         <div className="h-1 w-20 bg-yellow-400"></div>
       </div>
 
-      <p className="text-cyan-400 mb-6 text-center" style={{ fontFamily: 'var(--font-myfont)' }}>
+      <p className="text-pink-400 mb-6 text-center" style={{ fontFamily: 'var(--font-myfont)' }}>
         <MixedFontText text="We've sent a 6-digit code to" />  <br />
         <span className="font-medium text-yellow-400"><MixedFontText text={email} /> </span>
       </p>
@@ -48,7 +48,7 @@ export default function OTPVerification({
 
       <form onSubmit={onVerify} className="space-y-6">
         <div>
-          <label className="block text-cyan-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <label className="block text-pink-400 text-sm mb-2 uppercase tracking-wide" style={{ fontFamily: 'var(--font-myfont)' }}>
             Enter OTP
           </label>
           <input
@@ -57,7 +57,7 @@ export default function OTPVerification({
             value={otp}
             onChange={onOtpChange}
             disabled={loading}
-            className="w-full px-4 py-3 bg-black/50 border border-cyan-500/50 text-white text-center text-xl tracking-widest placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+            className="w-full px-4 py-3 bg-black/50 border border-pink-500/50 text-white text-center text-xl tracking-widest placeholder-gray-500 focus:outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-400 transition-all"
             
             maxLength={6}
           />
@@ -91,7 +91,7 @@ export default function OTPVerification({
         
         <button
           onClick={onBack}
-          className="text-cyan-400 hover:text-cyan-300 text-sm"
+          className="text-pink-400 hover:text-pink-300 text-sm"
           style={{ fontFamily: 'var(--font-myfont)' }}
         >
           ← Back to registration
