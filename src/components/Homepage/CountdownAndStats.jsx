@@ -11,10 +11,8 @@ const CountdownAndStats = () => {
   });
 
   useEffect(() => {
-    // 🎯 Target: 14 November 2025, 00:00:00 IST
-    // IST = UTC + 5 hours 30 minutes → So convert IST midnight to UTC
-    const targetDate = new Date(Date.UTC(2025, 10, 13, 18, 30, 0)); 
-    // (Month is 0-indexed → 10 = November)
+  // 📌 Set target date to 8th November 2025 (local time, midnight)
+  const targetDate = new Date('2025-11-08T00:00:00');
 
     const calculateTimeLeft = () => {
       const now = new Date();
