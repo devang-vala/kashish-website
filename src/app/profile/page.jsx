@@ -440,7 +440,7 @@ const handleUploadGamePhoto = async (file) => {
                 gender === "Female" ? "text-cyan-300" : "text-pink-300"
               }`}
             >
-              {gameImageMatch.matchedImage ? "Your Match 💘" : "Coming Soon..."}
+              {gameImageMatch.matchedImage ? "Your Match" : "Coming Soon..."}
             </p>
           </div>
         </div>
