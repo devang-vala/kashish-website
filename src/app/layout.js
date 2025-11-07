@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
 import UserDetailsDialogWrapper from "@/components/UserDetailsDialogWrapper";
 import ProfileCompletionGuard from "@/components/ProfileCompletionGuard";
+import LayoutClientWrapper from "@/components/admin/LayoutClientWrapper";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -113,13 +114,9 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         <AuthProvider>
-          <Navbar />
-          <ProfileCompletionGuard>
-            {children}
-          </ProfileCompletionGuard>
-          <Footer />
-          <UserDetailsDialogWrapper />
+          <LayoutClientWrapper>{children}</LayoutClientWrapper>
         </AuthProvider>
+
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import nodemailer from "nodemailer";
 import fetch from "node-fetch";
 
 async function generateTicketPDF(user) {
-  const doc = new PDFDocument({ size: "A4", layout: "landscape" });
+  const doc = new PDFDocument({ size: [900, 2400], layout: "landscape" });
 
   // Generate QR code URL
   const qrURL = `${process.env.NEXT_PUBLIC_BASE_URL}/verify-ticket/${user.uid}`;
@@ -14,7 +14,7 @@ async function generateTicketPDF(user) {
   const qrBuffer = Buffer.from(qrImg, "base64");
 
   const bgImageUrl =
-    "https://res.cloudinary.com/db2f1elyx/image/upload/v1761204354/Gemini_Generated_Image_34zsay34zsay34zs_pd91um.png";
+    "https://res.cloudinary.com/db2f1elyx/image/upload/v1762336058/KASHISH_Entry_Ticket_1__pages-to-jpg-0001_1_vv2bh1.jpg";
 
   // Fetch background image as buffer
   const bgResponse = await fetch(bgImageUrl);
@@ -23,7 +23,7 @@ async function generateTicketPDF(user) {
   const chunks = [];
   doc.on("data", (chunk) => chunks.push(chunk));
 
-  // 🖼️ Draw background image (full page)
+  // Draw background image (full page)
   doc.image(bgBuffer, 0, 0, {
     width: doc.page.width,
     height: doc.page.height,
@@ -36,18 +36,21 @@ async function generateTicketPDF(user) {
     .fill("#fff")
     .fillOpacity(1);
 
+  const diff=45;
+  const nameVerticalCoord = 384;
   doc
-    .fontSize(22)
-    .fillColor("#5e4460")
-    .text(`Name: ${user.name}`, 136, 350)
-    .text(`Email: ${user.email}`, 136, 390);
+  .fontSize(45)
+  .fillColor("#eeeeee")
+  .text(`${user.name.split(" ").slice(0, 2).join(" ")}`, doc.page.width - 696, nameVerticalCoord, { align: "right", width: 600 })
+  .fontSize(36)
+  .fillColor("#dadada")
+  .text(`${user.email.split('@')[0].toUpperCase()}`, doc.page.width - 696, nameVerticalCoord + diff, { align: "right", width: 600 });
 
   // QR Code at bottom-right
-  const qrSize = 180;
-  doc.image(qrBuffer, doc.page.width - qrSize - 50, doc.page.height - qrSize - 50, {
-    width: qrSize,
-    height: qrSize,
-  });
+  const qrSize = 400;
+  const qrX = 72;
+  const qrY = doc.page.height / 2 - qrSize / 2;
+  doc.image(qrBuffer, qrX, qrY, { width: qrSize, height: qrSize });
 
   // doc
   //   .font("Times-Roman")
