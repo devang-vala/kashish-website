@@ -404,9 +404,7 @@ const handleUploadGamePhoto = async (file) => {
             <img
               src={gameImageMatch.selfImage}
               alt="Your Photo"
-              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
-                gender === "Female" ? "border-pink-400" : "border-cyan-400"
-              }`}
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-[#C084FC] `}
             />
             <p
               className={`mt-2 font-semibold ${
@@ -435,11 +433,11 @@ const handleUploadGamePhoto = async (file) => {
               }`}
             />
             <p
-              className={`mt-2 font-semibold ${
-                gender === "Female" ? "text-cyan-300" : "text-pink-300"
-              }`}
+              className={`mt-2 font-semibold 
+                 text-white
+              `}
             >
-              {gameImageMatch.matchedImage ? "Your Match 💘" : "Coming Soon..."}
+              {gameImageMatch.matchedImage ? "Your " : "Coming Soon..."}
             </p>
           </div>
         </div>
@@ -468,7 +466,7 @@ const handleUploadGamePhoto = async (file) => {
           <button
             onClick={() => document.getElementById("game-photo").click()}
             disabled={uploading}
-            className="relative w-full bg-cyan-500 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group overflow-hidden"
+            className="relative w-full bg-white text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group overflow-hidden"
             style={{
               clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
               fontFamily: 'var(--font-myfont)',
@@ -485,7 +483,7 @@ const handleUploadGamePhoto = async (file) => {
               </svg>
               {uploading ? "Uploading" : "Upload Your Photo on Kashish ground"}
             </span>
-            <div className="absolute inset-0 bg-cyan-400 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg- transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
           </button>
         </>
       ) : (
