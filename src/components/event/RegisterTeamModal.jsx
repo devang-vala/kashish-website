@@ -140,7 +140,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
       onClick={handleClose}
     >
       <div 
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] border border-[#FF66CC] rounded-2xl shadow-2xl shadow-[#FF66CC] "
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] border border-[#FF66CC] rounded-2xl "
         onClick={(e) => e.stopPropagation()}
       >
         <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-[#C084FC]"></div>
