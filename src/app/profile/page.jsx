@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { doc, getDoc, updateDoc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebaseClient";
 import MixedFontText from "@/components/ui/MixedFontText";
+import { Sparkles } from "lucide-react";
+import { Stars } from "lucide-react";
 
 // Centralized Color Definitions
 const CYBER_PINK = "#FF66CCF2";   // Main Pink
@@ -74,6 +76,97 @@ export default function ProfilePage() {
     sendTicketIfNeeded();
   }, [user]);
 
+
+// load image of self and matched person
+  const [gameImageMatch, setGameImageMatch] = useState({
+  selfImage: null,
+  matchedImage: null,
+});
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchImages = async () => {
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          setGameImageMatch({
+            selfImage: data?.gameImageMatch?.selfImage || null,
+            matchedImage: data?.gameImageMatch?.matchedImage || null,
+          });
+        }
+      } catch (e) {
+        console.error("Error loading game images:", e);
+      }
+    };
+
+    fetchImages();
+  }, [user]);
+
+
+  const [isPreRegisteredForGame, setIsPreRegisteredForGame] = useState(false);
+const [uploading, setUploading] = useState(false);
+
+// Check registration status
+useEffect(() => {
+  if (!user) return;
+
+  const checkRegistration = async () => {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    if (userSnap.exists() && userSnap.data().preRegisteredForGame === true) {
+      setIsPreRegisteredForGame(true);
+    } else {
+      setIsPreRegisteredForGame(false);
+    }
+  };
+
+  checkRegistration();
+}, [user]);
+
+// Handle game photo upload
+const handleUploadGamePhoto = async (file) => {
+  try {
+    setUploading(true);
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("userName", user.displayName.replaceAll(" ", "_")+"_"+user.uid );
+
+    const res = await fetch("/api/upload-game-photo", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Upload failed");
+
+    const imageUrl = data.url;
+    const userRef = doc(db, "users", user.uid);
+
+    await setDoc(
+      userRef,
+      {
+        gameImageMatch: {
+          selfImage: imageUrl,
+          matchedImage: null,
+        },
+      },
+      { merge: true }
+    );
+
+    alert("Photo uploaded successfully!");
+  } catch (err) {
+    console.error(err);
+    alert("Upload failed: " + err.message);
+  } finally {
+    setUploading(false);
+  }
+};
+
+
+  
   const handleGenerate = async (type) => {
     setCheckLoading(true);
     setMessage("");
@@ -298,7 +391,112 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* Download Ticket */}
+{/* 💖 Match Preview Section */}
+    {isPreRegisteredForGame && gameImageMatch?.selfImage && (
+      <div className="flex flex-col items-center justify-center my-10">
+        <h2 className="text-2xl font-bold text-center mb-6">
+          Let's see who is your Match!
+        </h2>
+
+        <div className="flex items-center justify-center gap-8">
+          {/* Left: User’s own uploaded image */}
+          <div className="flex flex-col items-center">
+            <img
+              src={gameImageMatch.selfImage}
+              alt="Your Photo"
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
+                gender === "Female" ? "border-pink-400" : "border-cyan-400"
+              }`}
+            />
+            <p
+              className={`mt-2 font-semibold ${
+                gender === "Female" ? "text-pink-300" : "text-cyan-300"
+              }`}
+            >
+              You
+            </p>
+          </div>
+
+          {/* Heart or connector */}
+          <div className="text-5xl">✨</div>
+
+          {/* Right: Matched partner or placeholder */}
+          <div className="flex flex-col items-center">
+            <img
+              src={
+                gameImageMatch.matchedImage ||
+                (gender === "Female"
+                  ? "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196409/placeholder_boy_frhivr.png"
+                  : "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196430/placeholder_girl_tpjog4.png")
+              }
+              alt="Matched Partner"
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
+                gender === "Female" ? "border-cyan-400" : "border-pink-400"
+              }`}
+            />
+            <p
+              className={`mt-2 font-semibold ${
+                gender === "Female" ? "text-cyan-300" : "text-pink-300"
+              }`}
+            >
+              {gameImageMatch.matchedImage ? "Your Match 💘" : "Coming Soon..."}
+            </p>
+          </div>
+        </div>
+      </div>
+    )}
+
+
+
+
+
+          {/* 🎮 Upload Game Photo Button (only for pre-registered users) */}
+        <div className="mt-6 flex justify-center">
+          {isPreRegisteredForGame ? (
+            <>
+              <input
+                id="game-photo"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  await handleUploadGamePhoto(file);
+                }}
+              />
+          <button
+            onClick={() => document.getElementById("game-photo").click()}
+            disabled={uploading}
+            className="relative w-full bg-cyan-500 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group overflow-hidden"
+            style={{
+              clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
+              fontFamily: 'var(--font-myfont)',
+            }}
+          >
+            <span className="relative z-10 flex items-center justify-center gap-2">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 4h16v16H4z M12 9v6m0 0l-3-3m3 3l3-3"
+                />
+              </svg>
+              {uploading ? "Uploading" : "Upload Your Photo on Kashish ground"}
+            </span>
+            <div className="absolute inset-0 bg-cyan-400 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+          </button>
+        </>
+      ) : (
+        <p className="text-gray-400 text-center text-sm">
+          You must pre-register for the game to upload your photo.
+        </p>
+      )}
+        </div>
+
+
+          {/* Download Ticket Button */}
           <div className="mt-10 flex justify-center">
             <button
               onClick={() => handleGenerate("download")}
