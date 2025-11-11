@@ -394,8 +394,8 @@ const handleUploadGamePhoto = async (file) => {
 {/* 💖 Match Preview Section */}
     {isPreRegisteredForGame && gameImageMatch?.selfImage && (
       <div className="flex flex-col items-center justify-center my-10">
-        <h2 className="text-2xl font-bold text-center mb-6">
-          Let's see who is your Match!
+        <h2 className="text-2xl font-bold text-center mb-6" style={{ color: PURPLE_GLOW }}>
+          Let's see who is your Pair!
         </h2>
 
         <div className="flex items-center justify-center gap-8">
@@ -404,12 +404,10 @@ const handleUploadGamePhoto = async (file) => {
             <img
               src={gameImageMatch.selfImage}
               alt="Your Photo"
-              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-[#C084FC] `}
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-white`}
             />
             <p
-              className={`mt-2 font-semibold ${
-                gender === "Female" ? "text-pink-300" : "text-cyan-300"
-              }`}
+              className={`mt-2 font-semibold text-white`}
             >
               You
             </p>
@@ -428,16 +426,14 @@ const handleUploadGamePhoto = async (file) => {
                   : "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196430/placeholder_girl_tpjog4.png")
               }
               alt="Matched Partner"
-              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 ${
-                gender === "Female" ? "border-cyan-400" : "border-pink-400"
-              }`}
+              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-white `}
             />
             <p
               className={`mt-2 font-semibold 
                  text-white
               `}
             >
-              {gameImageMatch.matchedImage ? "Your " : "Coming Soon..."}
+              {gameImageMatch.matchedImage ? "Your Pair " : "Coming Soon..."}
             </p>
           </div>
         </div>
@@ -466,7 +462,7 @@ const handleUploadGamePhoto = async (file) => {
           <button
             onClick={() => document.getElementById("game-photo").click()}
             disabled={uploading}
-            className="relative w-full bg-white text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/50 group overflow-hidden"
+            className="relative w-full bg-white text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300   group overflow-hidden"
             style={{
               clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
               fontFamily: 'var(--font-myfont)',
@@ -483,7 +479,7 @@ const handleUploadGamePhoto = async (file) => {
               </svg>
               {uploading ? "Uploading" : "Upload Your Photo on Kashish ground"}
             </span>
-            <div className="absolute inset-0 bg- transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
           </button>
         </>
       ) : (
