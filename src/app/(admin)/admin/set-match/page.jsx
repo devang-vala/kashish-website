@@ -80,8 +80,14 @@ export default function AdminGamePage() {
 
   if (loading) return <p>Loading...</p>;
 
-  if (boys.length !== girls.length)
-    return <p className="text-red-500">Number of boys and girls are not equal. Cannot pair. boys: {boys.length} girls: {girls.length}</p>;
+  if (boys.length !== girls.length) {
+    
+    alert(`number of boys: ${boys.length} is not equal to ${girls.length}`)
+    console.log(boys)
+    console.log(girls);
+  
+    // return <p className="text-red-500">Number of boys and girls are not equal. Cannot pair. boys: {boys.length} girls: {girls.length}</p>;
+  }
 
   console.log(pairs);
 
