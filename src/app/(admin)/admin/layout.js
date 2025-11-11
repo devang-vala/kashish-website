@@ -11,33 +11,77 @@ export default function AdminLayout({ children }) {
   const { user, loading } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [checkingAdmin, setCheckingAdmin] = useState(true);
 
   useEffect(() => {
     const checkAdmin = async () => {
       if (user?.email) {
-        const adminRef = doc(db, "admins", "email");
-        const adminSnap = await getDoc(adminRef);
-        const admins = adminSnap.exists() ? adminSnap.data().list || [] : [];
-        setIsAdmin(admins.includes(user.email));
+        try {
+          const adminRef = doc(db, "admins", "email");
+          const adminSnap = await getDoc(adminRef);
+          const admins = adminSnap.exists() ? adminSnap.data().list || [] : [];
+          setIsAdmin(admins.includes(user.email));
+        } catch (error) {
+          console.error("Error checking admin status:", error);
+          setIsAdmin(false);
+        }
+      } else {
+        setIsAdmin(false);
       }
+      setCheckingAdmin(false);
     };
-    checkAdmin();
+    
+    if (user) {
+      checkAdmin();
+    } else {
+      setCheckingAdmin(false);
+    }
   }, [user]);
 
-  if (loading) return <div className="p-10 text-center">Loading...</div>;
+  if (loading || checkingAdmin) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-[#f9f9f9]">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5A4FCF] mx-auto mb-4"></div>
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!user) return redirect("/login");
-  if (!isAdmin) return <div className="p-10 text-center">Unauthorized</div>;
+  
+  if (!isAdmin) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-[#f9f9f9]">
+        <div className="text-center p-8 border-4 border-black rounded-xl bg-white shadow-[6px_6px_0_#000]">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Unauthorized Access</h1>
+          <p className="text-gray-700">You don't have permission to access the admin panel.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="flex h-screen bg-[#f9f9f9] text-gray-900">
-      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
-      <div
-        className={`flex flex-col flex-1 overflow-y-auto transition-all duration-300 ${
-          sidebarOpen ? "ml-64" : "ml-20"
-        }`}
-      >
+    <div className="flex h-screen bg-[#f9f9f9] text-gray-900 overflow-hidden">
+      {/* Fixed Sidebar */}
+      <div className={`fixed inset-y-0 left-0 z-30 transition-all duration-300 ${
+        sidebarOpen ? "w-64" : "w-20"
+      }`}>
+        <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+      </div>
+
+      {/* Main Content Area */}
+      <div className={`flex flex-col flex-1 min-w-0 transition-all duration-300 ${
+        sidebarOpen ? "ml-64" : "ml-20"
+      }`}>
+        {/* Header - This IS the purple box at the very top */}
         <Header setSidebarOpen={setSidebarOpen} />
-        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+        
+        {/* Scrollable Content - NO top padding */}
+        <main className="flex-1 overflow-auto bg-[#f9f9f9]">
+          {children}
+        </main>
       </div>
     </div>
   );
