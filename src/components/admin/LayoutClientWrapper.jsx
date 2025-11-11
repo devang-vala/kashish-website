@@ -9,12 +9,13 @@ import UserDetailsDialogWrapper from "@/components/UserDetailsDialogWrapper";
 export default function LayoutClientWrapper({ children }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
+  const isMaintenancePage = pathname.startsWith("/maintenance");
 
   return (
     <>
-      {!isAdminRoute && <Navbar />}
+      {!isAdminRoute && !isMaintenancePage && <Navbar />}
       <ProfileCompletionGuard>{children}</ProfileCompletionGuard>
-      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && !isMaintenancePage && <Footer />}
       <UserDetailsDialogWrapper />
     </>
   );
