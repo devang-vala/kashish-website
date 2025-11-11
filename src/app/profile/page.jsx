@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { doc, getDoc, updateDoc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebaseClient";
 import MixedFontText from "@/components/ui/MixedFontText";
+import AuthBackground from "@/components/auth/AuthBackground";
+
 import { Sparkles } from "lucide-react";
 import { Stars } from "lucide-react";
 
@@ -252,22 +254,16 @@ const handleUploadGamePhoto = async (file) => {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center overflow-hidden py-20 px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-white">
-      {/* Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://res.cloudinary.com/dsh447lvk/image/upload/v1760972094/login-background_wnl8vp.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40"></div>
+    <div className="min-h-screen relative flex items-center justify-center overflow-hidden py-12 sm:py-20 px-4 sm:px-6 md:px-8 text-white">
+      {/* Background (using shared AuthBackground component) */}
+      <div className="absolute inset-0 -z-10">
+        <AuthBackground />
       </div>
-      <div className="absolute top-1/4 left-1/4 w-96 h-96" style={{ backgroundColor: `${PURPLE_GLOW}1A`, borderRadius: "999px", filter: "blur(96px)" }}></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96" style={{ backgroundColor: `${CYBER_PINK}1A`, borderRadius: "999px", filter: "blur(96px)" }}></div>
+  <div className="absolute top-12 left-4 sm:top-1/4 sm:left-1/4 w-56 h-56 sm:w-96 sm:h-96" style={{ backgroundColor: `${PURPLE_GLOW}1A`, borderRadius: "999px", filter: "blur(96px)" }}></div>
+  <div className="absolute bottom-12 right-4 sm:bottom-1/4 sm:right-1/4 w-56 h-56 sm:w-96 sm:h-96" style={{ backgroundColor: `${CYBER_PINK}1A`, borderRadius: "999px", filter: "blur(96px)" }}></div>
 
       {/* Profile Card */}
-      <div className="relative z-10 w-full max-w-3xl mx-4 my-12">
+  <div className="relative z-10 w-full max-w-3xl mx-auto my-8 sm:my-12 px-2 sm:px-0">
         <button
           onClick={() => router.push("/")}
           className="mb-6 flex items-center gap-2"
@@ -285,7 +281,7 @@ const handleUploadGamePhoto = async (file) => {
           <span className="uppercase tracking-wide text-sm">Back to Home</span>
         </button>
 
-        <div className="backdrop-blur-sm" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)", border: `1px solid ${PURPLE_GLOW}33`, boxShadow: `0 4px 30px ${PURPLE_GLOW}33`, padding: "32px", borderRadius: "16px" }}>
+  <div className="backdrop-blur-sm p-6 sm:p-8 rounded-lg" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)", border: `1px solid ${PURPLE_GLOW}33`, boxShadow: `0 4px 30px ${PURPLE_GLOW}33` }}>
           {/* Header */}
           <div className="mb-8">
             <h1
@@ -298,10 +294,10 @@ const handleUploadGamePhoto = async (file) => {
           </div>
 
           {/* Profile Picture & Info */}
-          <div className="mb-8 flex flex-col sm:flex-row items-center gap-6">
+            <div className="mb-8 flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0">
               <div
-                className="w-32 h-32 rounded-full overflow-hidden"
+                className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden"
                 style={{ border: `4px solid ${PURPLE_GLOW}80`, boxShadow: `0 4px 20px ${CYBER_PINK}4D` }}
               >
                 <img src={displayPhoto} alt={name || "User"} className="w-full h-full object-cover" />
@@ -357,7 +353,7 @@ const handleUploadGamePhoto = async (file) => {
           {events?.length === 0 ? (
             <p className="text-gray-400 text-center">No events registered yet.</p>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {events.map((event) => (
                 <div
                   key={event.eventId}
@@ -369,7 +365,7 @@ const handleUploadGamePhoto = async (file) => {
                   <img
                     src={event.eventThumbnail}
                     alt={event.eventName}
-                    className="rounded-lg w-full h-40 object-cover"
+                    className="rounded-lg w-full h-36 sm:h-40 object-cover"
                   />
                   <div className="mt-3">
                     <h3 className="text-lg font-semibold" style={{ color: PURPLE_GLOW }}>
@@ -392,7 +388,7 @@ const handleUploadGamePhoto = async (file) => {
           )}
 
 {/* 💖 Match Preview Section */}
-    {isPreRegisteredForGame && gameImageMatch?.selfImage && (
+          {isPreRegisteredForGame && gameImageMatch?.selfImage && (
       <div className="flex flex-col items-center justify-center my-10">
         <h2 className="text-2xl font-bold text-center mb-6" style={{ color: PURPLE_GLOW }}>
           Let's see who is your Pair!
@@ -404,7 +400,7 @@ const handleUploadGamePhoto = async (file) => {
             <img
               src={gameImageMatch.selfImage}
               alt="Your Photo"
-              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-white`}
+                      className={`w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-full shadow-lg border-4 border-white`}
             />
             <p
               className={`mt-2 font-semibold text-white`}
@@ -417,7 +413,7 @@ const handleUploadGamePhoto = async (file) => {
           <div className="text-5xl">✨</div>
 
           {/* Right: Matched partner or placeholder */}
-          <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center">
             <img
               src={
                 gameImageMatch.matchedImage ||
@@ -426,7 +422,7 @@ const handleUploadGamePhoto = async (file) => {
                   : "https://res.cloudinary.com/db2f1elyx/image/upload/v1762196430/placeholder_girl_tpjog4.png")
               }
               alt="Matched Partner"
-              className={`w-40 h-40 object-cover rounded-full shadow-lg border-4 border-white `}
+              className={`w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-full shadow-lg border-4 border-white `}
             />
             <p
               className={`mt-2 font-semibold 
@@ -445,7 +441,7 @@ const handleUploadGamePhoto = async (file) => {
 
 
           {/* 🎮 Upload Game Photo Button (only for pre-registered users) */}
-        <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex justify-center">
           {isPreRegisteredForGame ? (
             <>
               <input
