@@ -451,7 +451,7 @@ const handleUploadGamePhoto = async (file) => {
 
 
 
-          {/* 🎮 Upload Game Photo Button (only for pre-registered users) */}
+          {/* Upload Game Photo Button (only for pre-registered users) */}
         <div className="mt-6 flex justify-center">
           {isPreRegisteredForGame ? (
             <>
