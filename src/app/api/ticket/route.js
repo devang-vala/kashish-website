@@ -8,7 +8,8 @@ async function generateTicketPDF(user) {
   const doc = new PDFDocument({ size: [900, 2400], layout: "landscape" });
 
   // Generate QR code URL
-  const qrURL = `${process.env.NEXT_PUBLIC_BASE_URL}/verify-ticket/${user.uid}`;
+  const base_url = process.env.NEXT_PUBLIC_BASE_URL || "https://www.kashish-svnit.com";
+  const qrURL = `${base_url}/verify-ticket/${user.uid}`;
   const qrDataURL = await QRCode.toDataURL(qrURL);
   const qrImg = qrDataURL.replace(/^data:image\/png;base64,/, "");
   const qrBuffer = Buffer.from(qrImg, "base64");
