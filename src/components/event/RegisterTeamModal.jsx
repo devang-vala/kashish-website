@@ -140,20 +140,20 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
       onClick={handleClose}
     >
       <div 
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-500/20"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] border border-[#FF66CC] rounded-2xl "
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-[#fcc700]"></div>
+        <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-[#C084FC]"></div>
         <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-[#FF66CC]"></div>
 
         <button
           onClick={handleClose}
           disabled={loading}
-          className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-black/50 border border-cyan-400/50 rounded-full hover:bg-cyan-400/20 hover:border-cyan-400 transition-all duration-300 group disabled:opacity-50 disabled:cursor-not-allowed"
+          className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-black/50 border border-[#FF66CC] rounded-full hover:bg-[#FF66CC]  hover:border-[#FF66CC] transition-all duration-300 group disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Close modal"
         >
           <svg 
-            className="w-6 h-6 text-cyan-400 group-hover:rotate-90 transition-transform duration-300" 
+            className="w-6 h-6 text-[#FF66CC] group-hover:rotate-90 transition-transform duration-300" 
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -167,14 +167,14 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
             className="text-3xl sm:text-4xl font-bold mb-2 text-center"
             style={{ 
               fontFamily: 'var(--font-myfont)',
-              color: '#fcc700',
-              textShadow: '0 0 20px rgba(252, 199, 0, 0.5)'
+              color: '#C084FC',
+             
             }}
           >
             <MixedFontText text="TEAM REGISTRATION" />
           </h2>
 
-          <p className="text-center text-cyan-400 mb-6" style={{ fontFamily: 'var(--font-myfont)' }}>
+          <p className="text-center text-[#FF66CC] mb-6" style={{ fontFamily: 'var(--font-myfont)' }}>
             <MixedFontText text={event.eventName} />
           </p>
 
@@ -193,7 +193,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
           <div className="space-y-6">
             <div>
               <label 
-                className="block text-cyan-400 uppercase tracking-wide text-sm mb-2"
+                className="block text-[#FF66CC] uppercase tracking-wide text-sm mb-2"
                 style={{ fontFamily: 'var(--font-myfont)' }}
               >
                 Team Name *
@@ -202,7 +202,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                 type="text"
                 value={teamName}
                 onChange={(e) => setTeamName(e.target.value)}
-                className="w-full bg-black/40 border border-cyan-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
+                className="w-full bg-black/40 border border-[#FF66CC]  rounded-lg px-4 py-3 text-white focus:border-[#FF66CC] focus:outline-none focus:ring-2 focus:ring-[#FF66CC] transition-all"
                 placeholder="Enter team name"
                 disabled={loading}
               />
@@ -210,11 +210,11 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-cyan-500/30"></div>
+                <div className="w-full border-t border-[#FF66CC]"></div>
               </div>
               <div className="relative flex justify-center">
                 <span 
-                  className="px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-cyan-400 text-sm uppercase tracking-wider"
+                  className="px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-[#FF66CC] text-sm uppercase tracking-wider"
                   style={{ fontFamily: 'var(--font-myfont)' }}
                 >
                   Team Leader
@@ -229,7 +229,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                   type="text"
                   value={leader.name}
                   onChange={(e) => setLeader({ ...leader, name: e.target.value })}
-                  className="w-full bg-black/40 border border-cyan-500/30 rounded-lg px-4 py-2 text-white focus:border-cyan-400 focus:outline-none transition-all"
+                  className="w-full bg-black/40 border border-[#FF66CC]  rounded-lg px-4 py-2 text-white focus:border-[#FF66CC] focus:outline-none transition-all"
                   placeholder="Leader's name"
                   disabled={loading}
                 />
@@ -241,7 +241,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                   type="text"
                   value={leader.rollNumber}
                   onChange={(e) => setLeader({ ...leader, rollNumber: e.target.value })}
-                  className="w-full bg-black/40 border border-cyan-500/30 rounded-lg px-4 py-2 text-white focus:border-cyan-400 focus:outline-none transition-all"
+                  className="w-full bg-black/40 border border-[#FF66CC] rounded-lg px-4 py-2 text-white focus:border-[#FF66CC] focus:outline-none transition-all"
                   placeholder="Admission number"
                   disabled={loading}
                 />
@@ -253,7 +253,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                   type="tel"
                   value={leader.contact}
                   onChange={(e) => setLeader({ ...leader, contact: e.target.value })}
-                  className="w-full bg-black/40 border border-cyan-500/30 rounded-lg px-4 py-2 text-white focus:border-cyan-400 focus:outline-none transition-all"
+                  className="w-full bg-black/40 border border-[#FF66CC]  rounded-lg px-4 py-2 text-white focus:border-[#FF66CC] focus:outline-none transition-all"
                   placeholder="Phone number"
                   disabled={loading}
                 />
@@ -264,11 +264,11 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
               <>
                 <div className="relative my-6">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-cyan-500/30"></div>
+                    <div className="w-full border-t border-[#FF66CC] "></div>
                   </div>
                   <div className="relative flex justify-center">
                     <span 
-                      className="px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-yellow-400 text-sm uppercase tracking-wider"
+                      className="px-4 bg-gradient-to-br from-[#0a0414] via-[#190a1e] to-[#280c30] text-[#C084FC] text-sm uppercase tracking-wider"
                       
                     >
                       Team Members ({members.length}/{maxAdditionalMembers})
@@ -280,7 +280,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                   {members.map((member, index) => (
                     <div key={index} className="bg-black/40 border border-yellow-500/20 rounded-lg p-4">
                       <div className="flex justify-between items-center mb-3">
-                        <span className="text-yellow-400 font-semibold">
+                        <span className="text-[#C084FC] font-semibold">
                           Member {index + 1}
                         </span>
                         <button
@@ -299,7 +299,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                           type="text"
                           value={member.name}
                           onChange={(e) => updateMember(index, 'name', e.target.value)}
-                          className="w-full bg-black/60 border border-yellow-500/30 rounded px-3 py-2 text-white focus:border-yellow-400 focus:outline-none transition-all"
+                          className="w-full bg-black/60 border border-yellow-500/30 rounded px-3 py-2 text-white focus:border-[#C084FC] focus:outline-none transition-all"
                           placeholder="Member's name"
                           disabled={loading}
                         />
@@ -307,7 +307,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                           type="text"
                           value={member.rollNumber}
                           onChange={(e) => updateMember(index, 'rollNumber', e.target.value)}
-                          className="w-full bg-black/60 border border-yellow-500/30 rounded px-3 py-2 text-white focus:border-yellow-400 focus:outline-none transition-all"
+                          className="w-full bg-black/60 border border-yellow-500/30 rounded px-3 py-2 text-white focus:border-[#C084FC] focus:outline-none transition-all"
                           placeholder="Admission number"
                           disabled={loading}
                         />
@@ -319,7 +319,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                     <button
                       type="button"
                       onClick={addMember}
-                      className="w-full bg-black/40 border-2 border-yellow-500/30 border-dashed rounded-lg py-3 text-yellow-400 hover:border-yellow-400 hover:bg-yellow-500/10 transition-all duration-300 flex items-center justify-center gap-2"
+                      className="w-full bg-black/40 border-2 border-yellow-500/30 border-dashed rounded-lg py-3 text-[#C084FC] hover:border-[#C084FC] hover:bg-yellow-500/10 transition-all duration-300 flex items-center justify-center gap-2"
                       style={{ fontFamily: 'var(--font-myfont)' }}
                       disabled={loading}
                     >
@@ -336,7 +336,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="relative w-full bg-[#fcc700] text-black font-bold py-4 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-[#ffd700] hover:shadow-lg hover:shadow-[#fcc700]/50 group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+              className="relative w-full bg-[#C084FC] text-black font-bold py-4 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-[#C084FC] hover:shadow-lg hover:shadow-[#fcc700]/50 group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
                 fontFamily: 'var(--font-myfont)'
@@ -361,7 +361,7 @@ function RegisterTeamModal({ event, isOpen, onClose, onSuccess }) {
                 )}
               </span>
               {!loading && (
-                <div className="absolute inset-0 bg-[#ffd700] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                <div className="absolute inset-0 bg-[#C084FC] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
               )}
             </button>
 
