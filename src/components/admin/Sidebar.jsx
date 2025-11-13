@@ -13,6 +13,7 @@ import { useAuth } from "@/context/AuthContext";
 import { PartyPopper } from "lucide-react";
 import { Mic2 } from "lucide-react";
 import { QrCode } from "lucide-react";
+import { Calendar1Icon } from "lucide-react";
 
 export const Sidebar = ({ open, setOpen }) => {
   const { logout } = useAuth();
@@ -69,11 +70,11 @@ export const Sidebar = ({ open, setOpen }) => {
         </Link>
 
         <Link
-            href="/admin/dancing-night"
+            href="/admin/attendance"
             className="flex items-center gap-3 px-6 py-3 hover:bg-[#4738b3] transition-colors"
         >
-        <PartyPopper size={20} />
-        {open && <span>Dancing Night</span>}
+        <Calendar1Icon size={20} />
+        {open && <span>Attendance</span>}
         </Link>
 
         <Link
