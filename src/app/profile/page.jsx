@@ -119,6 +119,8 @@ export default function ProfilePage() {
 
   const [isPreRegisteredForGame, setIsPreRegisteredForGame] = useState(false);
 const [uploading, setUploading] = useState(false);
+  const [downloadLoading, setDownloadLoading] = useState(false);
+  const [downloadSuccess, setDownloadSuccess] = useState(false);
 
 // Check registration status
 useEffect(() => {
@@ -180,6 +182,10 @@ const handleUploadGamePhoto = async (file) => {
 
   
   const handleGenerate = async (type) => {
+    if (type === "download") {
+      setDownloadLoading(true);
+      setDownloadSuccess(false);
+    }
     setCheckLoading(true);
     setMessage("");
     console.log("what");
@@ -219,11 +225,11 @@ const handleUploadGamePhoto = async (file) => {
         a.download = "ticket.pdf";
         a.click();
         window.URL.revokeObjectURL(url);
+        setDownloadSuccess(true);
         setMessage("Ticket downloaded!");
-      }
-
-      // Handle Mail Mode
-      else if (type === "mail") {
+        // Reset success state after 3 seconds
+        setTimeout(() => setDownloadSuccess(false), 3000);
+      } else if (type === "mail") {
         const data = await res.json();
         if (data.success) setMessage("Ticket emailed successfully!");
         else throw new Error(data.error || "Failed to send email");
@@ -232,9 +238,14 @@ const handleUploadGamePhoto = async (file) => {
     catch (err) {
       console.error(err);
       setMessage("X " + err.message);
-    } 
-    finally {
+      if (type === "download") {
+        setDownloadSuccess(false);
+      }
+    } finally {
       setCheckLoading(false);
+      if (type === "download") {
+        setDownloadLoading(false);
+      }
     }
   };
 
@@ -399,7 +410,7 @@ const handleUploadGamePhoto = async (file) => {
           Let's see who is your Match!
         </h2>
 
-        <div className="flex items-center justify-center gap-8">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
           {/* Left: User’s own uploaded image */}
           <div className="flex flex-col items-center">
             <img
@@ -418,8 +429,8 @@ const handleUploadGamePhoto = async (file) => {
             </p>
           </div>
 
-          {/* Heart or connector */}
-          <div className="text-5xl">✨</div>
+          {/* Connector - rotated on mobile for vertical layout */}
+          <div className="text-5xl rotate-90 sm:rotate-0">✨</div>
 
           {/* Right: Matched partner or placeholder */}
           <div className="flex flex-col items-center">
@@ -501,28 +512,54 @@ const handleUploadGamePhoto = async (file) => {
           <div className="mt-10 flex justify-center">
             <button
               onClick={() => handleGenerate("download")}
-              className="relative w-full bg-yellow-400 text-black font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/50 group overflow-hidden"
+              disabled={downloadLoading}
+              className="relative w-full font-bold py-3 px-6 uppercase tracking-wider transition-all duration-300 group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
-                clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)',
-                fontFamily: 'var(--font-myfont)',
+                backgroundColor: downloadSuccess ? "#10B981" : PURPLE_GLOW,
+                color: "black",
+                clipPath:
+                  "polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%)",
+                fontFamily: "var(--font-myfont)",
               }}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
-                {/* Download Icon */}
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12v8m0 0l-4-4m4 4l4-4"
-                  />
-                </svg>
-                Download Ticket
+                {downloadLoading ? (
+                  <>
+                    <svg className="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                      />
+                    </svg>
+                    Downloading...
+                  </>
+                ) : downloadSuccess ? (
+                  <>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Ticket Downloaded!
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12v8m0 0l-4-4m4 4l4-4"
+                      />
+                    </svg>
+                    Download Ticket
+                  </>
+                )}
               </span>
               <div className="absolute inset-0 bg-yellow-300 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
             </button>
