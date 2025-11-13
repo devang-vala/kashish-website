@@ -118,141 +118,116 @@ export default function AddLeaderboardPage({ params }) {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-purple-800 to-black p-8">
-      <div className="max-w-4xl mx-auto">
-        <h1 
-          className="text-5xl font-bold mb-4 text-center"
-          style={{ 
-            fontFamily: 'var(--font-myfont)',
-            color: '#FF66CC',
-            textShadow: '0 0 20px rgba(255, 102, 204, 0.5)'
-          }}
-        >
-          ADD LEADERBOARD
-        </h1>
-        <p className="text-cyan-400 text-center mb-8" style={{ fontFamily: 'var(--font-myfont)' }}>
-          Event: {event_id}
-        </p>
+    <div className="p-8 max-w-4xl mx-auto">
+      <h1 className="text-3xl font-bold mb-6">Add Leaderboard Entries</h1>
+      <p className="text-gray-600 mb-4">Event ID: {event_id}</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {entries.map((entry, index) => (
-            <div 
-              key={index} 
-              className="relative bg-black/60 backdrop-blur-sm border-2 border-[#FF66CC]/50 p-6"
-              style={{
-                clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%)',
-              }}
-            >
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold text-[#FF66CC] text-xl">Entry {index + 1}</h3>
-                {entries.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeEntry(index)}
-                    className="text-red-400 hover:text-red-300 font-bold"
-                  >
-                    ✕ Remove
-                  </button>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {entries.map((entry, index) => (
+          <div key={index} className="border p-4 rounded-lg bg-gray-50">
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="font-semibold">Entry {index + 1}</h3>
+              {entries.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeEntry(index)}
+                  className="text-red-500 hover:text-red-700"
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Team Name</label>
+                <input
+                  type="text"
+                  list={`teams-${index}`}
+                  value={entry.teamName}
+                  onChange={(e) => updateEntry(index, "teamName", e.target.value)}
+                  className="w-full border rounded px-3 py-2"
+                  required
+                />
+                <datalist id={`teams-${index}`}>
+                  {getAvailableTeams(index).map((team) => (
+                    <option key={team.id} value={team.teamName} />
+                  ))}
+                </datalist>
+                {entry.teamName && entries.filter((e, i) => i !== index && e.teamName.toLowerCase() === entry.teamName.toLowerCase()).length > 0 && (
+                  <p className="text-red-500 text-sm mt-1">⚠️ This team is already added</p>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Team Name</label>
-                  <input
-                    type="text"
-                    list={`teams-${index}`}
-                    value={entry.teamName}
-                    onChange={(e) => updateEntry(index, "teamName", e.target.value)}
-                    className="w-full border-2 border-[#C084FC]/50 bg-black/40 text-white px-3 py-2 focus:border-[#FF66CC] focus:outline-none"
-                    required
-                  />
-                  <datalist id={`teams-${index}`}>
-                    {getAvailableTeams(index).map((team) => (
-                      <option key={team.id} value={team.teamName} />
-                    ))}
-                  </datalist>
-                  {entry.teamName && entries.filter((e, i) => i !== index && e.teamName.toLowerCase() === entry.teamName.toLowerCase()).length > 0 && (
-                    <p className="text-red-400 text-sm mt-1">⚠️ This team is already added</p>
-                  )}
-                </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Leader Name</label>
+                <input
+                  type="text"
+                  value={entry.leaderName}
+                  onChange={(e) => updateEntry(index, "leaderName", e.target.value)}
+                  className="w-full border rounded px-3 py-2 bg-gray-100"
+                  required
+                  readOnly
+                />
+              </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Leader Name</label>
-                  <input
-                    type="text"
-                    value={entry.leaderName}
-                    className="w-full border-2 border-[#C084FC]/30 bg-black/20 text-gray-400 px-3 py-2"
-                    required
-                    readOnly
-                  />
-                </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Leader Roll Number</label>
+                <input
+                  type="text"
+                  value={entry.leaderRollNumber}
+                  onChange={(e) => updateEntry(index, "leaderRollNumber", e.target.value)}
+                  className="w-full border rounded px-3 py-2 bg-gray-100"
+                  required
+                  readOnly
+                />
+              </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Leader Roll Number</label>
-                  <input
-                    type="text"
-                    value={entry.leaderRollNumber}
-                    className="w-full border-2 border-[#C084FC]/30 bg-black/20 text-gray-400 px-3 py-2"
-                    required
-                    readOnly
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Points</label>
-                  <input
-                    type="number"
-                    value={entry.points}
-                    onChange={(e) => updateEntry(index, "points", e.target.value)}
-                    className="w-full border-2 border-[#C084FC]/50 bg-black/40 text-white px-3 py-2 focus:border-[#FF66CC] focus:outline-none"
-                    required
-                  />
-                </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Points</label>
+                <input
+                  type="number"
+                  value={entry.points}
+                  onChange={(e) => updateEntry(index, "points", e.target.value)}
+                  className="w-full border rounded px-3 py-2"
+                  required
+                />
               </div>
             </div>
-          ))}
+          </div>
+        ))}
 
+        <button
+          type="button"
+          onClick={addEntry}
+          className="w-full border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-600 hover:border-gray-400 hover:text-gray-800"
+        >
+          + Add Another Entry
+        </button>
+
+        {message && (
+          <div className={`p-3 rounded ${message.includes("success") ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+            {message}
+          </div>
+        )}
+
+        <div className="flex gap-4">
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400"
+          >
+            {loading ? "Saving..." : "Save Leaderboard"}
+          </button>
           <button
             type="button"
-            onClick={addEntry}
-            className="w-full border-2 border-dashed border-[#FF66CC]/50 py-4 text-[#FF66CC] hover:border-[#FF66CC] hover:bg-[#FF66CC]/10 transition-all font-bold"
+            onClick={() => router.back()}
+            className="px-6 py-3 border rounded-lg hover:bg-gray-50"
           >
-            + Add Another Entry
+            Cancel
           </button>
-
-          {message && (
-            <div className={`p-4 border-2 ${message.includes("success") ? "bg-green-900/50 text-green-300 border-green-500/50" : "bg-red-900/50 text-red-300 border-red-500/50"}`}>
-              {message}
-            </div>
-          )}
-
-          <div className="flex gap-4">
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex-1 bg-[#C084FC] text-black font-bold py-3 uppercase tracking-wider transition-all duration-300 hover:bg-[#FF66CC] hover:shadow-lg hover:shadow-[#FF66CC]/50 disabled:bg-gray-600 disabled:text-gray-400"
-              style={{
-                clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)',
-                fontFamily: 'var(--font-myfont), monospace'
-              }}
-            >
-              {loading ? "Saving..." : "Save Leaderboard"}
-            </button>
-            <button
-              type="button"
-              onClick={() => router.back()}
-              className="px-8 py-3 border-2 border-[#FF66CC]/50 text-[#FF66CC] font-bold uppercase hover:bg-[#FF66CC]/10 transition-all"
-              style={{
-                clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)',
-                fontFamily: 'var(--font-myfont), monospace'
-              }}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
   );
 }

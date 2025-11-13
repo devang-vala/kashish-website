@@ -1,6 +1,7 @@
 "use client";
 import { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 
 export default function LeaderboardPage({ params }) {
   const { event_id } = use(params);
@@ -17,7 +18,6 @@ export default function LeaderboardPage({ params }) {
         const data = await res.json();
         
         if (data.success) {
-          // Sort by points descending
           const sorted = [...data.entries].sort((a, b) => b.points - a.points);
           setEntries(sorted);
           setEventName(data.eventName || event_id);
@@ -101,7 +101,6 @@ export default function LeaderboardPage({ params }) {
             </p>
           </div>
 
-          {/* Leaderboard Table with edge cut */}
           <div className="relative">
             <div 
               className="relative bg-black/60 backdrop-blur-sm border-2 border-[#FF66CC]/50 overflow-hidden"
@@ -158,17 +157,16 @@ export default function LeaderboardPage({ params }) {
             </div>
           </div>
 
-          {/* Back Button */}
           <div className="text-center mt-8">
             <button
               onClick={() => router.back()}
-              className="px-8 py-3 bg-[#C084FC] text-black font-bold uppercase tracking-wider transition-all duration-300 hover:bg-[#FF66CC] hover:shadow-lg hover:shadow-[#FF66CC]/50"
+              className="px-8 py-3 bg-[#C084FC] text-black font-bold uppercase tracking-wider transition-all duration-300 hover:bg-[#FF66CC] hover:shadow-lg hover:shadow-[#FF66CC]/50 flex justify-center"
               style={{
                 clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)',
                 fontFamily: 'var(--font-myfont), monospace'
               }}
             >
-              ← Back
+              <ArrowLeft /> <span className="ml-1">Back</span>
             </button>
           </div>
         </div>
