@@ -38,8 +38,8 @@ export default function VerifyTicket({ params }) {
         // Determine which day to mark (abhi ke liye just demo days dale hai)
         const today = new Date();
         const d = today.getDate();
-        if (d === 24) attendance.day1 = true;
-        else if (d === 25) attendance.day2 = true;
+        if (d === 14) attendance.day1 = true;
+        else if (d === 15) attendance.day2 = true;
 
         await setDoc(targetRef, { attendance }, { merge: true });
 
