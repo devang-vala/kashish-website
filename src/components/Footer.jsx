@@ -48,6 +48,9 @@ const MixedFontText = ({ text, className = "", style = {} }) => {
 export default function Footer() {
   const [hoveredLink, setHoveredLink] = useState(null);
   const [openSection, setOpenSection] = useState(null); // for mobile accordion
+  const [logoClickCount, setLogoClickCount] = useState(0);
+  const [logoClickTimeout, setLogoClickTimeout] = useState(null);
+  const [secretRevealed, setSecretRevealed] = useState(false);
 
   const socialLinks = [
     {
@@ -81,6 +84,29 @@ export default function Footer() {
     { label: "Year", value: "2025" },
     { label: "Venue", value: "SVNIT Campus" }
   ];
+
+  // Logo click handler for Easter egg
+  const handleLogoClick = () => {
+    const newCount = logoClickCount + 1;
+    setLogoClickCount(newCount);
+
+    // Clear existing timeout
+    if (logoClickTimeout) {
+      clearTimeout(logoClickTimeout);
+    }
+
+    // Redirect after 3 clicks
+    if (newCount === 2) {
+      window.open('https://www.instagram.com/seedhe_mojj/', '_blank');
+      setLogoClickCount(0);
+    } else {
+      // Reset counter after 2 seconds of inactivity
+      const timeout = setTimeout(() => {
+        setLogoClickCount(0);
+      }, 2000);
+      setLogoClickTimeout(timeout);
+    }
+  };
 
   return (
     <footer className="relative bg-black text-white overflow-hidden" style={{ 
@@ -124,9 +150,11 @@ export default function Footer() {
               <img 
                 src="https://res.cloudinary.com/djzfppr3j/image/upload/v1761978883/Kashish-Logo_hto4kx.png" 
                 alt="Kashish Logo"
-                className="rounded-full w-[60px] h-[60px] object-cover"
+                className="rounded-full w-[60px] h-[60px] object-cover cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+                onClick={handleLogoClick}
                 style={{
                   filter: 'drop-shadow(0 0 18px rgba(255, 102, 204, 0.9)) drop-shadow(0 0 30px rgba(255, 102, 204, 0.6))',
+                  transform: logoClickCount > 0 ? `scale(${1 + logoClickCount * 0.05})` : 'scale(1)',
                 }}
               />
 
@@ -145,7 +173,7 @@ export default function Footer() {
               </div>
             </div>
             <MixedFontText 
-              text="Experience the ultimate fresher's party with Coachella vibes meets cyberpunk energy. Where music, lights, and memories collide."
+              text="Experience the ultimate fresher's party with Coachella vibes meets energy. Where music, lights, and memories collide."
               className="text-gray-400 text-lg md:text-base leading-relaxed font-medium md:font-normal"
             />
             <div className="flex items-center gap-2 text-lg md:text-base">
@@ -300,6 +328,53 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Secret Footer Credit - Hidden Hover Effect */}
+        <div className="mt-8 text-center relative">
+  {/* Mobile tap indicator - only show if not revealed */}
+  {!secretRevealed && (
+    <div 
+      className="md:hidden mb-2 cursor-pointer"
+      onClick={() => setSecretRevealed(true)}
+    >
+      <span className="text-xs text-gray-700 animate-bounce">👆 tap here</span>
+    </div>
+  )}
+  
+  <div 
+    className={`transition-opacity duration-500 ease-in-out ${
+      secretRevealed ? 'opacity-100' : 'opacity-0 md:hover:opacity-100'
+    }`}
+    onClick={() => setSecretRevealed(true)}
+  >
+          <MixedFontText 
+            text="made with love "
+            className="text-sm text-gray-600 hover:text-gray-400 inline transition-colors duration-300 font-normal"
+          />
+          <span className="text-sm inline" style={{ color: CYBER_PINK }}>❤️</span>
+          <MixedFontText 
+            text=" by "
+            className="text-sm text-gray-600 hover:text-gray-400 inline transition-colors duration-300 font-normal"
+          />
+          <a
+            href="https://www.instagram.com/seedhe_mojj"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm inline transition-all duration-300 hover:animate-glitch font-medium"
+            style={{ 
+              color: CYBER_PINK,
+              textShadow: 'none',
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.textShadow = `0 0 10px ${CYBER_PINK}, 0 0 20px ${CYBER_PINK}`;
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.textShadow = 'none';
+            }}
+          >
+            seedhe moj
+          </a>
+        </div></div>
 
         {/* Decorative Corner Elements */}
         <div 
