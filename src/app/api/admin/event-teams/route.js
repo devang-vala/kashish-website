@@ -35,7 +35,7 @@ export async function POST(req) {
     // Fetch teams for the given eventId
     const teamsSnapshot = await adminDb
       .collection("teams")
-      .where("EventId", "==", eventId)
+      .where("eventId", "==", eventId)
       .get();
 
     const teams = teamsSnapshot.docs.map((doc) => ({

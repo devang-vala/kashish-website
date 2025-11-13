@@ -49,6 +49,42 @@ export async function POST(req) {
       );
     }
 
+    // Validate team name
+    if (teamName.trim().length === 0) {
+      return new Response(
+        JSON.stringify({ success: false, message: "Team name cannot be empty." }),
+        { status: 400 }
+      );
+    }
+
+    // Validate leader phone number (10 digits)
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(leader.contact)) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: "Leader's phone number must be exactly 10 digits."
+        }),
+        { status: 400 }
+      );
+    }
+
+    // Validate roll number format (U25.... or I25....)
+    const rollRegex = /^[UI]25[A-Z0-9]+$/i;
+    const allRollNumbers = [leader.rollNumber, ...members.map((m) => m.rollNumber)];
+
+    for (const roll of allRollNumbers) {
+      if (!rollRegex.test(roll)) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            message: `Invalid roll number format: ${roll}. Must start with U25 or I25.`
+          }),
+          { status: 400 }
+        );
+      }
+    }
+
     const teamsRef = collection(db, "teams");
     const participantsRef = collection(db, "participants");
     const eventsRef = collection(db, "events");
@@ -87,11 +123,11 @@ export async function POST(req) {
     // Ensure team name is unique (case + whitespace insensitive)
     const normalizedTeamName = teamName.trim().toLowerCase();
 
-    const q = query(
+    const teamNameQuery = query(
       teamsRef,
-      where("EventId", "==", eventId)
+      where("eventId", "==", eventId)
     );
-    const teamDocs = await getDocs(q);
+    const teamDocs = await getDocs(teamNameQuery);
     const duplicate = teamDocs.docs.some(
       (doc) => doc.data().teamName.trim().toLowerCase() === normalizedTeamName
     );
@@ -106,9 +142,7 @@ export async function POST(req) {
       );
     }
 
-    // Check duplicate registration by roll number
-    const allRollNumbers = [leader.rollNumber, ...members.map((m) => m.rollNumber)];
-
+    // Check if any participant is already registered in this event (in any team)
     for (const roll of allRollNumbers) {
       const participantDoc = doc(participantsRef, roll);
       const participantSnap = await getDoc(participantDoc);
@@ -122,7 +156,7 @@ export async function POST(req) {
           return new Response(
             JSON.stringify({
               success: false,
-              message: `Registration failed. Admission Number ${roll} is already registered in this event.`,
+              message: `Admission Number ${roll} is already registered in this event in another team.`,
             }),
             { status: 409 }
           );
@@ -130,10 +164,15 @@ export async function POST(req) {
       }
     }
 
+    // Generate custom team ID: team_name + random chars
+    const sanitizedTeamName = teamName.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    const randomChars = Math.random().toString(36).substring(2, 8);
+    const teamId = `${sanitizedTeamName}_${randomChars}`;
+
     // Creating new team
     const newTeam = {
       teamName: teamName.trim(),
-      EventId: eventId,
+      eventId: eventId,
       leaderName: leader.name,
       leaderPhone: leader.contact,
       leaderRollNumber: leader.rollNumber,
@@ -145,8 +184,8 @@ export async function POST(req) {
       createdBy: userEmail,
     };
 
-    const teamDocRef = await addDoc(teamsRef, newTeam);
-    const teamId = teamDocRef.id;
+    const teamDocRef = doc(teamsRef, teamId);
+    await setDoc(teamDocRef, newTeam);
 
     // Register participants
     for (const roll of allRollNumbers) {
