@@ -96,7 +96,7 @@ export default function LeaderboardPage({ params }) {
             >
               LEADERBOARD
             </h1>
-            <p className="text-cyan-400 text-xl" style={{ fontFamily: 'var(--font-myfont)' }}>
+            <p className="text-cyan-400 text-3xl" style={{ fontFamily: 'var(--font-myfont)' }}>
               {eventName}
             </p>
           </div>
