@@ -392,14 +392,14 @@ const handleUploadGamePhoto = async (file) => {
             </div>
           )}
 
-{/* 💖 Match Preview Section */}
+{/* Match Preview Section */}
     {isPreRegisteredForGame && gameImageMatch?.selfImage && (
       <div className="flex flex-col items-center justify-center my-10">
         <h2 className="text-2xl font-bold text-center mb-6">
           Let's see who is your Match!
         </h2>
 
-        <div className="flex items-center justify-center gap-8">
+        <div className="flex flex-col items-center justify-center gap-8">
           {/* Left: User’s own uploaded image */}
           <div className="flex flex-col items-center">
             <img
@@ -440,7 +440,7 @@ const handleUploadGamePhoto = async (file) => {
                 gender === "Female" ? "text-cyan-300" : "text-pink-300"
               }`}
             >
-              {gameImageMatch.matchedImage ? "Your Match 💘" : "Coming Soon..."}
+              {gameImageMatch.matchedImage ? "Your Pair ✨" : "Coming Soon..."}
             </p>
           </div>
         </div>
