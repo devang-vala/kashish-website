@@ -6,7 +6,6 @@ import AuthBackground from '@/components/auth/AuthBackground';
 import CyberLoader from '@/components/auth/CyberLoader';
 import MixedFontText from '@/components/ui/MixedFontText';
 
-const CYBER_YELLOW = "#fcc700";
 const CYBER_PINK = "#FF66CC";
 
 export default function LoginPage() {
