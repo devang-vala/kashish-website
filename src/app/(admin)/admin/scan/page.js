@@ -63,7 +63,7 @@ export default function ScanPage() {
     const startScanner = async () => {
       try {
         // Request camera permission first
-        // await navigator.mediaDevices.getUserMedia({ video: true });
+        await navigator.mediaDevices.getUserMedia({ video: true });
 
         codeReader = new BrowserQRCodeReader();
 
@@ -74,14 +74,10 @@ export default function ScanPage() {
           return;
         }
 
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-  navigator.userAgent
-);
+       
 
-// On mobile: usually the *last* device is the back camera
-const selectedDeviceId = isMobile
-  ? devices[devices.length - 1].deviceId
-  : devices[0].deviceId;
+
+const selectedDeviceId = devices[0].deviceId;
 
 
         controlsRef.current = await codeReader.decodeFromVideoDevice(
