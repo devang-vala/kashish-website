@@ -63,7 +63,7 @@ export default function ScanPage() {
     const startScanner = async () => {
       try {
         // Request camera permission first
-        await navigator.mediaDevices.getUserMedia({ video: true });
+        // await navigator.mediaDevices.getUserMedia({ video: true });
 
         codeReader = new BrowserQRCodeReader();
 
