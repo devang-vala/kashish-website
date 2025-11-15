@@ -74,7 +74,15 @@ export default function ScanPage() {
           return;
         }
 
-        const selectedDeviceId = devices[0].deviceId;
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+  navigator.userAgent
+);
+
+// On mobile: usually the *last* device is the back camera
+const selectedDeviceId = isMobile
+  ? devices[devices.length - 1].deviceId
+  : devices[0].deviceId;
+
 
         controlsRef.current = await codeReader.decodeFromVideoDevice(
           selectedDeviceId,
