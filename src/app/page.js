@@ -6,7 +6,7 @@ import EventSection from "@/components/Homepage/EventSection";
 import Landing from "@/components/Homepage/Landing";
 import ThemeRevealSection from "@/components/Homepage/ThemeRevealSection";
 
-
+// ye line deployment ke liye daali hain
 export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
 
